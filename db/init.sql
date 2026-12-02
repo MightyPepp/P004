@@ -1,0 +1,11 @@
+-- Создать бд (и прописать в docker-compose.yml)
+
+-- Создать таблицы:
+-- driver
+-- driver_license
+-- vehicle
+-- driving
+-- violation
+-- accident
+-- accident_participation
+-- accident_scheme
