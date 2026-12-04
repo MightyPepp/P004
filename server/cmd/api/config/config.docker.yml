@@ -1,0 +1,9 @@
+# server:
+#   port: ":8443"
+#   path_to_certfile: "/app/cmd/api/certs/server.crt"
+#   path_to_keyfile: "/app/cmd/api/private/server.key"
+# logger:
+#   logger_prefix: "APP-docker:"
+#   path_to_logfile: "/app/logs/log.txt"
+# db:
+#   dburl: "postgres://mighty-pepp:password@postgres:5432/p004.0-db?sslmode=disable"
