@@ -9,7 +9,7 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - /home/mighty-pepp/Projects/P004/db/init.sql:/docker-entrypoint-initdb:ro
+      - /home/mighty-pepp/Projects/P004/db:/docker-entrypoint-initdb:ro
       - p004-postgres-data:/var/lib/postgresql/data
     restart: unless-stopped
 
