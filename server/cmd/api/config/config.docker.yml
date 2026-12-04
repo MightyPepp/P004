@@ -6,4 +6,4 @@
 #   logger_prefix: "APP-docker:"
 #   path_to_logfile: "/app/logs/log.txt"
 # db:
-#   dburl: "postgres://mighty-pepp:password@postgres:5432/p004.0-db?sslmode=disable"
+#   dburl: "postgres://mighty-pepp:password@postgres:5432/p004-db?sslmode=disable"

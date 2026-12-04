@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: p004-postgres
+    environment:
+      POSTGRES_USER: mighty-pepp
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: p004-db
+    ports:
+      - "5433:5432"
+    volumes:
+      - /home/mighty-pepp/Projects/P004/db/init.sql:/docker-entrypoint-initdb:ro
+      - p004-postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  p004-postgres-data:
+    external: true

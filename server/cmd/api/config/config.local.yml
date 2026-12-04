@@ -6,4 +6,4 @@
 #   logger_prefix: "APP-local:"
 #   path_to_logfile: "/home/mighty-pepp/Projects/P004/server/logs/log.txt"
 # db:
-#   dburl: "localhost://mighty-pepp:password@localhost:5433/p004.0-db?sslmode=disable"
+#   dburl: "localhost://mighty-pepp:password@localhost:5433/p004-db?sslmode=disable"
