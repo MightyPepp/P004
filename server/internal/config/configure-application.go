@@ -10,6 +10,7 @@ import (
 
 const dockerConfigPath = "/application/cmd/api/config/config.docker.yml"
 const localConfigPath = "/home/mighty-pepp/Projects/P004/server/cmd/api/configs/config.local.yml"
+const dockerComposeConfigPath = "/application/cmd/api/config/config.compose.yml"
 
 type AppConfig struct {
 	ServerConfig `yaml:"server"`
@@ -44,6 +45,8 @@ func GetConfig(env string) (*AppConfig, error) {
 		err = cleanenv.ReadConfig(localConfigPath, &cfg)
 	case "docker":
 		err = cleanenv.ReadConfig(dockerConfigPath, &cfg)
+	case "compose":
+		err = cleanenv.ReadConfig(dockerComposeConfigPath, &cfg)
 	}
 
 	if err != nil {

@@ -1,0 +1,10 @@
+# Непроверенный конфиг
+server:
+  port: ":8443"
+  path_to_certfile: "/application/cmd/api/secret/certs/server.crt"
+  path_to_keyfile: "/application/cmd/api/secret/private/server.key"
+logger:
+  logger_prefix: "APP-docker:"
+  path_to_logfile: "/application/log/log.txt"
+db:
+  dburl: "postgres://mighty-pepp:password@postgres:5433/p004-db?sslmode=disable"

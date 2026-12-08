@@ -12,7 +12,16 @@ services:
       - /home/mighty-pepp/Projects/P004/db:/docker-entrypoint-initdb:ro
       - p004-postgres-data:/var/lib/postgresql/data
     restart: unless-stopped
+  server:
+    image: p004-server-app:1.0
+    container_name: p004-server-app
+    ports:
+      - "8443:8443"
+    volumes:
+      - p004-logs:/application/log
 
 volumes:
   p004-postgres-data:
+    external: true
+  p004-logs:
     external: true

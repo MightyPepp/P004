@@ -1,3 +1,4 @@
+# Непроверенный конфиг
 server:
   port: ":8443"
   path_to_certfile: "/home/mighty-pepp/Projects/P004/server/cmd/api/secret/certs/server.crt"
