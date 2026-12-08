@@ -19,17 +19,15 @@ import (
 func main() {
 	const op = "main"
 
-	// Костыль чтоб бд запустилась раньше
+	// ++++++++++++++++++++Костыль чтоб бд запустилась раньше++++++++++++++++++++
 	time.Sleep(5 * time.Second)
 
-	// +++++Флаги для запуска с разным окружением+++++
+	// ++++++++++++++++++++Флаги для запуска с разным окружением++++++++++++++++++++
 	env := flag.String("env", "local", "Окружение для запуска приложения")
 
 	flag.Parse()
 
-	// _____Настройка сервера_____
-
-	// Получаем сконфигурированные компоненты приложения
+	// ++++++++++++++++++++Получаем сконфигурированные компоненты приложения++++++++++++++++++++
 	appLogger, logFile, appServer, mux, dburl, err := cfg.ConfigureApp(*env)
 	defer logFile.Close()
 	if err != nil {
@@ -37,26 +35,41 @@ func main() {
 		return
 	}
 
-	// I guess здесь оборачиваем mux в logging middleware
+	// ++++++++++++++++++++I guess здесь оборачиваем mux в logging middleware++++++++++++++++++++
 	loggingMux := middleware.LoggingMiddleware(mux, appLogger)
 	appServer.Handler = loggingMux
 
-	// Создаём и регистрируем обработчики
+	// ++++++++++++++++++++Создаём и регистрируем обработчики++++++++++++++++++++
 	conn, err := pgx.Connect(context.Background(), dburl)
 	if err != nil {
 		appLogger.Printf("\nFROM: %s\nОшибка создания подключения: %s", op, err)
 		return
 	}
 
+	// userHandler := handlers.NewUserHandler(conn)
+	// inspectorHandler := handlers.NewInspectorHandler(conn)
+	// regDepEmployeeHandler := handlers.NewRegDepEmployeeHandler(conn)
 	getDataHandler := handlers.NewGetDataHandler(conn)
 	healthHandler := handlers.NewHealthHandler()
 
+	// mux.Handle("/user/get-traffic-violation", handlers.userHandler.GetTrafficViolation)
+	// mux.Handle("/user/get-traffic-accident", handlers.userHandler.GetTrafficAccident)
+	// mux.Handle("/user/get-driver-license", handlers.userHandler.GetDriverLicense)
+	// mux.Handle("/user/get-vehicle", handlers.userHandler.GetVehicle)
+	//
+	// mux.Handle("/inspector/register-traffic-violation", handlers.inspectorHandler.RegisterTrafficViolation)
+	// mux.Handle("/inspector/register-traffic-accident", handlers.inspectorHandler.RegisterTrafficAccident)
+	// mux.Handle("/inspector/add-accident-diagram", handlers.inspectorHandler.AddAccidentDiagram)
+	// mux.Handle("/inspector/add-accident-involvement", handlers.inspectorHandler.AddAccidentInvolvement)
+	//
+	// mux.Handle("/register-departement/register-driver", handlers.regDepEmployeeHandler.RegisterDriver)
+	// mux.Handle("/register-departement/vehicle", handlers.regDepEmployeeHandler.RegisterVehicle)
+	// mux.Handle("/register-departement/register-driver-license", handlers.regDepEmployeeHandler.RegisterDriverLicense)
+	// mux.Handle("/register-departement/register-driving", handlers.regDepEmployeeHandler.RegisterDriving)
 	mux.Handle("/getdata", getDataHandler)
 	mux.Handle("/health", healthHandler)
 
-	// _____Запуск сервера_____
-
-	// В отдельной горутине запускаем сервер
+	// ++++++++++++++++++++В отдельной горутине запускаем сервер++++++++++++++++++++
 	go func() {
 		appLogger.Printf("\nFROM: %s\nЗапуск сервера на %s...", op, appServer.Addr)
 		if err := appServer.ListenAndServeTLS("", ""); err != nil {
@@ -64,7 +77,7 @@ func main() {
 		}
 	}()
 
-	// Слушаем сигналы Ctrl + C и kill по PID для graceful shutdown
+	// ++++++++++++++++++++Слушаем сигналы Ctrl + C и kill по PID для graceful shutdown++++++++++++++++++++
 	sigChan := make(chan os.Signal, 1)
 	signal.Notify(sigChan, syscall.SIGTERM, syscall.SIGINT)
 	<-sigChan
