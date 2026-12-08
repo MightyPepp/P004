@@ -8,7 +8,7 @@ import (
 	"github.com/ilyakaznacheev/cleanenv"
 )
 
-const dockerConfigPath = "/app/cmd/api/config/config.docker.yml"
+const dockerConfigPath = "/application/cmd/api/config/config.docker.yml"
 const localConfigPath = "/home/mighty-pepp/Projects/P004/server/cmd/api/configs/config.local.yml"
 
 type AppConfig struct {
@@ -38,19 +38,6 @@ func GetConfig(env string) (*AppConfig, error) {
 
 	var cfg AppConfig
 	var err error
-
-	// if env == "local" {
-	// 	err = cleanenv.ReadConfig(localConfigPath, &cfg)
-	// } else if env == "docker" {
-	// 	err = cleanenv.ReadConfig(dockerConfigPath, &cfg)
-	// }
-
-	// switch {
-	// case env == "local":
-	// 	err = cleanenv.ReadConfig(localConfigPath, &cfg)
-	// case env == "docker":
-	// 	err = cleanenv.ReadConfig(dockerConfigPath, &cfg)
-	// }
 
 	switch env {
 	case "local":
