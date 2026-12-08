@@ -1,9 +1,9 @@
-# server:
-#   port: ":8443"
-#   path_to_certfile: "/home/mighty-pepp/Projects/P004/server/cmd/api/secret/certs/server.crt"
-#   path_to_keyfile: "/home/mighty-pepp/Projects/P004/server/cmd/api/secret/private/server.key"
-# logger:
-#   logger_prefix: "APP-local:"
-#   path_to_logfile: "/home/mighty-pepp/Projects/P004/server/logs/log.txt"
-# db:
-#   dburl: "localhost://mighty-pepp:password@localhost:5433/p004-db?sslmode=disable"
+server:
+  port: ":8443"
+  path_to_certfile: "/home/mighty-pepp/Projects/P004/server/cmd/api/secret/certs/server.crt"
+  path_to_keyfile: "/home/mighty-pepp/Projects/P004/server/cmd/api/secret/private/server.key"
+logger:
+  logger_prefix: "APP-local:"
+  path_to_logfile: "/home/mighty-pepp/Projects/P004/server/logs/log.txt"
+db:
+  dburl: "localhost://mighty-pepp:password@localhost:5433/p004-db?sslmode=disable"
