@@ -1,0 +1,9 @@
+create or replace function deny_equal_category()
+returns trigger as $$
+begin 
+	if check_equal_category_func(new.id_driver, new.category) then
+		raise exception 'У водителя не может быть два действующих удостоверения одной и той же категории';
+	end if;
+	return new;
+end;
+$$ language plpgsql;
