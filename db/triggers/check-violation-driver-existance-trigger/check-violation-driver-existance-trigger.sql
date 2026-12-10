@@ -1,0 +1,6 @@
+-- Триггер, проверяющий, существует ли водитель из вставляемой строки о нарушении
+create trigger check_violation_driver_existance_trigger
+before insert
+on traffic_violation
+for each row
+execute function check_violation_driver_existance_func();

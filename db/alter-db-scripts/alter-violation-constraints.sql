@@ -1,0 +1,5 @@
+alter table traffic_violation
+drop constraint traffic_violation_id_driver_fkey;
+
+alter table traffic_violation
+drop constraint traffic_violation_id_vehicle_fkey;
