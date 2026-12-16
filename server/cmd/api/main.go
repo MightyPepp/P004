@@ -46,16 +46,16 @@ func main() {
 		return
 	}
 
-	// userHandler := handlers.NewUserHandler(conn)
+	// driverHandler := handlers.NewDriverHandler(conn)
 	// inspectorHandler := handlers.NewInspectorHandler(conn)
 	// regDepEmployeeHandler := handlers.NewRegDepEmployeeHandler(conn)
 	getDataHandler := handlers.NewGetDataHandler(conn)
 	healthHandler := handlers.NewHealthHandler()
 
-	// mux.Handle("/user/get-traffic-violation", handlers.userHandler.GetTrafficViolation)
-	// mux.Handle("/user/get-traffic-accident", handlers.userHandler.GetTrafficAccident)
-	// mux.Handle("/user/get-driver-license", handlers.userHandler.GetDriverLicense)
-	// mux.Handle("/user/get-vehicle", handlers.userHandler.GetVehicle)
+	// mux.Handle("/driver/get-traffic-violation", handlers.driverHandler.GetTrafficViolation)
+	// mux.Handle("/driver/get-traffic-accident", handlers.driverHandler.GetTrafficAccident)
+	// mux.Handle("/driver/get-driver-license", handlers.driverHandler.GetDriverLicense)
+	// mux.Handle("/driver/get-vehicle", handlers.driverHandler.GetVehicle)
 	//
 	// mux.Handle("/inspector/register-traffic-violation", handlers.inspectorHandler.RegisterTrafficViolation)
 	// mux.Handle("/inspector/register-traffic-accident", handlers.inspectorHandler.RegisterTrafficAccident)
