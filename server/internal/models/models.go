@@ -1,23 +1,15 @@
-package dto
+package models
 
-import "time"
+import (
+	"time"
+)
 
-// Для GetTrafficViolation
+type DriverId int
 
-type ReqGetTrafficViolation struct {
-	DriverId string `json:"DriverId"`
-}
-
-type RespGetTrafficViolation struct {
+type TrafficViolation struct {
 	ViolationDate       time.Time `json:"ViolationDate"`
 	ViolationLocation   string    `json:"ViolationLocation"`
 	ViolationType       string    `json:"ViolationType"`
 	DriverFIO           string    `json:"DriverFIO"`
 	VehicleLicensePlate string    `json:"VehicleLicensePlate"`
 }
-
-// Для GetTrafficAccident
-
-// Для GetDriverLicense
-
-// Для GetVehicle

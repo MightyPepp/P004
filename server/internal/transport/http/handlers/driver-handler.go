@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"encoding/json"
 	"net/http"
 
 	dto "p004/internal/transport/http/dto"
@@ -21,8 +22,19 @@ func NewDriverHandler(_drvServ *srv.DriverService) *driverHandler {
 // Для GetTrafficViolation
 
 func (h *driverHandler) GetTrafficViolation(w http.ResponseWriter, r *http.Request) {
-	var req dto.ReqGetTrafficViolation
-	var resp dto.RespGetTrafficViolation
+	var req dto.DriverIdRequest
+	var resp dto.DriverResponse
+	defer r.Body.Close()
+
+	err := json.NewDecoder(r.Body).Decode(&req)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		w.Write([]byte("Ошибка при парсинге id водителя"))
+		return
+	}
+
+	resp.TrafficViolation, err = h.drvServ.GetTrafficViolation(req.DriverId)
 
 	// - Тут по идее вызывается функция сервиса
 	// - Пусть она будет называться srv.GetTrafficViolation()

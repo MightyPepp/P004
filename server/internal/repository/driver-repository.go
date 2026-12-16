@@ -1,6 +1,10 @@
 package repository
 
 import (
+	"time"
+
+	models "p004/internal/models"
+
 	"github.com/jackc/pgx/v5"
 )
 
@@ -15,6 +19,20 @@ func NewDriverRepository(_DBConn *pgx.Conn) *DriverRepository {
 }
 
 // Для GetTrafficViolation
+
+func (r *DriverRepository) GetTrafficViolation(id models.DriverId) (tv models.TrafficViolation, err error) {
+
+	// Заглушка вместо похода в базу
+	tv.ViolationDate = time.Now()
+	tv.ViolationLocation = "TestLocation"
+	tv.ViolationType = "TestType"
+	tv.DriverFIO = "TestFIO"
+	tv.VehicleLicensePlate = "ВО777Р"
+
+	// Тут должен быть поход в базу!
+
+	return tv, nil
+}
 
 // Для GetTrafficAccident
 

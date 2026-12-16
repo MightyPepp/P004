@@ -1,6 +1,7 @@
 package service
 
 import (
+	models "p004/internal/models"
 	repo "p004/internal/repository"
 )
 
@@ -15,6 +16,16 @@ func NewDriverService(_drvRepo *repo.DriverRepository) *DriverService {
 }
 
 // Для GetTrafficViolation
+
+func (s *DriverService) GetTrafficViolation(id models.DriverId) (tv models.TrafficViolation, err error) {
+	tv, err = s.drvRepo.GetTrafficViolation(id)
+
+	if err != nil {
+		return tv, err
+	}
+
+	return tv, nil
+}
 
 // Для GetTrafficAccident
 
