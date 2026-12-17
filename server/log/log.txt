@@ -1,1 +1,4 @@
 log
+APP-local:
+FROM: main
+Ошибка создания подключения: failed to connect to `user=mighty-pepp database=`: /var/run/postgresql/.s.PGSQL.5432 (/var/run/postgresql): server error: FATAL: role "mighty-pepp" does not exist (SQLSTATE 28000)

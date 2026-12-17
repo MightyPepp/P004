@@ -9,7 +9,7 @@ import (
 )
 
 const dockerConfigPath = "/application/cmd/api/config/config.docker.yml"
-const localConfigPath = "/home/mighty-pepp/Projects/P004/server/cmd/api/configs/config.local.yml"
+const localConfigPath = "/home/mighty-pepp/Projects/P004/server/cmd/api/config/config.local.yml"
 const dockerComposeConfigPath = "/application/cmd/api/config/config.compose.yml"
 
 type AppConfig struct {
