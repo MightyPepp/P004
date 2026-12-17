@@ -40,6 +40,10 @@ func (h *DriverHandler) GetTrafficViolation(w http.ResponseWriter, r *http.Reque
 	// - Пусть она будет называться srv.GetTrafficViolation()
 	// - - А сервис вызывает функцию репозитория
 	// - - Пусть она будет называться repo.GetTrafficViolation()
+
+	w.Header().Set("Content-Type", "application/json")
+	w.Write([]byte("Ответ\n"))
+	w.Write([]byte(resp.TrafficViolation.DriverFIO))
 }
 
 // Для GetTrafficAccident
