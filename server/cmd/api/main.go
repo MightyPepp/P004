@@ -9,7 +9,6 @@ import (
 	"time"
 
 	cfg "p004/internal/app-configuration"
-	handlers_old "p004/internal/handlers-old"
 	"p004/internal/middleware"
 	"p004/internal/repository"
 	"p004/internal/service"
@@ -52,8 +51,7 @@ func main() {
 	driverHandler := getDriverHandler(conn)
 	// inspectorHandler := handlers.NewInspectorHandler(conn)
 	// regDepEmployeeHandler := handlers.NewRegDepEmployeeHandler(conn)
-	getDataHandler := handlers_old.NewGetDataHandler(conn)
-	healthHandler := handlers_old.NewHealthHandler()
+	healthHandler := handlers.NewHealthHandler()
 
 	mux.HandleFunc("/driver/get-traffic-violation", driverHandler.GetTrafficViolation)
 	// mux.Handle("/driver/get-traffic-accident", handlers.driverHandler.GetTrafficAccident)
@@ -69,7 +67,6 @@ func main() {
 	// mux.Handle("/register-departement/vehicle", handlers.regDepEmployeeHandler.RegisterVehicle)
 	// mux.Handle("/register-departement/register-driver-license", handlers.regDepEmployeeHandler.RegisterDriverLicense)
 	// mux.Handle("/register-departement/register-driving", handlers.regDepEmployeeHandler.RegisterDriving)
-	mux.Handle("/getdata", getDataHandler)
 	mux.Handle("/health", healthHandler)
 
 	// ++++++++++++++++++++В отдельной горутине запускаем сервер++++++++++++++++++++
