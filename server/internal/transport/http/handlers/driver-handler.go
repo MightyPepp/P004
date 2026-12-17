@@ -9,19 +9,19 @@ import (
 	srv "p004/internal/service"
 )
 
-type driverHandler struct {
+type DriverHandler struct {
 	drvServ *srv.DriverService
 }
 
-func NewDriverHandler(_drvServ *srv.DriverService) *driverHandler {
-	return &driverHandler{
+func NewDriverHandler(_drvServ *srv.DriverService) *DriverHandler {
+	return &DriverHandler{
 		drvServ: _drvServ,
 	}
 }
 
 // Для GetTrafficViolation
 
-func (h *driverHandler) GetTrafficViolation(w http.ResponseWriter, r *http.Request) {
+func (h *DriverHandler) GetTrafficViolation(w http.ResponseWriter, r *http.Request) {
 	var req dto.DriverIdRequest
 	var resp dto.DriverResponse
 	defer r.Body.Close()

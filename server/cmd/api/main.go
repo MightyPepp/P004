@@ -8,9 +8,12 @@ import (
 	"syscall"
 	"time"
 
-	cfg "p004/internal/config"
-	handlers "p004/internal/handlers"
+	cfg "p004/internal/app-configuration"
+	handlers_old "p004/internal/handlers-old"
 	"p004/internal/middleware"
+	"p004/internal/repository"
+	"p004/internal/service"
+	handlers "p004/internal/transport/http/handlers"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -46,13 +49,13 @@ func main() {
 		return
 	}
 
-	// driverHandler := handlers.NewDriverHandler(conn)
+	driverHandler := getDriverHandler(conn)
 	// inspectorHandler := handlers.NewInspectorHandler(conn)
 	// regDepEmployeeHandler := handlers.NewRegDepEmployeeHandler(conn)
-	getDataHandler := handlers.NewGetDataHandler(conn)
-	healthHandler := handlers.NewHealthHandler()
+	getDataHandler := handlers_old.NewGetDataHandler(conn)
+	healthHandler := handlers_old.NewHealthHandler()
 
-	// mux.Handle("/driver/get-traffic-violation", handlers.driverHandler.GetTrafficViolation)
+	mux.HandleFunc("/driver/get-traffic-violation", driverHandler.GetTrafficViolation)
 	// mux.Handle("/driver/get-traffic-accident", handlers.driverHandler.GetTrafficAccident)
 	// mux.Handle("/driver/get-driver-license", handlers.driverHandler.GetDriverLicense)
 	// mux.Handle("/driver/get-vehicle", handlers.driverHandler.GetVehicle)
@@ -86,4 +89,10 @@ func main() {
 		appLogger.Printf("\nFROM: %s\nОшибка остановки работы сервера: %s", op, err)
 	}
 	appLogger.Printf("\nFROM: %s\nСервер остановлен!", op)
+}
+
+func getDriverHandler(conn *pgx.Conn) *handlers.DriverHandler {
+	driverRepo := repository.NewDriverRepository(conn)
+	driverService := service.NewDriverService(driverRepo)
+	return handlers.NewDriverHandler(driverService)
 }
