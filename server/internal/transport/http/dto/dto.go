@@ -5,7 +5,8 @@ import (
 )
 
 type DriverIdRequest struct {
-	DriverId models.DriverId `json:"DriverId"`
+	TrafficViolationId models.TrafficViolationId `json:"TrafficViolationId"`
+	DriverId           models.DriverId           `json:"DriverId"`
 }
 
 type DriverResponse struct {

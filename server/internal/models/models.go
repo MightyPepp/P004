@@ -6,6 +6,8 @@ import (
 
 type DriverId int
 
+type TrafficViolationId int
+
 type TrafficViolation struct {
 	ViolationDate       time.Time `json:"ViolationDate" db:"violation_date"`
 	ViolationLocation   string    `json:"ViolationLocation" db:"violation_location"`

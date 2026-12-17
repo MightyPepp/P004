@@ -34,7 +34,7 @@ func (h *DriverHandler) GetTrafficViolation(w http.ResponseWriter, r *http.Reque
 		return
 	}
 
-	resp.TrafficViolation, err = h.drvServ.GetTrafficViolation(req.DriverId)
+	resp.TrafficViolation, err = h.drvServ.GetTrafficViolation(req.TrafficViolationId)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)
@@ -49,7 +49,16 @@ func (h *DriverHandler) GetTrafficViolation(w http.ResponseWriter, r *http.Reque
 
 	w.Header().Set("Content-Type", "application/json")
 	w.Write([]byte("Ответ\n"))
+	// w.Write([]byte(string(resp.TrafficViolation.ViolationDate))) Подумать как конвертировать (узнать)
+	// w.Write([]byte("\n"))
 	w.Write([]byte(resp.TrafficViolation.ViolationLocation))
+	w.Write([]byte("\n"))
+	w.Write([]byte(resp.TrafficViolation.ViolationType))
+	w.Write([]byte("\n"))
+	w.Write([]byte(resp.TrafficViolation.DriverFIO))
+	w.Write([]byte("\n"))
+	w.Write([]byte(resp.TrafficViolation.VehicleLicensePlate))
+	w.Write([]byte("\n"))
 }
 
 // Для GetTrafficAccident
