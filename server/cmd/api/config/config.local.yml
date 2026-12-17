@@ -7,4 +7,4 @@ logger:
   logger_prefix: "APP-local:"
   path_to_logfile: "/home/mighty-pepp/Projects/P004/server/log/log.txt"
 db:
-  dburl: "localhost://mighty-pepp:password@localhost:5433/p004-db?sslmode=disable"
+  dburl: "postgresql://mighty-pepp:password@localhost:5433/p004-db?sslmode=disable"
