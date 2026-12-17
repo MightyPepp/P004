@@ -35,6 +35,12 @@ func (h *DriverHandler) GetTrafficViolation(w http.ResponseWriter, r *http.Reque
 	}
 
 	resp.TrafficViolation, err = h.drvServ.GetTrafficViolation(req.DriverId)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte("Ошибка запроса к базе:\n"))
+		w.Write([]byte(err.Error()))
+	}
 
 	// - Тут по идее вызывается функция сервиса
 	// - Пусть она будет называться srv.GetTrafficViolation()
@@ -43,7 +49,7 @@ func (h *DriverHandler) GetTrafficViolation(w http.ResponseWriter, r *http.Reque
 
 	w.Header().Set("Content-Type", "application/json")
 	w.Write([]byte("Ответ\n"))
-	w.Write([]byte(resp.TrafficViolation.DriverFIO))
+	w.Write([]byte(resp.TrafficViolation.ViolationLocation))
 }
 
 // Для GetTrafficAccident
