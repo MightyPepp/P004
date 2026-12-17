@@ -1,0 +1,7 @@
+server:
+  port: ":8444"
+  path_to_certfile: "/home/mighty-pepp/Projects/P004/client/cmd/api/secret/certs/client.crt"
+  path_to_keyfile: "/home/mighty-pepp/Projects/P004/client/cmd/api/secret/private/client.key"
+logger:
+  logger_prefix: "APP-CLIENT-local:"
+  path_to_logfile: "/home/mighty-pepp/Projects/P004/client/log/log.txt"
