@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"flag"
+	"net/http"
 	"os"
 	"os/signal"
 	cfg "p004/internal/app-configuration"
@@ -37,6 +38,18 @@ func main() {
 	healthHandler := handlers.NewHealthHandler()
 
 	mux.Handle("/health", healthHandler)
+	mux.HandleFunc("/gibdd/homepage", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/homepage.html")
+	})
+	mux.HandleFunc("/gibdd/driver", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/driver.html")
+	})
+	mux.HandleFunc("/gibdd/inspector", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/inspector.html")
+	})
+	mux.HandleFunc("/gibdd/register", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/register.html")
+	})
 
 	// ++++++++++++++++++++В отдельной горутине запускаем сервер++++++++++++++++++++
 	go func() {

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГИБДД — Инспектор</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 24px; }
+        .container { max-width: 720px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        h1 { color: #1a3c5e; margin-top: 0; }
+        h2 { color: #1a3c5e; font-size: 18px; margin-top: 28px; }
+        label { display: block; margin-top: 10px; font-size: 14px; color: #333; }
+        input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { margin-top: 12px; padding: 10px 16px; border: none; border-radius: 6px; background: #1a3c5e; color: #fff; cursor: pointer; }
+        button:hover { background: #2b5a87; }
+        .result { margin-top: 12px; padding: 10px; background: #f0f4f8; border-radius: 6px; font-family: monospace; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
+        .back { display: inline-block; margin-bottom: 16px; color: #1a3c5e; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a class="back" href="/gibdd/homepage">← Назад к выбору роли</a>
+        <h1>Инспектор</h1>
+
+        <h2>Зарегистрировать нарушение</h2>
+        <label>ID водителя</label>
+        <input id="violDriverId" type="number">
+        <label>Дата нарушения</label>
+        <input id="violDate" type="date">
+        <label>Время нарушения</label>
+        <input id="violTime" type="time">
+        <label>Место нарушения</label>
+        <input id="violLocation" type="text">
+        <label>Тип нарушения</label>
+        <input id="violType" type="text">
+        <button onclick="registerViolation()">Отправить</button>
+        <div class="result" id="violResult">—</div>
+
+        <h2>Зарегистрировать ДТП</h2>
+        <label>Дата ДТП</label>
+        <input id="accDate" type="date">
+        <label>Время ДТП</label>
+        <input id="accTime" type="time">
+        <label>Место ДТП</label>
+        <input id="accLocation" type="text">
+        <label>Описание</label>
+        <textarea id="accDescription" rows="3"></textarea>
+        <button onclick="registerAccident()">Отправить</button>
+        <div class="result" id="accResult">—</div>
+
+        <h2>Добавить схему ДТП</h2>
+        <label>ID ДТП</label>
+        <input id="diagAccidentId" type="number">
+        <label>Описание схемы</label>
+        <textarea id="diagDescription" rows="3"></textarea>
+        <button onclick="addAccidentDiagram()">Отправить</button>
+        <div class="result" id="diagResult">—</div>
+
+        <h2>Добавить участие в ДТП</h2>
+        <label>ID ДТП</label>
+        <input id="invAccidentId" type="number">
+        <label>ID водителя</label>
+        <input id="invDriverId" type="number">
+        <label>ID ТС</label>
+        <input id="invVehicleId" type="number">
+        <label>Степень повреждений</label>
+        <input id="invDamage" type="text">
+        <label>Виновность</label>
+        <input id="invCulpability" type="text">
+        <button onclick="addAccidentInvolvement()">Отправить</button>
+        <div class="result" id="invResult">—</div>
+    </div>
+
+    <script>
+        const API_BASE = 'https://localhost:8080';
+
+        async function postJson(path, payload, resultElId) {
+            const el = document.getElementById(resultElId);
+            try {
+                const res = await fetch(API_BASE + path, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const text = await res.text();
+                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
+            } catch (e) {
+                el.textContent = 'Ошибка сети: ' + e.message;
+            }
+        }
+
+        function registerViolation() {
+            postJson('/inspector/register-traffic-violation', {
+                id_driver: Number(document.getElementById('violDriverId').value),
+                violation_date: document.getElementById('violDate').value,
+                violation_time: document.getElementById('violTime').value,
+                violation_location: document.getElementById('violLocation').value,
+                violation_type: document.getElementById('violType').value
+            }, 'violResult');
+        }
+
+        function registerAccident() {
+            postJson('/inspector/register-traffic-accident', {
+                accident_date: document.getElementById('accDate').value,
+                accident_time: document.getElementById('accTime').value,
+                accident_location: document.getElementById('accLocation').value,
+                accident_description: document.getElementById('accDescription').value
+            }, 'accResult');
+        }
+
+        function addAccidentDiagram() {
+            postJson('/inspector/add-accident-diagram', {
+                id_accident: Number(document.getElementById('diagAccidentId').value),
+                diagram_description: document.getElementById('diagDescription').value
+            }, 'diagResult');
+        }
+
+        function addAccidentInvolvement() {
+            postJson('/inspector/add-accident-involvement', {
+                id_accident: Number(document.getElementById('invAccidentId').value),
+                id_driver: Number(document.getElementById('invDriverId').value),
+                id_vehicle: Number(document.getElementById('invVehicleId').value),
+                damage_degree: document.getElementById('invDamage').value,
+                culpability: document.getElementById('invCulpability').value
+            }, 'invResult');
+        }
+    </script>
+</body>
+</html>

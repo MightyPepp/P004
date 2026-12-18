@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГИБДД — Выбор роли</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 480px;
+            width: 100%;
+        }
+        h1 {
+            margin-top: 0;
+            font-size: 24px;
+            color: #1a3c5e;
+        }
+        p {
+            color: #555;
+            margin-bottom: 28px;
+        }
+        .role-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        button {
+            padding: 14px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #1a3c5e;
+            color: #fff;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #2b5a87;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Деятельность ГИБДД</h1>
+        <p>Выберите роль для входа в систему</p>
+
+        <div class="role-buttons">
+            <button onclick="goTo('/gibdd/driver')">Водитель</button>
+            <button onclick="goTo('/gibdd/inspector')">Инспектор</button>
+            <button onclick="goTo('/gibdd/register')">Сотрудник регистрационного отдела</button>
+        </div>
+    </div>
+
+    <script>
+        function goTo(path) {
+            window.location.href = path;
+        }
+    </script>
+</body>
+</html>
