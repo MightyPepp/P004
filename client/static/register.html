@@ -15,6 +15,7 @@
         button:hover { background: #2b5a87; }
         .result { margin-top: 12px; padding: 10px; background: #f0f4f8; border-radius: 6px; font-family: monospace; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
         .back { display: inline-block; margin-bottom: 16px; color: #1a3c5e; text-decoration: none; }
+        .hint { font-size: 12px; color: #777; margin-top: 4px; }
     </style>
 </head>
 <body>
@@ -24,58 +25,65 @@
 
         <h2>Зарегистрировать водителя</h2>
         <label>ФИО</label>
-        <input id="drvFio" type="text">
+        <input id="drvFio" type="text" placeholder="Иванов Иван Иванович">
+
         <label>Дата рождения</label>
         <input id="drvBirthday" type="date">
+        <div class="hint">Должна проходить проверку возраста (триггер в БД)</div>
+
         <label>Адрес</label>
-        <input id="drvAddress" type="text">
+        <input id="drvAddress" type="text" placeholder="г. Москва, ул. Ленина, д. 12">
+
         <label>Телефон</label>
-        <input id="drvPhone" type="text">
-        <button onclick="registerDriver()">Отправить</button>
+        <input id="drvPhone" type="text" placeholder="79001112233">
+        <div class="hint">Только цифры, уникальный номер (в БД стоит UNIQUE)</div>
+
+        <button onclick="registerDriver()">Зарегистрировать</button>
         <div class="result" id="drvResult">—</div>
 
+        <!-- Остальные ручки реготдела пока не реализованы в API.
+             Как только появятся — раскомментируй и поправь пути/поля.
+
         <h2>Зарегистрировать транспортное средство</h2>
-        <label>Госномер</label>
-        <input id="vehPlate" type="text">
-        <label>VIN</label>
-        <input id="vehVin" type="text">
-        <label>Марка</label>
-        <input id="vehMark" type="text">
-        <label>Модель</label>
-        <input id="vehModel" type="text">
-        <label>Год выпуска</label>
-        <input id="vehYear" type="number">
-        <label>Цвет</label>
-        <input id="vehColor" type="text">
-        <button onclick="registerVehicle()">Отправить</button>
-        <div class="result" id="vehResult">—</div>
-
+        ...
         <h2>Зарегистрировать водительское удостоверение</h2>
-        <label>ID водителя</label>
-        <input id="licDriverId" type="number">
-        <label>Дата выдачи</label>
-        <input id="licIssueDate" type="date">
-        <label>Срок действия до</label>
-        <input id="licValidatePeriod" type="date">
-        <button onclick="registerDriverLicense()">Отправить</button>
-        <div class="result" id="licResult">—</div>
-
+        ...
         <h2>Зарегистрировать управление ТС</h2>
-        <label>ID водителя</label>
-        <input id="drvVehDriverId" type="number">
-        <label>ID ТС</label>
-        <input id="drvVehVehicleId" type="number">
-        <button onclick="registerDriving()">Отправить</button>
-        <div class="result" id="drvVehResult">—</div>
+        ...
+        -->
     </div>
 
     <script>
-        const API_BASE = 'https://localhost:8080';
+        const API_BASE = 'https://localhost:8443';
 
-        async function postJson(path, payload, resultElId) {
-            const el = document.getElementById(resultElId);
+        async function registerDriver() {
+            const el = document.getElementById('drvResult');
+
+            const fio = document.getElementById('drvFio').value.trim();
+            const birthdayRaw = document.getElementById('drvBirthday').value;
+            const address = document.getElementById('drvAddress').value.trim();
+            const phone = document.getElementById('drvPhone').value.trim();
+
+            if (!fio || !birthdayRaw || !address || !phone) {
+                el.textContent = 'Заполните все поля';
+                return;
+            }
+
+            // <input type="date"> даёт YYYY-MM-DD, а Go time.Time ждёт RFC3339.
+            const birthday = birthdayRaw + 'T00:00:00Z';
+
+            // Точная форма рабочего curl: обёртка DriverToAdd.
+            const payload = {
+                DriverToAdd: {
+                    FIO: fio,
+                    Birthday: birthday,
+                    Address: address,
+                    PhoneNumber: phone
+                }
+            };
+
             try {
-                const res = await fetch(API_BASE + path, {
+                const res = await fetch(API_BASE + '/register-departement/register-driver', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
@@ -85,41 +93,6 @@
             } catch (e) {
                 el.textContent = 'Ошибка сети: ' + e.message;
             }
-        }
-
-        function registerDriver() {
-            postJson('/register-departement/register-driver', {
-                fio: document.getElementById('drvFio').value,
-                birthday: document.getElementById('drvBirthday').value,
-                address: document.getElementById('drvAddress').value,
-                phone_number: document.getElementById('drvPhone').value
-            }, 'drvResult');
-        }
-
-        function registerVehicle() {
-            postJson('/register-departement/vehicle', {
-                license_plate: document.getElementById('vehPlate').value,
-                vin: document.getElementById('vehVin').value,
-                mark: document.getElementById('vehMark').value,
-                model: document.getElementById('vehModel').value,
-                year_of_manufacture: Number(document.getElementById('vehYear').value),
-                color: document.getElementById('vehColor').value
-            }, 'vehResult');
-        }
-
-        function registerDriverLicense() {
-            postJson('/register-departement/register-driver-license', {
-                id_driver: Number(document.getElementById('licDriverId').value),
-                issue_date: document.getElementById('licIssueDate').value,
-                validate_period: document.getElementById('licValidatePeriod').value
-            }, 'licResult');
-        }
-
-        function registerDriving() {
-            postJson('/register-departement/register-driving', {
-                id_driver: Number(document.getElementById('drvVehDriverId').value),
-                id_vehicle: Number(document.getElementById('drvVehVehicleId').value)
-            }, 'drvVehResult');
         }
     </script>
 </body>

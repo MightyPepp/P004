@@ -35,4 +35,6 @@ go.work.sum
 
 **/secret/
 
-**log/
+**/log/
+
+*.txt
