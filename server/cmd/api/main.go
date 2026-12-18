@@ -50,7 +50,7 @@ func main() {
 	}
 
 	driverHandler := getDriverHandler(conn)
-	// inspectorHandler := handlers.NewInspectorHandler(conn)
+	inspectorHandler := getInspectorHandler(conn)
 	RegistryHandler := getRegistryHandler(conn)
 	healthHandler := handlers.NewHealthHandler()
 
@@ -59,7 +59,7 @@ func main() {
 	// mux.Handle("/driver/get-driver-license", handlers.driverHandler.GetDriverLicense)
 	// mux.Handle("/driver/get-vehicle", handlers.driverHandler.GetVehicle)
 	//
-	// mux.Handle("/inspector/register-traffic-violation", handlers.inspectorHandler.RegisterTrafficViolation)
+	mux.HandleFunc("/inspector/register-traffic-violation", inspectorHandler.RegisterTrafficViolation)
 	// mux.Handle("/inspector/register-traffic-accident", handlers.inspectorHandler.RegisterTrafficAccident)
 	// mux.Handle("/inspector/add-accident-diagram", handlers.inspectorHandler.AddAccidentDiagram)
 	// mux.Handle("/inspector/add-accident-involvement", handlers.inspectorHandler.AddAccidentInvolvement)
@@ -93,6 +93,12 @@ func getDriverHandler(conn *pgx.Conn) *handlers.DriverHandler {
 	driverRepo := repository.NewDriverRepository(conn)
 	driverService := service.NewDriverService(driverRepo)
 	return handlers.NewDriverHandler(driverService)
+}
+
+func getInspectorHandler(conn *pgx.Conn) *handlers.InspectorHandler {
+	inspectorRepo := repository.NewInspectorRepository(conn)
+	inspectorService := service.NewInspectorService(inspectorRepo)
+	return handlers.NewInspectorHandler(inspectorService)
 }
 
 func getRegistryHandler(conn *pgx.Conn) *handlers.RegistryHandler {

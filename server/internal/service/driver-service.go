@@ -17,7 +17,7 @@ func NewDriverService(_drvRepo *repo.DriverRepository) *DriverService {
 
 // Для GetTrafficViolation
 
-func (s *DriverService) GetTrafficViolation(id models.TrafficViolationId) (tv models.TrafficViolation, err error) {
+func (s *DriverService) GetTrafficViolation(id models.TrafficViolationId) (tv models.GetTrafficViolation, err error) {
 	tv, err = s.drvRepo.GetTrafficViolation(id)
 
 	if err != nil {

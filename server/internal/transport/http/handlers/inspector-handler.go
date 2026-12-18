@@ -1,0 +1,62 @@
+package handlers
+
+import (
+	"encoding/json"
+	"log"
+	"net/http"
+
+	dto "p004/internal/transport/http/dto"
+
+	srv "p004/internal/service"
+)
+
+type InspectorHandler struct {
+	insServ *srv.InspectorService
+}
+
+func NewInspectorHandler(_insServ *srv.InspectorService) *InspectorHandler {
+	return &InspectorHandler{
+		insServ: _insServ,
+	}
+}
+
+// Для RegisterTrafficViolation
+
+func (h *InspectorHandler) RegisterTrafficViolation(w http.ResponseWriter, r *http.Request) {
+	var req dto.RegisterTrafficViolationRequest
+	defer r.Body.Close()
+
+	err := json.NewDecoder(r.Body).Decode(&req)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		w.Write([]byte("Ошибка при парсинге dto нарушения"))
+		return
+	}
+
+	log.Printf("Распарсили %s", req.TrafficViolation)
+
+	err = h.insServ.RegisterTrafficViolation(req.TrafficViolation)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte("Ошибка запроса к базе по register-driver:\n"))
+		w.Write([]byte(err.Error()))
+		return
+	}
+
+	// - Тут по идее вызывается функция сервиса
+	// - Пусть она будет называться srv.GetTrafficViolation()
+	// - - А сервис вызывает функцию репозитория
+	// - - Пусть она будет называться repo.GetTrafficViolation()
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte("Ответ\n"))
+}
+
+// Для GetTrafficAccident
+
+// Для GetDriverLicense
+
+// Для GetVehicle

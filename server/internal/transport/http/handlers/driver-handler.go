@@ -22,8 +22,8 @@ func NewDriverHandler(_drvServ *srv.DriverService) *DriverHandler {
 // Для GetTrafficViolation
 
 func (h *DriverHandler) GetTrafficViolation(w http.ResponseWriter, r *http.Request) {
-	var req dto.DriverIdRequest
-	var resp dto.DriverResponse
+	var req dto.GetTrafficViolationByDriverIdRequest
+	var resp dto.GetTrafficViolationByDriverResponse
 	defer r.Body.Close()
 
 	err := json.NewDecoder(r.Body).Decode(&req)

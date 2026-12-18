@@ -19,7 +19,7 @@ func NewDriverRepository(_DBConn *pgx.Conn) *DriverRepository {
 
 // Для GetTrafficViolation
 
-func (r *DriverRepository) GetTrafficViolation(id models.TrafficViolationId) (tv models.TrafficViolation, err error) {
+func (r *DriverRepository) GetTrafficViolation(id models.TrafficViolationId) (tv models.GetTrafficViolation, err error) {
 
 	query := `
 		SELECT
@@ -39,7 +39,7 @@ func (r *DriverRepository) GetTrafficViolation(id models.TrafficViolationId) (tv
 		return tv, err
 	}
 
-	tv, err = pgx.CollectOneRow(rows, pgx.RowToStructByName[models.TrafficViolation])
+	tv, err = pgx.CollectOneRow(rows, pgx.RowToStructByName[models.GetTrafficViolation])
 	if err != nil {
 		return tv, err
 	}

@@ -6,13 +6,19 @@ import (
 
 // Для domain-entity-driver
 
-type DriverIdRequest struct {
+type GetTrafficViolationByDriverIdRequest struct {
 	TrafficViolationId models.TrafficViolationId `json:"TrafficViolationId"`
 	DriverId           models.DriverId           `json:"DriverId"`
 }
 
-type DriverResponse struct {
-	TrafficViolation models.TrafficViolation `json:"TrafficViolation"`
+type GetTrafficViolationByDriverResponse struct {
+	TrafficViolation models.GetTrafficViolation `json:"TrafficViolation"`
+}
+
+// Для domain-entity-inspector
+
+type RegisterTrafficViolationRequest struct {
+	TrafficViolation models.RegisterTrafficViolation `json:"TrafficViolation"`
 }
 
 // Для domain-entity-registry

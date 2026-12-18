@@ -8,12 +8,22 @@ type DriverId int
 
 type TrafficViolationId int
 
-type TrafficViolation struct {
+type GetTrafficViolation struct {
 	ViolationDate       time.Time `json:"ViolationDate" db:"violation_date"`
 	ViolationLocation   string    `json:"ViolationLocation" db:"violation_location"`
 	ViolationType       string    `json:"ViolationType" db:"violation_type"`
 	DriverFIO           string    `json:"DriverFIO" db:"fio"`
 	VehicleLicensePlate string    `json:"VehicleLicensePlate" db:"license_plate"`
+}
+
+type RegisterTrafficViolation struct {
+	IdDriver          int       `json:"IdDriver" db:"id_driver"`
+	IdVehicle         int       `json:"IdVehicle" db:"id_vehicle"`
+	ViolationDate     time.Time `json:"ViolationDate" db:"violation_date"`
+	ViolationTime     string    `json:"ViolationTime" db:"violation_time"` // Postgre распарсит через CAST в TIME :)
+	ViolationLocation string    `json:"ViolationLocation" db:"violation_location"`
+	ViolationType     string    `json:"ViolationType" db:"violation_type"`
+	FineAmount        int       `json:"FineAmount" db:"fine_amount"`
 }
 
 type DriverToAdd struct {
