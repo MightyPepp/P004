@@ -51,7 +51,7 @@ func main() {
 
 	driverHandler := getDriverHandler(conn)
 	// inspectorHandler := handlers.NewInspectorHandler(conn)
-	// regDepEmployeeHandler := handlers.NewRegDepEmployeeHandler(conn)
+	RegistryHandler := getRegistryHandler(conn)
 	healthHandler := handlers.NewHealthHandler()
 
 	mux.HandleFunc("/driver/get-traffic-violation", driverHandler.GetTrafficViolation)
@@ -64,7 +64,7 @@ func main() {
 	// mux.Handle("/inspector/add-accident-diagram", handlers.inspectorHandler.AddAccidentDiagram)
 	// mux.Handle("/inspector/add-accident-involvement", handlers.inspectorHandler.AddAccidentInvolvement)
 	//
-	// mux.Handle("/register-departement/register-driver", handlers.regDepEmployeeHandler.RegisterDriver)
+	mux.HandleFunc("/register-departement/register-driver", RegistryHandler.RegisterDriver)
 	// mux.Handle("/register-departement/vehicle", handlers.regDepEmployeeHandler.RegisterVehicle)
 	// mux.Handle("/register-departement/register-driver-license", handlers.regDepEmployeeHandler.RegisterDriverLicense)
 	// mux.Handle("/register-departement/register-driving", handlers.regDepEmployeeHandler.RegisterDriving)
@@ -93,4 +93,10 @@ func getDriverHandler(conn *pgx.Conn) *handlers.DriverHandler {
 	driverRepo := repository.NewDriverRepository(conn)
 	driverService := service.NewDriverService(driverRepo)
 	return handlers.NewDriverHandler(driverService)
+}
+
+func getRegistryHandler(conn *pgx.Conn) *handlers.RegistryHandler {
+	registryRepo := repository.NewRegisterRepository(conn)
+	registryService := service.NewRegistryService(registryRepo)
+	return handlers.NewRegisterHandler(registryService)
 }

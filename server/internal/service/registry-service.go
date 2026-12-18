@@ -1,0 +1,34 @@
+package service
+
+import (
+	models "p004/internal/models"
+	repo "p004/internal/repository"
+)
+
+type RegistryService struct {
+	regRepo *repo.RegistryRepository
+}
+
+func NewRegistryService(_regRepo *repo.RegistryRepository) *RegistryService {
+	return &RegistryService{
+		regRepo: _regRepo,
+	}
+}
+
+// Для RegisterDriver
+
+func (s *RegistryService) RegisterDriver(drvToAdd models.DriverToAdd) (err error) {
+	err = s.regRepo.RegisterDriver(drvToAdd)
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+// Для ___
+
+// Для ___
+
+// Для ___

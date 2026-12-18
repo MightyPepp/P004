@@ -38,7 +38,7 @@ func (h *DriverHandler) GetTrafficViolation(w http.ResponseWriter, r *http.Reque
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)
-		w.Write([]byte("Ошибка запроса к базе:\n"))
+		w.Write([]byte("Ошибка запроса к базе по get-traffic-violation:\n"))
 		w.Write([]byte(err.Error()))
 	}
 
