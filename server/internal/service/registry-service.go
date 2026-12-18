@@ -27,7 +27,17 @@ func (s *RegistryService) RegisterDriver(drvToAdd models.DriverToAdd) (err error
 	return nil
 }
 
-// Для ___
+// Для RegisterVehicle
+
+func (s *RegistryService) RegisterVehicle(vhclToAdd models.VehicleToAdd) (err error) {
+	err = s.regRepo.RegisterVehicle(vhclToAdd)
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
 
 // Для ___
 

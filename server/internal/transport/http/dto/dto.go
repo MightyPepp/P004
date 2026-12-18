@@ -26,3 +26,7 @@ type RegisterTrafficViolationRequest struct {
 type RegisterDriverRequest struct {
 	DriverToAdd models.DriverToAdd `json:"DriverToAdd"`
 }
+
+type RegisterVehicleRequest struct {
+	VehicleToAdd models.VehicleToAdd `json:"VehicleToAdd"`
+}

@@ -65,7 +65,7 @@ func main() {
 	// mux.Handle("/inspector/add-accident-involvement", handlers.inspectorHandler.AddAccidentInvolvement)
 	//
 	mux.HandleFunc("/register-departement/register-driver", RegistryHandler.RegisterDriver)
-	// mux.Handle("/register-departement/vehicle", handlers.regDepEmployeeHandler.RegisterVehicle)
+	mux.HandleFunc("/register-departement/register-vehicle", RegistryHandler.RegisterVehicle)
 	// mux.Handle("/register-departement/register-driver-license", handlers.regDepEmployeeHandler.RegisterDriverLicense)
 	// mux.Handle("/register-departement/register-driving", handlers.regDepEmployeeHandler.RegisterDriving)
 	mux.Handle("/health", healthHandler)

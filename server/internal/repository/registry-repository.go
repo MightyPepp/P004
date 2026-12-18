@@ -34,7 +34,31 @@ func (r *RegistryRepository) RegisterDriver(drvToAdd models.DriverToAdd) (err er
 	return nil
 }
 
-// Для ___
+// Для RegisterVehicle
+
+func (r *RegistryRepository) RegisterVehicle(vhclToAdd models.VehicleToAdd) (err error) {
+
+	query := `
+		INSERT INTO vehicle(license_plate, vin, mark, model, year_of_manufacture, color) VALUES
+		($1, $2, $3, $4, $5, $6);
+	`
+
+	_, err = r.DBConn.Exec(
+		context.Background(),
+		query,
+		vhclToAdd.LicensePlate,
+		vhclToAdd.VIN,
+		vhclToAdd.Mark,
+		vhclToAdd.Model,
+		vhclToAdd.YearOfManufacture,
+		vhclToAdd.Color,
+	)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
 
 // Для ___
 
