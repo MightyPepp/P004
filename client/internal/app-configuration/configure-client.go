@@ -20,6 +20,7 @@ func GetAndConfigServerFunc(cfg *AppConfig) (server *http.Server, mux *http.Serv
 	server = &http.Server{
 		Addr: cfg.ServerConfig.Port,
 		TLSConfig: &tls.Config{
+			ClientAuth:   tls.NoClientCert,
 			Certificates: []tls.Certificate{cert},
 		},
 	}
