@@ -34,7 +34,7 @@ func (h *InspectorHandler) RegisterTrafficViolation(w http.ResponseWriter, r *ht
 		return
 	}
 
-	log.Printf("Распарсили %s", req.TrafficViolation)
+	log.Printf("Распарсили %+v", req.TrafficViolation)
 
 	err = h.insServ.RegisterTrafficViolation(req.TrafficViolation)
 	if err != nil {

@@ -34,7 +34,7 @@ func (h *RegistryHandler) RegisterDriver(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	log.Printf("Распарсили %s", req.DriverToAdd)
+	log.Printf("Распарсили %+v", req.DriverToAdd)
 
 	err = h.regServ.RegisterDriver(req.DriverToAdd)
 	if err != nil {
