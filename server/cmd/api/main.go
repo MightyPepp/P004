@@ -39,7 +39,8 @@ func main() {
 
 	// ++++++++++++++++++++I guess здесь оборачиваем mux в logging middleware++++++++++++++++++++
 	loggingMux := middleware.LoggingMiddleware(mux, appLogger)
-	appServer.Handler = loggingMux
+	CORSMux := middleware.CORSMiddleware(loggingMux)
+	appServer.Handler = CORSMux
 
 	// ++++++++++++++++++++Создаём и регистрируем обработчики++++++++++++++++++++
 	conn, err := pgx.Connect(context.Background(), dburl)

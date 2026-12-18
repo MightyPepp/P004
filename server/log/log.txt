@@ -158,3 +158,8 @@ FROM: main
 APP-local:
 FROM: main
 Сервер остановлен!
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:Запрос на: /health
+APP-local:Запрос на: /driver/get-traffic-violation
