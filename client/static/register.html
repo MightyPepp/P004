@@ -80,12 +80,17 @@
         <button onclick="registerDriverLicense()">Зарегистрировать</button>
         <div class="result" id="dlResult">—</div>
 
-        <!-- Остальные ручки реготдела пока не реализованы в API.
-             Как только появятся — раскомментируй и поправь пути/поля.
-
         <h2>Зарегистрировать управление ТС</h2>
-        ...
-        -->
+        <label>ID транспортного средства</label>
+        <input id="drvngIdVehicle" type="number" placeholder="12" min="1">
+        <div class="hint">ID уже зарегистрированного ТС</div>
+
+        <label>ID водителя</label>
+        <input id="drvngIdDriver" type="number" placeholder="24" min="1">
+        <div class="hint">ID уже зарегистрированного водителя</div>
+
+        <button onclick="registerDriving()">Зарегистрировать</button>
+        <div class="result" id="drvngResult">—</div>
     </div>
 
     <script>
@@ -211,6 +216,45 @@
 
             try {
                 const res = await fetch(API_BASE + '/register-departement/register-driver-license', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const text = await res.text();
+                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
+            } catch (e) {
+                el.textContent = 'Ошибка сети: ' + e.message;
+            }
+        }
+
+        async function registerDriving() {
+            const el = document.getElementById('drvngResult');
+
+            const idVehicleRaw = document.getElementById('drvngIdVehicle').value.trim();
+            const idDriverRaw = document.getElementById('drvngIdDriver').value.trim();
+
+            if (!idVehicleRaw || !idDriverRaw) {
+                el.textContent = 'Заполните все поля';
+                return;
+            }
+
+            const idVehicle = parseInt(idVehicleRaw, 10);
+            const idDriver = parseInt(idDriverRaw, 10);
+            if (isNaN(idVehicle) || isNaN(idDriver)) {
+                el.textContent = 'ID должны быть числами';
+                return;
+            }
+
+            // Точная форма рабочего curl: обёртка DrivingToAdd.
+            const payload = {
+                DrivingToAdd: {
+                    IdVehicle: idVehicle,
+                    IdDriver: idDriver
+                }
+            };
+
+            try {
+                const res = await fetch(API_BASE + '/register-departement/register-driving', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
