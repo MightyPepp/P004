@@ -286,3 +286,4 @@ FROM: main
 Запуск сервера на :8443...
 APP-local:Запрос на: /inspector/register-accident-diagram
 APP-local:Запрос на: /inspector/register-accident-diagram
+APP-local:Запрос на: /inspector/register-accident-diagram

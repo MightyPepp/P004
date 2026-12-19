@@ -69,11 +69,21 @@
         <button onclick="registerTrafficAccident()">Зарегистрировать</button>
         <div class="result" id="accResult">—</div>
 
+        <h2>Добавить схему ДТП</h2>
+
+        <label>ID ДТП</label>
+        <input id="diagAccidentId" type="number" placeholder="например, 1" min="1">
+        <div class="hint">ID уже зарегистрированного ДТП (у каждого ДТП схема одна — UNIQUE в БД)</div>
+
+        <label>Описание схемы ДТП</label>
+        <input id="diagDescription" type="text" placeholder="Схема расположения ТС после столкновения">
+
+        <button onclick="registerAccidentDiagram()">Зарегистрировать</button>
+        <div class="result" id="diagResult">—</div>
+
         <!-- Остальные ручки инспектора пока не реализованы в API.
              Как только появятся — раскомментируй и поправь пути/поля.
 
-        <h2>Добавить схему ДТП</h2>
-        ...
         <h2>Добавить участие в ДТП</h2>
         ...
         -->
@@ -159,6 +169,44 @@
 
             try {
                 const res = await fetch(API_BASE + '/inspector/register-traffic-accident', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const text = await res.text();
+                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
+            } catch (e) {
+                el.textContent = 'Ошибка сети: ' + e.message;
+            }
+        }
+
+        async function registerAccidentDiagram() {
+            const el = document.getElementById('diagResult');
+
+            const idAccidentRaw = document.getElementById('diagAccidentId').value.trim();
+            const description = document.getElementById('diagDescription').value.trim();
+
+            if (!idAccidentRaw || !description) {
+                el.textContent = 'Заполните все поля';
+                return;
+            }
+
+            const idAccident = parseInt(idAccidentRaw, 10);
+            if (isNaN(idAccident)) {
+                el.textContent = 'ID ДТП должен быть числом';
+                return;
+            }
+
+            // Точная форма рабочего curl: обёртка AccidentDiagram.
+            const payload = {
+                AccidentDiagram: {
+                    IdAccident: idAccident,
+                    AccidentDescription: description
+                }
+            };
+
+            try {
+                const res = await fetch(API_BASE + '/inspector/register-accident-diagram', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
