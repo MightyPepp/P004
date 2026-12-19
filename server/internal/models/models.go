@@ -53,3 +53,10 @@ type DrivingToAdd struct {
 	IdVehicle int `json:"IdVehicle" db:"id_vehicle"`
 	IdDriver  int `json:"IdDriver" db:"id_driver"`
 }
+
+type TrafficAccidentToAdd struct {
+	AccidentDate        time.Time `json:"AccidentDate" db:"accident_time"`
+	AccidentTime        string    `json:"AccidentTime" db:"accident_time"` // Postgre распарсит через CAST в TIME :)
+	AccidentLocation    string    `json:"AccidentLocation" db:"accident_location"`
+	AccidentDescription string    `json:"AccidentDescription" db:"accident_description"`
+}

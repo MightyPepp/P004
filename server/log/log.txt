@@ -264,3 +264,7 @@ FROM: main
 Запуск сервера на :8443...
 APP-local:Запрос на: /register-departement/register-driving
 APP-local:Запрос на: /register-departement/register-driving
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:Запрос на: /inspector/register-traffic-accident

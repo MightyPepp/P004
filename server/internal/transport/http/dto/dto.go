@@ -4,36 +4,55 @@ import (
 	models "p004/internal/models"
 )
 
-// Для domain-entity-driver
+// ++++++++++++++++++++Для domain-entity-driver++++++++++++++++++++
+// TODO: убрать излишние кастомные int типы
 
-type GetTrafficViolationByDriverIdRequest struct {
+// Для GetTrafficViolation
+
+type GetTrafficViolationByTrafficViolationIdIdRequest struct {
 	TrafficViolationId models.TrafficViolationId `json:"TrafficViolationId"`
 	DriverId           models.DriverId           `json:"DriverId"`
 }
 
-type GetTrafficViolationByDriverResponse struct {
+type GetTrafficViolationByTrafficViolationIdIdResponse struct {
 	TrafficViolation models.GetTrafficViolation `json:"TrafficViolation"`
 }
 
-// Для domain-entity-inspector
+// ++++++++++++++++++++Для domain-entity-inspector++++++++++++++++++++
+
+// Для RegisterTrafficViolation
 
 type RegisterTrafficViolationRequest struct {
 	TrafficViolation models.RegisterTrafficViolation `json:"TrafficViolation"`
 }
 
-// Для domain-entity-registry
+// Для RegisterTrafficAccident
+
+type RegisterTrafficAccidentRequest struct {
+	TrafficAccident models.TrafficAccidentToAdd `json:"TrafficAccident"`
+}
+
+// ++++++++++++++++++++Для domain-entity-registry++++++++++++++++++++
+
+// Для RegisterDriver
 
 type RegisterDriverRequest struct {
 	DriverToAdd models.DriverToAdd `json:"DriverToAdd"`
 }
 
+// Для RegisterVehicle
+
 type RegisterVehicleRequest struct {
 	VehicleToAdd models.VehicleToAdd `json:"VehicleToAdd"`
 }
 
+// Для RegisterDriverLicense
+
 type RegisterDriverLicenseRequest struct {
 	DriverLicenseToAdd models.DriverLicenseToAdd `json:"DriverLicenseToAdd"`
 }
+
+// Для RegisterDriving
 
 type RegisterDrivingRequest struct {
 	DrivingToAdd models.DrivingToAdd `json:"DrivingToAdd"`

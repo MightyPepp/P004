@@ -27,7 +27,17 @@ func (s *InspectorService) RegisterTrafficViolation(trffcVltn models.RegisterTra
 	return nil
 }
 
-// Для ___
+// Для RegisterTrafficAccident
+
+func (s *InspectorService) RegisterTrafficAccident(trffcAccdnt models.TrafficAccidentToAdd) (err error) {
+	err = s.insRepo.RegisterTrafficAccident(trffcAccdnt)
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
 
 // Для ___
 

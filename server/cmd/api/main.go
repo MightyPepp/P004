@@ -60,7 +60,7 @@ func main() {
 	// mux.Handle("/driver/get-vehicle", handlers.driverHandler.GetVehicle)
 	//
 	mux.HandleFunc("/inspector/register-traffic-violation", inspectorHandler.RegisterTrafficViolation)
-	// mux.Handle("/inspector/register-traffic-accident", handlers.inspectorHandler.RegisterTrafficAccident)
+	mux.HandleFunc("/inspector/register-traffic-accident", inspectorHandler.RegisterTrafficAccident)
 	// mux.Handle("/inspector/add-accident-diagram", handlers.inspectorHandler.AddAccidentDiagram)
 	// mux.Handle("/inspector/add-accident-involvement", handlers.inspectorHandler.AddAccidentInvolvement)
 	//

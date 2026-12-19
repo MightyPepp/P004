@@ -43,7 +43,28 @@ func (r *InspectorRepository) RegisterTrafficViolation(trffcVltn models.Register
 	return nil
 }
 
-// Для ___
+// Для RegisterTrafficAccident
+
+func (r *InspectorRepository) RegisterTrafficAccident(trffcAccdnt models.TrafficAccidentToAdd) (err error) {
+	query := `
+		INSERT INTO traffic_accident(accident_date, accident_time, accident_location, accident_description) VALUES
+		($1, CAST($2 AS TIME), $3, $4);
+	`
+
+	_, err = r.DBConn.Exec(
+		context.Background(),
+		query,
+		trffcAccdnt.AccidentDate,
+		trffcAccdnt.AccidentTime,
+		trffcAccdnt.AccidentLocation,
+		trffcAccdnt.AccidentDescription,
+	)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
 
 // Для ___
 

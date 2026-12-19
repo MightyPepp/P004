@@ -55,7 +55,40 @@ func (h *InspectorHandler) RegisterTrafficViolation(w http.ResponseWriter, r *ht
 	w.Write([]byte("Ответ\n"))
 }
 
-// Для GetTrafficAccident
+// Для RegisterTrafficViolation
+
+func (h *InspectorHandler) RegisterTrafficAccident(w http.ResponseWriter, r *http.Request) {
+	var req dto.RegisterTrafficAccidentRequest
+	defer r.Body.Close()
+
+	err := json.NewDecoder(r.Body).Decode(&req)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		w.Write([]byte("Ошибка при парсинге dto ДТП"))
+		return
+	}
+
+	log.Printf("Распарсили %+v", req.TrafficAccident)
+
+	err = h.insServ.RegisterTrafficAccident(req.TrafficAccident)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte("Ошибка запроса к базе по register-traffic-accident:\n"))
+		w.Write([]byte(err.Error()))
+		return
+	}
+
+	// - Тут по идее вызывается функция сервиса
+	// - Пусть она будет называться srv.GetTrafficViolation()
+	// - - А сервис вызывает функцию репозитория
+	// - - Пусть она будет называться repo.GetTrafficViolation()
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte("Ответ\n"))
+}
 
 // Для GetDriverLicense
 
