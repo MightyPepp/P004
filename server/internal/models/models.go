@@ -30,6 +30,15 @@ type GetDriverLicense struct {
 	Category       string    `json:"Category" db:"category"`
 }
 
+type GetVehicle struct {
+	LicensePlate      string `json:"LicensePlate" db:"license_plate"`
+	VIN               string `json:"VIN" db:"vin"`
+	Mark              string `json:"Mark" db:"mark"`
+	Model             string `json:"Model" db:"model"`
+	YearOfManufacture int    `json:"YearOfManufacture" db:"year_of_manufacture"`
+	Color             string `json:"Color" db:"color"`
+}
+
 type RegisterTrafficViolation struct {
 	IdDriver          int       `json:"IdDriver" db:"id_driver"`
 	IdVehicle         int       `json:"IdVehicle" db:"id_vehicle"`

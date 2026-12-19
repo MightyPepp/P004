@@ -38,6 +38,16 @@ type GetDriverLicenseByDriverLicenseIdResponse struct {
 	DriverLicense models.GetDriverLicense `json:"DriverLicense"`
 }
 
+// Для GetVehicle
+
+type GetVehicleByVehicleIdRequest struct {
+	VehicleId int `json:"VehicleId"`
+}
+
+type GetVehicleByVehicleIdResponse struct {
+	Vehicle models.GetVehicle `json:"Vehicle"`
+}
+
 // ++++++++++++++++++++Для domain-entity-inspector++++++++++++++++++++
 
 // Для RegisterTrafficViolation
