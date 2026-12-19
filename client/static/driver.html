@@ -35,16 +35,16 @@
         <button onclick="getAccident()">Запросить</button>
         <div class="result" id="accidentResult">—</div>
 
+        <h2>Получить водительское удостоверение</h2>
+        <label>ID водительского удостоверения</label>
+        <input id="licenseId" type="number" placeholder="например, 1">
+        <button onclick="getDriverLicense()">Запросить</button>
+        <div class="result" id="licenseResult">—</div>
+
         <!-- Остальные ручки пока не реализованы в API.
              Как только появятся — раскомментируй блоки и поправь пути/поля. -->
 
         <!--
-        <h2>Получить водительское удостоверение</h2>
-        <label>ID водителя</label>
-        <input id="licenseDriverId" type="number">
-        <button onclick="getDriverLicense()">Запросить</button>
-        <div class="result" id="licenseResult">—</div>
-
         <h2>Получить транспортные средства</h2>
         <label>ID водителя</label>
         <input id="vehicleDriverId" type="number">
@@ -80,6 +80,22 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ IdAccident: id })
+                });
+                const text = await res.text();
+                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
+            } catch (e) {
+                el.textContent = 'Ошибка сети: ' + e.message;
+            }
+        }
+
+        async function getDriverLicense() {
+            const el = document.getElementById('licenseResult');
+            const id = Number(document.getElementById('licenseId').value);
+            try {
+                const res = await fetch(API_BASE + '/driver/get-driver-license', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ IdDriverLicense: id })
                 });
                 const text = await res.text();
                 el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);

@@ -398,3 +398,7 @@ APP-local:
 FROM: main
 Запуск сервера на :8443...
 APP-local:Запрос на: /driver/get-driver-license
+APP-local:Запрос на: /driver/get-driver-license
+APP-local:Запрос на: /driver/get-driver-license
+APP-local:Запрос на: /driver/get-driver-license
+APP-local:Запрос на: /driver/get-driver-license
