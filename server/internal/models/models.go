@@ -38,6 +38,6 @@ type VehicleToAdd struct {
 	VIN               string `json:"VIN" db:"vin"`
 	Mark              string `json:"Mark" db:"mark"`
 	Model             string `json:"Model" db:"model"`
-	YearOfManufacture string `json:"YearOfManufacture" db:"year_of_manufacture"`
+	YearOfManufacture int    `json:"YearOfManufacture" db:"year_of_manufacture"`
 	Color             string `json:"Color" db:"color"`
 }

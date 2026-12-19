@@ -60,7 +60,7 @@ func (h *RegistryHandler) RegisterVehicle(w http.ResponseWriter, r *http.Request
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusBadRequest)
-		w.Write([]byte("Ошибка при парсинге dto водителя"))
+		w.Write([]byte("Ошибка при парсинге dto транспорта"))
 		return
 	}
 
