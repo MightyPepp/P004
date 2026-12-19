@@ -41,4 +41,14 @@ func (s *DriverService) GetTrafficAccident(id int) (tv models.GetTrafficAccident
 
 // Для GetDriverLicense
 
+func (s *DriverService) GetDriverLicense(id int) (tv models.GetDriverLicense, err error) {
+	tv, err = s.drvRepo.GetDriverLicense(id)
+
+	if err != nil {
+		return tv, err
+	}
+
+	return tv, nil
+}
+
 // Для GetVehicle

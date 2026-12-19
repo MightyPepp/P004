@@ -28,6 +28,16 @@ type GetTrafficAccidentByTrafficAccidentIdResponse struct {
 	TrafficAccident models.GetTrafficAccident `json:"TrafficAccident"`
 }
 
+// Для GetDriverLicense
+
+type GetDriverLicenseByDriverLicenseIdRequest struct {
+	IdDriverLicense int `json:"IdDriverLicense"`
+}
+
+type GetDriverLicenseByDriverLicenseIdResponse struct {
+	DriverLicense models.GetDriverLicense `json:"DriverLicense"`
+}
+
 // ++++++++++++++++++++Для domain-entity-inspector++++++++++++++++++++
 
 // Для RegisterTrafficViolation

@@ -56,7 +56,7 @@ func main() {
 
 	mux.HandleFunc("/driver/get-traffic-violation", driverHandler.GetTrafficViolation)
 	mux.HandleFunc("/driver/get-traffic-accident", driverHandler.GetTrafficAccident)
-	// mux.Handle("/driver/get-driver-license", handlers.driverHandler.GetDriverLicense)
+	mux.HandleFunc("/driver/get-driver-license", driverHandler.GetDriverLicense)
 	// mux.Handle("/driver/get-vehicle", handlers.driverHandler.GetVehicle)
 
 	mux.HandleFunc("/inspector/register-traffic-violation", inspectorHandler.RegisterTrafficViolation)

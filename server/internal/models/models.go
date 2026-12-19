@@ -23,6 +23,13 @@ type GetTrafficAccident struct {
 	AccidentDescription string    `json:"AccidentDescription" db:"accident_description"`
 }
 
+type GetDriverLicense struct {
+	IdDriver       int       `json:"IdDriver" db:"id_driver"`
+	IssueDate      time.Time `json:"IssueDate" db:"issue_date"`
+	ExpirationDate time.Time `json:"ExpirationDate" db:"expiration_date"`
+	Category       string    `json:"Category" db:"category"`
+}
+
 type RegisterTrafficViolation struct {
 	IdDriver          int       `json:"IdDriver" db:"id_driver"`
 	IdVehicle         int       `json:"IdVehicle" db:"id_vehicle"`
