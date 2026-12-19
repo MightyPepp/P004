@@ -34,3 +34,7 @@ type RegisterVehicleRequest struct {
 type RegisterDriverLicenseRequest struct {
 	DriverLicenseToAdd models.DriverLicenseToAdd `json:"DriverLicenseToAdd"`
 }
+
+type RegisterDrivingRequest struct {
+	DrivingToAdd models.DrivingToAdd `json:"DrivingToAdd"`
+}

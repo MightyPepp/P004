@@ -50,3 +50,15 @@ func (s *RegistryService) RegisterDriverLicense(drvrLcnsToAdd models.DriverLicen
 
 	return nil
 }
+
+// Для RegisterDriving
+
+func (s *RegistryService) RegisterDriving(drvngToAdd models.DrivingToAdd) (err error) {
+	err = s.regRepo.RegisterDriving(drvngToAdd)
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}

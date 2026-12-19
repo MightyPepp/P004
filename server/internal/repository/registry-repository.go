@@ -83,3 +83,25 @@ func (r *RegistryRepository) RegisterDriverLicense(drvrLcnsToAdd models.DriverLi
 
 	return nil
 }
+
+// Для RegistryDriving
+
+func (r *RegistryRepository) RegisterDriving(drvngToAdd models.DrivingToAdd) (err error) {
+
+	query := `
+		INSERT INTO driving(id_vehicle, id_driver) VALUES
+		($1, $2);
+	`
+
+	_, err = r.DBConn.Exec(
+		context.Background(),
+		query,
+		drvngToAdd.IdVehicle,
+		drvngToAdd.IdDriver,
+	)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}

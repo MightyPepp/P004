@@ -48,3 +48,8 @@ type DriverLicenseToAdd struct {
 	ExpirationDate time.Time `json:"ExpirationDate" db:"expiration_date"`
 	Category       string    `json:"Category" db:"category"`
 }
+
+type DrivingToAdd struct {
+	IdVehicle int `json:"IdVehicle" db:"id_vehicle"`
+	IdDriver  int `json:"IdDriver" db:"id_driver"`
+}
