@@ -58,16 +58,17 @@ func main() {
 	// mux.Handle("/driver/get-traffic-accident", handlers.driverHandler.GetTrafficAccident)
 	// mux.Handle("/driver/get-driver-license", handlers.driverHandler.GetDriverLicense)
 	// mux.Handle("/driver/get-vehicle", handlers.driverHandler.GetVehicle)
-	//
+
 	mux.HandleFunc("/inspector/register-traffic-violation", inspectorHandler.RegisterTrafficViolation)
 	mux.HandleFunc("/inspector/register-traffic-accident", inspectorHandler.RegisterTrafficAccident)
-	// mux.Handle("/inspector/add-accident-diagram", handlers.inspectorHandler.AddAccidentDiagram)
+	mux.HandleFunc("/inspector/register-accident-diagram", inspectorHandler.RegisterAccidentDiagram)
 	// mux.Handle("/inspector/add-accident-involvement", handlers.inspectorHandler.AddAccidentInvolvement)
-	//
+
 	mux.HandleFunc("/register-departement/register-driver", RegistryHandler.RegisterDriver)
 	mux.HandleFunc("/register-departement/register-vehicle", RegistryHandler.RegisterVehicle)
 	mux.HandleFunc("/register-departement/register-driver-license", RegistryHandler.RegisterDriverLicense)
 	mux.HandleFunc("/register-departement/register-driving", RegistryHandler.RegisterDriving)
+
 	mux.Handle("/health", healthHandler)
 
 	// ++++++++++++++++++++В отдельной горутине запускаем сервер++++++++++++++++++++

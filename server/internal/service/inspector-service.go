@@ -39,6 +39,16 @@ func (s *InspectorService) RegisterTrafficAccident(trffcAccdnt models.TrafficAcc
 	return nil
 }
 
-// Для ___
+// Для RegisterAccidentDiagram
+
+func (s *InspectorService) RegisterAccidentDiagram(accdntDgrm models.AccidentDiagramToAdd) (err error) {
+	err = s.insRepo.RegisterAccidentDiagram(accdntDgrm)
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
 
 // Для ___

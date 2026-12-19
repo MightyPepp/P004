@@ -42,15 +42,8 @@ func (h *DriverHandler) GetTrafficViolation(w http.ResponseWriter, r *http.Reque
 		w.Write([]byte(err.Error()))
 	}
 
-	// - Тут по идее вызывается функция сервиса
-	// - Пусть она будет называться srv.GetTrafficViolation()
-	// - - А сервис вызывает функцию репозитория
-	// - - Пусть она будет называться repo.GetTrafficViolation()
-
 	w.Header().Set("Content-Type", "application/json")
 	w.Write([]byte("Ответ\n"))
-	// w.Write([]byte(string(resp.TrafficViolation.ViolationDate))) Подумать как конвертировать (узнать)
-	// w.Write([]byte("\n"))
 	w.Write([]byte(resp.TrafficViolation.ViolationLocation))
 	w.Write([]byte("\n"))
 	w.Write([]byte(resp.TrafficViolation.ViolationType))

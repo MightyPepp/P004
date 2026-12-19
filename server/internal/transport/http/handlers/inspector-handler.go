@@ -45,11 +45,6 @@ func (h *InspectorHandler) RegisterTrafficViolation(w http.ResponseWriter, r *ht
 		return
 	}
 
-	// - Тут по идее вызывается функция сервиса
-	// - Пусть она будет называться srv.GetTrafficViolation()
-	// - - А сервис вызывает функцию репозитория
-	// - - Пусть она будет называться repo.GetTrafficViolation()
-
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 	w.Write([]byte("Ответ\n"))
@@ -80,16 +75,39 @@ func (h *InspectorHandler) RegisterTrafficAccident(w http.ResponseWriter, r *htt
 		return
 	}
 
-	// - Тут по идее вызывается функция сервиса
-	// - Пусть она будет называться srv.GetTrafficViolation()
-	// - - А сервис вызывает функцию репозитория
-	// - - Пусть она будет называться repo.GetTrafficViolation()
-
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 	w.Write([]byte("Ответ\n"))
 }
 
-// Для GetDriverLicense
+// Для RegisterAccidentDiagram
+
+func (h *InspectorHandler) RegisterAccidentDiagram(w http.ResponseWriter, r *http.Request) {
+	var req dto.RegisterAccidentDiagramRequest
+	defer r.Body.Close()
+
+	err := json.NewDecoder(r.Body).Decode(&req)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		w.Write([]byte("Ошибка при парсинге dto схемы ДТПП"))
+		return
+	}
+
+	log.Printf("Распарсили %+v", req.AccidentDiagram)
+
+	err = h.insServ.RegisterAccidentDiagram(req.AccidentDiagram)
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte("Ошибка запроса к базе по register-accident-diagram:\n"))
+		w.Write([]byte(err.Error()))
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte("Ответ\n"))
+}
 
 // Для GetVehicle

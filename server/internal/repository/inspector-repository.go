@@ -66,6 +66,25 @@ func (r *InspectorRepository) RegisterTrafficAccident(trffcAccdnt models.Traffic
 	return nil
 }
 
-// Для ___
+// Для RegisterAccidentDiagram
+
+func (r *InspectorRepository) RegisterAccidentDiagram(accdntDgrm models.AccidentDiagramToAdd) (err error) {
+	query := `
+		INSERT INTO accident_diagram(id_accident, accident_description) VALUES
+		($1, $2);
+	`
+
+	_, err = r.DBConn.Exec(
+		context.Background(),
+		query,
+		accdntDgrm.IdAccident,
+		accdntDgrm.AccidentDescription,
+	)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
 
 // Для ___

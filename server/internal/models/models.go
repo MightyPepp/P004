@@ -60,3 +60,8 @@ type TrafficAccidentToAdd struct {
 	AccidentLocation    string    `json:"AccidentLocation" db:"accident_location"`
 	AccidentDescription string    `json:"AccidentDescription" db:"accident_description"`
 }
+
+type AccidentDiagramToAdd struct {
+	IdAccident          int    `json:"IdAccident" db:"id_accident"`
+	AccidentDescription string `json:"AccidentDescription" db:"accident_description"`
+}
