@@ -41,11 +41,31 @@
         <button onclick="registerDriver()">Зарегистрировать</button>
         <div class="result" id="drvResult">—</div>
 
+        <h2>Зарегистрировать транспортное средство</h2>
+        <label>Государственный регистрационный знак</label>
+        <input id="vehLicensePlate" type="text" placeholder="77ААА7">
+
+        <label>VIN</label>
+        <input id="vehVIN" type="text" placeholder="123CM82633A004352">
+
+        <label>Марка</label>
+        <input id="vehMark" type="text" placeholder="Toyota">
+
+        <label>Модель</label>
+        <input id="vehModel" type="text" placeholder="Yaris">
+
+        <label>Год выпуска</label>
+        <input id="vehYear" type="number" placeholder="2010" min="1900" max="2100">
+
+        <label>Цвет</label>
+        <input id="vehColor" type="text" placeholder="White">
+
+        <button onclick="registerVehicle()">Зарегистрировать</button>
+        <div class="result" id="vehResult">—</div>
+
         <!-- Остальные ручки реготдела пока не реализованы в API.
              Как только появятся — раскомментируй и поправь пути/поля.
 
-        <h2>Зарегистрировать транспортное средство</h2>
-        ...
         <h2>Зарегистрировать водительское удостоверение</h2>
         ...
         <h2>Зарегистрировать управление ТС</h2>
@@ -84,6 +104,52 @@
 
             try {
                 const res = await fetch(API_BASE + '/register-departement/register-driver', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const text = await res.text();
+                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
+            } catch (e) {
+                el.textContent = 'Ошибка сети: ' + e.message;
+            }
+        }
+
+        async function registerVehicle() {
+            const el = document.getElementById('vehResult');
+
+            const licensePlate = document.getElementById('vehLicensePlate').value.trim();
+            const vin = document.getElementById('vehVIN').value.trim();
+            const mark = document.getElementById('vehMark').value.trim();
+            const model = document.getElementById('vehModel').value.trim();
+            const yearRaw = document.getElementById('vehYear').value.trim();
+            const color = document.getElementById('vehColor').value.trim();
+
+            if (!licensePlate || !vin || !mark || !model || !yearRaw || !color) {
+                el.textContent = 'Заполните все поля';
+                return;
+            }
+
+            const yearOfManufacture = parseInt(yearRaw, 10);
+            if (isNaN(yearOfManufacture)) {
+                el.textContent = 'Год выпуска должен быть числом';
+                return;
+            }
+
+            // Точная форма рабочего curl: обёртка VehicleToAdd.
+            const payload = {
+                VehicleToAdd: {
+                    LicensePlate: licensePlate,
+                    VIN: vin,
+                    Mark: mark,
+                    Model: model,
+                    YearOfManufacture: yearOfManufacture,
+                    Color: color
+                }
+            };
+
+            try {
+                const res = await fetch(API_BASE + '/register-departement/register-vehicle', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
