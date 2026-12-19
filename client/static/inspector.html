@@ -51,11 +51,27 @@
         <button onclick="registerTrafficViolation()">Зарегистрировать</button>
         <div class="result" id="violResult">—</div>
 
+        <h2>Зарегистрировать ДТП</h2>
+
+        <label>Дата ДТП</label>
+        <input id="accDate" type="date">
+        <div class="hint">Не может быть позже текущей даты (CHECK в БД)</div>
+
+        <label>Время ДТП</label>
+        <input id="accTime" type="time">
+
+        <label>Место ДТП</label>
+        <input id="accLocation" type="text" placeholder="г. Москва, ул. Тверская, д. 7">
+
+        <label>Описание ДТП</label>
+        <input id="accDescription" type="text" placeholder="Столкновение двух автомобилей на перекрёстке">
+
+        <button onclick="registerTrafficAccident()">Зарегистрировать</button>
+        <div class="result" id="accResult">—</div>
+
         <!-- Остальные ручки инспектора пока не реализованы в API.
              Как только появятся — раскомментируй и поправь пути/поля.
 
-        <h2>Зарегистрировать ДТП</h2>
-        ...
         <h2>Добавить схему ДТП</h2>
         ...
         <h2>Добавить участие в ДТП</h2>
@@ -102,6 +118,47 @@
 
             try {
                 const res = await fetch(API_BASE + '/inspector/register-traffic-violation', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const text = await res.text();
+                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
+            } catch (e) {
+                el.textContent = 'Ошибка сети: ' + e.message;
+            }
+        }
+
+        async function registerTrafficAccident() {
+            const el = document.getElementById('accResult');
+
+            const dateRaw = document.getElementById('accDate').value;
+            const timeRaw = document.getElementById('accTime').value;
+            const location = document.getElementById('accLocation').value.trim();
+            const description = document.getElementById('accDescription').value.trim();
+
+            if (!dateRaw || !timeRaw || !location || !description) {
+                el.textContent = 'Заполните все поля';
+                return;
+            }
+
+            // Go time.Time ждёт RFC3339, <input type="date"> даёт YYYY-MM-DD
+            const accidentDate = dateRaw + 'T00:00:00Z';
+
+            // <input type="time"> даёт "HH:MM" — в БД уйдёт через CAST в TIME
+            const accidentTime = timeRaw;
+
+            const payload = {
+                TrafficAccident: {
+                    AccidentDate: accidentDate,
+                    AccidentTime: accidentTime,
+                    AccidentLocation: location,
+                    AccidentDescription: description
+                }
+            };
+
+            try {
+                const res = await fetch(API_BASE + '/inspector/register-traffic-accident', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
