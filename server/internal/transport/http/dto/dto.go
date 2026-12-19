@@ -18,6 +18,16 @@ type GetTrafficViolationByTrafficViolationIdIdResponse struct {
 	TrafficViolation models.GetTrafficViolation `json:"TrafficViolation"`
 }
 
+// Для GetTrafficAccident
+
+type GetTrafficAccidentByTrafficAccidentIdRequest struct {
+	IdAccident int `json:"IdAccident"`
+}
+
+type GetTrafficAccidentByTrafficAccidentIdResponse struct {
+	TrafficAccident models.GetTrafficAccident `json:"TrafficAccident"`
+}
+
 // ++++++++++++++++++++Для domain-entity-inspector++++++++++++++++++++
 
 // Для RegisterTrafficViolation

@@ -55,7 +55,7 @@ func main() {
 	healthHandler := handlers.NewHealthHandler()
 
 	mux.HandleFunc("/driver/get-traffic-violation", driverHandler.GetTrafficViolation)
-	// mux.Handle("/driver/get-traffic-accident", handlers.driverHandler.GetTrafficAccident)
+	mux.HandleFunc("/driver/get-traffic-accident", driverHandler.GetTrafficAccident)
 	// mux.Handle("/driver/get-driver-license", handlers.driverHandler.GetDriverLicense)
 	// mux.Handle("/driver/get-vehicle", handlers.driverHandler.GetVehicle)
 

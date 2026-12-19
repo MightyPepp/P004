@@ -16,6 +16,13 @@ type GetTrafficViolation struct {
 	VehicleLicensePlate string    `json:"VehicleLicensePlate" db:"license_plate"`
 }
 
+type GetTrafficAccident struct {
+	AccidentDate        time.Time `json:"AccidentDate" db:"accident_date"`
+	AccidentTime        string    `json:"AccidentTime" db:"accident_time"` // Postgre распарсит через CAST в TIME :)
+	AccidentLocation    string    `json:"AccidentLocation" db:"accident_location"`
+	AccidentDescription string    `json:"AccidentDescription" db:"accident_description"`
+}
+
 type RegisterTrafficViolation struct {
 	IdDriver          int       `json:"IdDriver" db:"id_driver"`
 	IdVehicle         int       `json:"IdVehicle" db:"id_vehicle"`
