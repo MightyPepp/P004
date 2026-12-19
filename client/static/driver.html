@@ -41,16 +41,11 @@
         <button onclick="getDriverLicense()">Запросить</button>
         <div class="result" id="licenseResult">—</div>
 
-        <!-- Остальные ручки пока не реализованы в API.
-             Как только появятся — раскомментируй блоки и поправь пути/поля. -->
-
-        <!--
-        <h2>Получить транспортные средства</h2>
-        <label>ID водителя</label>
-        <input id="vehicleDriverId" type="number">
-        <button onclick="getVehicles()">Запросить</button>
+        <h2>Получить транспортное средство</h2>
+        <label>ID транспортного средства</label>
+        <input id="vehicleId" type="number" placeholder="например, 1">
+        <button onclick="getVehicle()">Запросить</button>
         <div class="result" id="vehicleResult">—</div>
-        -->
     </div>
 
     <script>
@@ -96,6 +91,22 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ IdDriverLicense: id })
+                });
+                const text = await res.text();
+                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
+            } catch (e) {
+                el.textContent = 'Ошибка сети: ' + e.message;
+            }
+        }
+
+        async function getVehicle() {
+            const el = document.getElementById('vehicleResult');
+            const id = Number(document.getElementById('vehicleId').value);
+            try {
+                const res = await fetch(API_BASE + '/driver/get-vehicle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ VehicleId: id })
                 });
                 const text = await res.text();
                 el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
