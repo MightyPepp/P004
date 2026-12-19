@@ -230,3 +230,21 @@ FROM: main
 APP-local:Запрос на: /register-departement/register-vehicle
 APP-local:Запрос на: /register-departement/register-vehicle
 APP-local:Запрос на: /register-departement/register-driver
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:Запрос на: /health
+APP-local:Запрос на: /register-departement/register-driver-license
+APP-local:
+FROM: main
+Получен SIGTERM, работа сервера завершается...
+APP-local:
+FROM: main
+Ошибка запуска сервера: http: Server closed
+APP-local:
+FROM: main
+Сервер остановлен!
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:Запрос на: /register-departement/register-driver-license

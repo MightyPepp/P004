@@ -41,3 +41,10 @@ type VehicleToAdd struct {
 	YearOfManufacture int    `json:"YearOfManufacture" db:"year_of_manufacture"`
 	Color             string `json:"Color" db:"color"`
 }
+
+type DriverLicenseToAdd struct {
+	IdDriver       int       `json:"IdDriver" db:"id_driver"`
+	IssueDate      time.Time `json:"IssueDate" db:"issue_date"`
+	ExpirationDate time.Time `json:"ExpirationDate" db:"expiration_date"`
+	Category       string    `json:"Category" db:"category"`
+}

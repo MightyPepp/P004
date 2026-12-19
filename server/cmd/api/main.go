@@ -66,7 +66,7 @@ func main() {
 	//
 	mux.HandleFunc("/register-departement/register-driver", RegistryHandler.RegisterDriver)
 	mux.HandleFunc("/register-departement/register-vehicle", RegistryHandler.RegisterVehicle)
-	// mux.Handle("/register-departement/register-driver-license", handlers.regDepEmployeeHandler.RegisterDriverLicense)
+	mux.HandleFunc("/register-departement/register-driver-license", RegistryHandler.RegisterDriverLicense)
 	// mux.Handle("/register-departement/register-driving", handlers.regDepEmployeeHandler.RegisterDriving)
 	mux.Handle("/health", healthHandler)
 
