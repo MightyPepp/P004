@@ -65,3 +65,11 @@ type AccidentDiagramToAdd struct {
 	IdAccident          int    `json:"IdAccident" db:"id_accident"`
 	AccidentDescription string `json:"AccidentDescription" db:"accident_description"`
 }
+
+type AccidentInvolvementToAdd struct {
+	IdAccident   int    `json:"IdAccident" db:"id_accident"`
+	IdDriver     int    `json:"IdDriver" db:"id_driver"`
+	IdVehicle    int    `json:"IdVehicle" db:"id_vehicle"`
+	DamageDegree string `json:"DamageDegree" db:"damage_degree"`
+	Culpability  bool   `json:"Culpability" db:"culpability"`
+}

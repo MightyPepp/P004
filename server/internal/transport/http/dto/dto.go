@@ -38,6 +38,12 @@ type RegisterAccidentDiagramRequest struct {
 	AccidentDiagram models.AccidentDiagramToAdd `json:"AccidentDiagram"`
 }
 
+// Для RegisterAccidentInvolvement
+
+type RegisterAccidentInvolvement struct {
+	AccidentInvolvement models.AccidentInvolvementToAdd `json:"AccidentInvolvement"`
+}
+
 // ++++++++++++++++++++Для domain-entity-registry++++++++++++++++++++
 
 // Для RegisterDriver

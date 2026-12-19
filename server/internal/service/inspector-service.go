@@ -51,4 +51,14 @@ func (s *InspectorService) RegisterAccidentDiagram(accdntDgrm models.AccidentDia
 	return nil
 }
 
-// Для ___
+// Для RegisterAccidentInvolvement
+
+func (s *InspectorService) RegisterAccidentInvolvement(accdntInvlvmnt models.AccidentInvolvementToAdd) (err error) {
+	err = s.insRepo.RegisterAccidentInvolvement(accdntInvlvmnt)
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
