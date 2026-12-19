@@ -63,11 +63,26 @@
         <button onclick="registerVehicle()">Зарегистрировать</button>
         <div class="result" id="vehResult">—</div>
 
+        <h2>Зарегистрировать водительское удостоверение</h2>
+        <label>ID водителя</label>
+        <input id="dlIdDriver" type="number" placeholder="1" min="1">
+        <div class="hint">ID уже зарегистрированного водителя</div>
+
+        <label>Дата выдачи</label>
+        <input id="dlIssueDate" type="date">
+
+        <label>Дата окончания</label>
+        <input id="dlExpirationDate" type="date">
+
+        <label>Категория</label>
+        <input id="dlCategory" type="text" placeholder="B">
+
+        <button onclick="registerDriverLicense()">Зарегистрировать</button>
+        <div class="result" id="dlResult">—</div>
+
         <!-- Остальные ручки реготдела пока не реализованы в API.
              Как только появятся — раскомментируй и поправь пути/поля.
 
-        <h2>Зарегистрировать водительское удостоверение</h2>
-        ...
         <h2>Зарегистрировать управление ТС</h2>
         ...
         -->
@@ -150,6 +165,52 @@
 
             try {
                 const res = await fetch(API_BASE + '/register-departement/register-vehicle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const text = await res.text();
+                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
+            } catch (e) {
+                el.textContent = 'Ошибка сети: ' + e.message;
+            }
+        }
+
+        async function registerDriverLicense() {
+            const el = document.getElementById('dlResult');
+
+            const idDriverRaw = document.getElementById('dlIdDriver').value.trim();
+            const issueDateRaw = document.getElementById('dlIssueDate').value;
+            const expirationDateRaw = document.getElementById('dlExpirationDate').value;
+            const category = document.getElementById('dlCategory').value.trim();
+
+            if (!idDriverRaw || !issueDateRaw || !expirationDateRaw || !category) {
+                el.textContent = 'Заполните все поля';
+                return;
+            }
+
+            const idDriver = parseInt(idDriverRaw, 10);
+            if (isNaN(idDriver)) {
+                el.textContent = 'ID водителя должен быть числом';
+                return;
+            }
+
+            // <input type="date"> даёт YYYY-MM-DD, а Go time.Time ждёт RFC3339.
+            const issueDate = issueDateRaw + 'T00:00:00Z';
+            const expirationDate = expirationDateRaw + 'T00:00:00Z';
+
+            // Точная форма рабочего curl: обёртка DriverLicenseToAdd.
+            const payload = {
+                DriverLicenseToAdd: {
+                    IdDriver: idDriver,
+                    IssueDate: issueDate,
+                    ExpirationDate: expirationDate,
+                    Category: category
+                }
+            };
+
+            try {
+                const res = await fetch(API_BASE + '/register-departement/register-driver-license', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)

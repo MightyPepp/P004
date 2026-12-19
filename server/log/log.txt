@@ -248,3 +248,5 @@ APP-local:
 FROM: main
 Запуск сервера на :8443...
 APP-local:Запрос на: /register-departement/register-driver-license
+APP-local:Запрос на: /register-departement/register-driver-license
+APP-local:Запрос на: /register-departement/register-driver-license
