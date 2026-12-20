@@ -61,8 +61,8 @@ func main() {
 	RegistryHandler := getRegistryHandler(conn)
 	healthHandler := handlers.NewHealthHandler()
 
-	// ++++++++++++++++++++Для водителя++++++++++++++++++++
 	// Старые ручки оставляем, чтобы рабочий код не трогать на всякий случай
+	// ++++++++++++++++++++Для водителя++++++++++++++++++++
 	mux.HandleFunc("/api/violation/get", driverHandler.GetViolation)
 	mux.HandleFunc("/api/violations/get", driverHandler.GetViolations) // Новая (не реализована)
 	mux.HandleFunc("/api/accident/get", driverHandler.GetAccident)
@@ -73,7 +73,6 @@ func main() {
 	mux.HandleFunc("/api/driver-vehicles/get", driverHandler.GetDriverVehicles) // Новая (не реализована)
 
 	// ++++++++++++++++++++Для инспектора++++++++++++++++++++
-	// Так же: старые оставляем, новые добавляем
 	mux.HandleFunc("/api/violation/add", inspectorHandler.AddViolation)
 	mux.HandleFunc("/api/violation/delete", inspectorHandler.DeleteViolation) // Новая (не реализована)
 	mux.HandleFunc("/api/violation/update", inspectorHandler.UpdateViolation) // Новая (не реализована)

@@ -37,19 +37,62 @@ func main() {
 
 	healthHandler := handlers.NewHealthHandler()
 
-	mux.Handle("/health", healthHandler)
 	mux.HandleFunc("/gibdd/homepage", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/homepage.html")
 	})
+
+	// ++++++++++++++++++++Для водителя++++++++++++++++++++
 	mux.HandleFunc("/gibdd/driver", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/driver.html")
 	})
+	mux.HandleFunc("/gibdd/driver/violations", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/driver-violations.html")
+	})
+	mux.HandleFunc("/gibdd/driver/accidents", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/driver-accidents.html")
+	})
+	mux.HandleFunc("/gibdd/driver/licenses", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/driver-licenses.html")
+	})
+	mux.HandleFunc("/gibdd/driver/vehicles", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/driver-vehicles.html")
+	})
+
+	// ++++++++++++++++++++Для водителя++++++++++++++++++++
 	mux.HandleFunc("/gibdd/inspector", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/inspector.html")
 	})
+	mux.HandleFunc("/gibdd/inspector/violations", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/inspector-violations.html")
+	})
+	mux.HandleFunc("/gibdd/inspector/accidents", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/inspector-accidents.html")
+	})
+	mux.HandleFunc("/gibdd/inspector/diagrams", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/inspector-diagrams.html")
+	})
+	mux.HandleFunc("/gibdd/inspector/involvements", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/inspector-involvements.html")
+	})
+
+	// ++++++++++++++++++++Для водителя++++++++++++++++++++
 	mux.HandleFunc("/gibdd/register", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/register.html")
 	})
+	mux.HandleFunc("/gibdd/register/drivers", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/register-drivers.html")
+	})
+	mux.HandleFunc("/gibdd/register/vehicles", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/register-vehicles.html")
+	})
+	mux.HandleFunc("/gibdd/register/licenses", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/register-licenses.html")
+	})
+	mux.HandleFunc("/gibdd/register/drivings", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "/home/mighty-pepp/Projects/P004/client/static/register-drivings.html")
+	})
+
+	mux.Handle("/health", healthHandler)
 
 	// ++++++++++++++++++++В отдельной горутине запускаем сервер++++++++++++++++++++
 	go func() {
