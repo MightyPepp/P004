@@ -112,8 +112,7 @@ func main() {
 	mux.HandleFunc("/api/licenses/get", RegistryHandler.GetLicenses)     // Новая (не реализована)
 
 	mux.HandleFunc("/api/driving/add", RegistryHandler.AddDriving)
-	mux.HandleFunc("/api/driving/update", RegistryHandler.UpdateDriving) // Новая (не реализована)
-	mux.HandleFunc("/api/driving/delete", RegistryHandler.DeleteDriving) // Новая (не реализована)
+	mux.HandleFunc("/api/drivings/get", RegistryHandler.GetDrivings) // Новая (не реализована и не утверждена для GUI)
 
 	mux.Handle("/health", healthHandler)
 
