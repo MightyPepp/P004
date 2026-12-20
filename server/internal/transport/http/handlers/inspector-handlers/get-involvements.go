@@ -2,4 +2,4 @@ package inspector_handlers
 
 import "net/http"
 
-func (h *InspectorHandler) GetInvolvements(r http.ResponseWriter, r *http.Request) {}
+func (h *InspectorHandler) GetInvolvements(w http.ResponseWriter, r *http.Request) {}
