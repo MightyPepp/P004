@@ -5,7 +5,7 @@ import (
 	models "p004/internal/models"
 )
 
-func (r *InspectorRepository) AddInvolvement(accdntInvlvmnt models.AccidentInvolvementToAdd) (err error) {
+func (r *InspectorRepository) AddInvolvement(accdntInvlvmnt models.InvolvementToAdd) (err error) {
 	query := `
 		INSERT INTO accident_involvement(id_accident, id_driver, id_vehicle, damage_degree, culpability) VALUES
 		($1, $2, $3, $4, $5);

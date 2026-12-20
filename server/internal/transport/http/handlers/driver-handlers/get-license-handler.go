@@ -8,8 +8,8 @@ import (
 )
 
 func (h *DriverHandler) GetLicense(w http.ResponseWriter, r *http.Request) {
-	var req dto.GetDriverLicenseByDriverLicenseIdRequest
-	var resp dto.GetDriverLicenseByDriverLicenseIdResponse
+	var req dto.GetLicenseRequest
+	var resp dto.GetLicenseResponse
 	defer r.Body.Close()
 
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -20,7 +20,7 @@ func (h *DriverHandler) GetLicense(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	resp.DriverLicense, err = h.drvServ.GetLicense(req.IdDriverLicense)
+	resp.License, err = h.drvServ.GetLicense(req.LicenseId)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)
@@ -30,6 +30,6 @@ func (h *DriverHandler) GetLicense(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "application/json")
 	w.Write([]byte("Ответ\n"))
-	w.Write([]byte(resp.DriverLicense.Category))
+	w.Write([]byte(resp.License.Category))
 	w.Write([]byte("\n"))
 }

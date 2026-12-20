@@ -8,8 +8,8 @@ import (
 )
 
 func (h *DriverHandler) GetAccident(w http.ResponseWriter, r *http.Request) {
-	var req dto.GetTrafficAccidentByTrafficAccidentIdRequest
-	var resp dto.GetTrafficAccidentByTrafficAccidentIdResponse
+	var req dto.GetAccidentRequest
+	var resp dto.GetAccidentResponse
 	defer r.Body.Close()
 
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -20,7 +20,7 @@ func (h *DriverHandler) GetAccident(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	resp.TrafficAccident, err = h.drvServ.GetAccident(req.IdAccident)
+	resp.Accident, err = h.drvServ.GetAccident(req.AccidentId)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)
@@ -31,8 +31,8 @@ func (h *DriverHandler) GetAccident(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.Write([]byte("Ответ\n"))
 	w.Write([]byte("\n"))
-	w.Write([]byte(resp.TrafficAccident.AccidentLocation))
+	w.Write([]byte(resp.Accident.AccidentLocation))
 	w.Write([]byte("\n"))
-	w.Write([]byte(resp.TrafficAccident.AccidentDescription))
+	w.Write([]byte(resp.Accident.AccidentDescription))
 	w.Write([]byte("\n"))
 }

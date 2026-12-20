@@ -5,7 +5,7 @@ import (
 	models "p004/internal/models"
 )
 
-func (r *InspectorRepository) AddDiagram(accdntDgrm models.AccidentDiagramToAdd) (err error) {
+func (r *InspectorRepository) AddDiagram(accdntDgrm models.DiagramToAdd) (err error) {
 	query := `
 		INSERT INTO accident_diagram(id_accident, accident_description) VALUES
 		($1, $2);

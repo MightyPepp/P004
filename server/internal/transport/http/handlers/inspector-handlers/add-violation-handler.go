@@ -9,7 +9,7 @@ import (
 )
 
 func (h *InspectorHandler) AddViolation(w http.ResponseWriter, r *http.Request) {
-	var req dto.RegisterTrafficViolationRequest
+	var req dto.AddViolationRequest
 	defer r.Body.Close()
 
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -20,9 +20,9 @@ func (h *InspectorHandler) AddViolation(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	log.Printf("Распарсили %+v", req.TrafficViolation)
+	log.Printf("Распарсили %+v", req.Violation)
 
-	err = h.insServ.AddViolation(req.TrafficViolation)
+	err = h.insServ.AddViolation(req.Violation)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)

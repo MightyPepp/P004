@@ -8,7 +8,7 @@ import (
 )
 
 func (h *RegistryHandler) AddLicense(w http.ResponseWriter, r *http.Request) {
-	var req dto.RegisterDriverLicenseRequest
+	var req dto.AddLicenseRequest
 	defer r.Body.Close()
 
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -19,9 +19,9 @@ func (h *RegistryHandler) AddLicense(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	log.Printf("Распарсили %+v", req.DriverLicenseToAdd)
+	log.Printf("Распарсили %+v", req.License)
 
-	err = h.regServ.AddLicense(req.DriverLicenseToAdd)
+	err = h.regServ.AddLicense(req.License)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)

@@ -1,101 +1,97 @@
 package dto
 
-import (
-	models "p004/internal/models"
-)
+import models "p004/internal/models"
 
-// ++++++++++++++++++++Для domain-entity-driver++++++++++++++++++++
-// TODO: убрать излишние кастомные int типы
+// ++++++++++++++++++++Для driver++++++++++++++++++++
 
-// Для GetTrafficViolation
+// Для driver-handlers/get-traffic-violation-handler.go
 
-type GetTrafficViolationByTrafficViolationIdIdRequest struct {
-	TrafficViolationId models.TrafficViolationId `json:"TrafficViolationId"`
-	DriverId           models.DriverId           `json:"DriverId"`
+type GetViolationRequest struct {
+	ViolationId int `json:"ViolationId"`
 }
 
-type GetTrafficViolationByTrafficViolationIdIdResponse struct {
-	TrafficViolation models.GetTrafficViolation `json:"TrafficViolation"`
+type GetViolationIdResponse struct {
+	Violation models.GetViolation `json:"Violation"`
 }
 
-// Для GetTrafficAccident
+// Для driver-handlers/get-traffic-accident-handler.go
 
-type GetTrafficAccidentByTrafficAccidentIdRequest struct {
-	IdAccident int `json:"IdAccident"`
+type GetAccidentRequest struct {
+	AccidentId int `json:"AccidentId"`
 }
 
-type GetTrafficAccidentByTrafficAccidentIdResponse struct {
-	TrafficAccident models.GetTrafficAccident `json:"TrafficAccident"`
+type GetAccidentResponse struct {
+	Accident models.GetAccident `json:"Accident"`
 }
 
-// Для GetDriverLicense
+// Для driver-handler/get-driver-license-handler.go
 
-type GetDriverLicenseByDriverLicenseIdRequest struct {
-	IdDriverLicense int `json:"IdDriverLicense"`
+type GetLicenseRequest struct {
+	LicenseId int `json:"LicenseId"`
 }
 
-type GetDriverLicenseByDriverLicenseIdResponse struct {
-	DriverLicense models.GetDriverLicense `json:"DriverLicense"`
+type GetLicenseResponse struct {
+	License models.GetLicense `json:"License"`
 }
 
-// Для GetVehicle
+// Для driver-handlers/get-driver-vehicle-handler.go
 
-type GetVehicleByVehicleIdRequest struct {
+type GetVehicleRequest struct {
 	VehicleId int `json:"VehicleId"`
 }
 
-type GetVehicleByVehicleIdResponse struct {
+type GetVehicleResponse struct {
 	Vehicle models.GetVehicle `json:"Vehicle"`
 }
 
-// ++++++++++++++++++++Для domain-entity-inspector++++++++++++++++++++
+// ++++++++++++++++++++Для inspector++++++++++++++++++++
 
-// Для RegisterTrafficViolation
+// Для inspector-handlers/add-violation-handler.go
 
-type RegisterTrafficViolationRequest struct {
-	TrafficViolation models.RegisterTrafficViolation `json:"TrafficViolation"`
+type AddViolationRequest struct {
+	Violation models.ViolationToAdd `json:"TrafficViolation"`
 }
 
-// Для RegisterTrafficAccident
+// Для inspector-handlers/add-accident-handler.go
 
-type RegisterTrafficAccidentRequest struct {
-	TrafficAccident models.TrafficAccidentToAdd `json:"TrafficAccident"`
+type AddAccidentRequest struct {
+	Accident models.AccidentToAdd `json:"TrafficAccident"`
 }
 
-// Для RegisterAccidentDiagram
+// Для inspector-handlers/add-diagram-handler.gp
 
-type RegisterAccidentDiagramRequest struct {
-	AccidentDiagram models.AccidentDiagramToAdd `json:"AccidentDiagram"`
+type AddDiagramRequest struct {
+	Diagram models.DiagramToAdd `json:"AccidentDiagram"`
 }
 
-// Для RegisterAccidentInvolvement
+// Для inspector-handlers/add-involvement.go
 
-type RegisterAccidentInvolvement struct {
-	AccidentInvolvement models.AccidentInvolvementToAdd `json:"AccidentInvolvement"`
+type AddInvolvementRequest struct {
+	Involvement models.InvolvementToAdd `json:"AccidentInvolvement"`
 }
 
-// ++++++++++++++++++++Для domain-entity-registry++++++++++++++++++++
+// ++++++++++++++++++++Для registry++++++++++++++++++++
 
-// Для RegisterDriver
+// Для registry-handlers/add-driver-handler.go
 
-type RegisterDriverRequest struct {
-	DriverToAdd models.DriverToAdd `json:"DriverToAdd"`
+type AddDriverRequest struct {
+	Driver models.DriverToAdd `json:"DriverToAdd"`
 }
 
-// Для RegisterVehicle
+// Для registry-handlers/add-vehicle-handler.go
 
-type RegisterVehicleRequest struct {
-	VehicleToAdd models.VehicleToAdd `json:"VehicleToAdd"`
+type AddVehicleRequest struct {
+	Vehicle models.VehicleToAdd `json:"VehicleToAdd"`
 }
 
-// Для RegisterDriverLicense
+// Для registry-handlers/add-license-handler.go
 
-type RegisterDriverLicenseRequest struct {
-	DriverLicenseToAdd models.DriverLicenseToAdd `json:"DriverLicenseToAdd"`
+type AddLicenseRequest struct {
+	License models.LicenseToAdd `json:"DriverLicenseToAdd"`
 }
 
-// Для RegisterDriving
+// Для registry-handlers/add-driving-handler.go
 
-type RegisterDrivingRequest struct {
-	DrivingToAdd models.DrivingToAdd `json:"DrivingToAdd"`
+type AddDrivingRequest struct {
+	Driving models.DrivingToAdd `json:"DrivingToAdd"`
 }

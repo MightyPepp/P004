@@ -8,8 +8,8 @@ import (
 )
 
 func (h *DriverHandler) GetViolation(w http.ResponseWriter, r *http.Request) {
-	var req dto.GetTrafficViolationByTrafficViolationIdIdRequest
-	var resp dto.GetTrafficViolationByTrafficViolationIdIdResponse
+	var req dto.GetViolationRequest
+	var resp dto.GetViolationIdResponse
 	defer r.Body.Close()
 
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -20,7 +20,7 @@ func (h *DriverHandler) GetViolation(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	resp.TrafficViolation, err = h.drvServ.GetViolation(req.TrafficViolationId)
+	resp.Violation, err = h.drvServ.GetViolation(req.ViolationId)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)
@@ -30,12 +30,12 @@ func (h *DriverHandler) GetViolation(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "application/json")
 	w.Write([]byte("Ответ\n"))
-	w.Write([]byte(resp.TrafficViolation.ViolationLocation))
+	w.Write([]byte(resp.Violation.ViolationLocation))
 	w.Write([]byte("\n"))
-	w.Write([]byte(resp.TrafficViolation.ViolationType))
+	w.Write([]byte(resp.Violation.ViolationType))
 	w.Write([]byte("\n"))
-	w.Write([]byte(resp.TrafficViolation.DriverFIO))
+	w.Write([]byte(resp.Violation.DriverFIO))
 	w.Write([]byte("\n"))
-	w.Write([]byte(resp.TrafficViolation.VehicleLicensePlate))
+	w.Write([]byte(resp.Violation.VehicleLicensePlate))
 	w.Write([]byte("\n"))
 }

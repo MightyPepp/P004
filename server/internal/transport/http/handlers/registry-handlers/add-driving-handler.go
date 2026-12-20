@@ -8,7 +8,7 @@ import (
 )
 
 func (h *RegistryHandler) AddDriving(w http.ResponseWriter, r *http.Request) {
-	var req dto.RegisterDrivingRequest
+	var req dto.AddDrivingRequest
 	defer r.Body.Close()
 
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -19,9 +19,9 @@ func (h *RegistryHandler) AddDriving(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	log.Printf("Распарсили %+v", req.DrivingToAdd)
+	log.Printf("Распарсили %+v", req.Driving)
 
-	err = h.regServ.AddDriving(req.DrivingToAdd)
+	err = h.regServ.AddDriving(req.Driving)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)

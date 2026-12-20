@@ -8,7 +8,7 @@ import (
 )
 
 func (h *InspectorHandler) AddDiagram(w http.ResponseWriter, r *http.Request) {
-	var req dto.RegisterAccidentDiagramRequest
+	var req dto.AddDiagramRequest
 	defer r.Body.Close()
 
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -19,9 +19,9 @@ func (h *InspectorHandler) AddDiagram(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	log.Printf("Распарсили %+v", req.AccidentDiagram)
+	log.Printf("Распарсили %+v", req.Diagram)
 
-	err = h.insServ.AddDiagram(req.AccidentDiagram)
+	err = h.insServ.AddDiagram(req.Diagram)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)

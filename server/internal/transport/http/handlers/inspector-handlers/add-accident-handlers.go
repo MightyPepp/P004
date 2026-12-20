@@ -8,7 +8,7 @@ import (
 )
 
 func (h *InspectorHandler) AddAccident(w http.ResponseWriter, r *http.Request) {
-	var req dto.RegisterTrafficAccidentRequest
+	var req dto.AddAccidentRequest
 	defer r.Body.Close()
 
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -19,9 +19,9 @@ func (h *InspectorHandler) AddAccident(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	log.Printf("Распарсили %+v", req.TrafficAccident)
+	log.Printf("Распарсили %+v", req.Accident)
 
-	err = h.insServ.AddAccident(req.TrafficAccident)
+	err = h.insServ.AddAccident(req.Accident)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)

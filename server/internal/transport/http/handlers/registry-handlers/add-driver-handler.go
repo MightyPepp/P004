@@ -8,7 +8,7 @@ import (
 )
 
 func (h *RegistryHandler) AddDriver(w http.ResponseWriter, r *http.Request) {
-	var req dto.RegisterDriverRequest
+	var req dto.AddDriverRequest
 	defer r.Body.Close()
 
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -19,9 +19,9 @@ func (h *RegistryHandler) AddDriver(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	log.Printf("Распарсили %+v", req.DriverToAdd)
+	log.Printf("Распарсили %+v", req.Driver)
 
-	err = h.regServ.AddDriver(req.DriverToAdd)
+	err = h.regServ.AddDriver(req.Driver)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)

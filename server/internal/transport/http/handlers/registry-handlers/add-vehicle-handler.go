@@ -8,7 +8,7 @@ import (
 )
 
 func (h *RegistryHandler) AddVehicle(w http.ResponseWriter, r *http.Request) {
-	var req dto.RegisterVehicleRequest
+	var req dto.AddVehicleRequest
 	defer r.Body.Close()
 
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -19,9 +19,9 @@ func (h *RegistryHandler) AddVehicle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	log.Printf("Распарсили %+v", req.VehicleToAdd)
+	log.Printf("Распарсили %+v", req.Vehicle)
 
-	err = h.regServ.AddVehicle(req.VehicleToAdd)
+	err = h.regServ.AddVehicle(req.Vehicle)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)

@@ -8,8 +8,8 @@ import (
 )
 
 func (h *DriverHandler) GetVehicle(w http.ResponseWriter, r *http.Request) {
-	var req dto.GetVehicleByVehicleIdRequest
-	var resp dto.GetVehicleByVehicleIdResponse
+	var req dto.GetVehicleRequest
+	var resp dto.GetVehicleResponse
 	defer r.Body.Close()
 
 	err := json.NewDecoder(r.Body).Decode(&req)

@@ -2,7 +2,7 @@ package driver_service
 
 import models "p004/internal/models"
 
-func (s *DriverService) GetLicense(id int) (tv models.GetDriverLicense, err error) {
+func (s *DriverService) GetLicense(id int) (tv models.GetLicense, err error) {
 	tv, err = s.drvRepo.GetLicense(id)
 
 	if err != nil {

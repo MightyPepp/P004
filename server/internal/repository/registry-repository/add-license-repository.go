@@ -5,7 +5,7 @@ import (
 	models "p004/internal/models"
 )
 
-func (r *RegistryRepository) AddLicense(drvrLcnsToAdd models.DriverLicenseToAdd) (err error) {
+func (r *RegistryRepository) AddLicense(drvrLcnsToAdd models.LicenseToAdd) (err error) {
 
 	query := `
 		INSERT INTO driver_license(id_driver, issue_date, expiration_date, category) VALUES

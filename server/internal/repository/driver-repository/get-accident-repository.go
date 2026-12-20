@@ -7,7 +7,7 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-func (r *DriverRepository) GetAccident(id int) (tv models.GetTrafficAccident, err error) {
+func (r *DriverRepository) GetAccident(id int) (tv models.GetAccident, err error) {
 
 	query := `
 		SELECT
@@ -24,7 +24,7 @@ func (r *DriverRepository) GetAccident(id int) (tv models.GetTrafficAccident, er
 		return tv, err
 	}
 
-	tv, err = pgx.CollectOneRow(rows, pgx.RowToStructByName[models.GetTrafficAccident])
+	tv, err = pgx.CollectOneRow(rows, pgx.RowToStructByName[models.GetAccident])
 	if err != nil {
 		return tv, err
 	}

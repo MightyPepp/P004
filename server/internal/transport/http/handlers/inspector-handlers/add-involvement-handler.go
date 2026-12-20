@@ -8,7 +8,7 @@ import (
 )
 
 func (h *InspectorHandler) AddInvolvement(w http.ResponseWriter, r *http.Request) {
-	var req dto.RegisterAccidentInvolvement
+	var req dto.AddInvolvementRequest
 	defer r.Body.Close()
 
 	err := json.NewDecoder(r.Body).Decode(&req)
@@ -19,9 +19,9 @@ func (h *InspectorHandler) AddInvolvement(w http.ResponseWriter, r *http.Request
 		return
 	}
 
-	log.Printf("Распарсили %+v", req.AccidentInvolvement)
+	log.Printf("Распарсили %+v", req.Involvement)
 
-	err = h.insServ.AddInvolvement(req.AccidentInvolvement)
+	err = h.insServ.AddInvolvement(req.Involvement)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)

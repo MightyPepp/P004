@@ -5,7 +5,7 @@ import (
 	models "p004/internal/models"
 )
 
-func (r *InspectorRepository) AddViolation(trffcVltn models.RegisterTrafficViolation) (err error) {
+func (r *InspectorRepository) AddViolation(trffcVltn models.ViolationToAdd) (err error) {
 	query := `
 		INSERT INTO traffic_violation(id_driver, id_vehicle, violation_date, violation_time, violation_location, violation_type, fine_amount) VALUES
 		($1, $2, $3, CAST($4 AS TIME), $5, $6, $7);
