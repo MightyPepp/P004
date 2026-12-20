@@ -64,7 +64,7 @@ func main() {
 	// Старые ручки оставляем, чтобы рабочий код не трогать на всякий случай
 	// ++++++++++++++++++++Для водителя++++++++++++++++++++
 	mux.HandleFunc("/api/violation/get", driverHandler.GetViolation)
-	mux.HandleFunc("/api/violations/get", driverHandler.GetViolations) // Новая (не реализована)
+	mux.HandleFunc("/api/driver-violations/get", driverHandler.GetViolations) // Новая (не реализована)
 	mux.HandleFunc("/api/accident/get", driverHandler.GetAccident)
 	mux.HandleFunc("/api/accidents/get", driverHandler.GetDriverAccidents) // Новая (не реализована)
 	mux.HandleFunc("/api/driver-license/get", driverHandler.GetLicense)
@@ -74,45 +74,46 @@ func main() {
 
 	// ++++++++++++++++++++Для инспектора++++++++++++++++++++
 	mux.HandleFunc("/api/violation/add", inspectorHandler.AddViolation)
-	mux.HandleFunc("/api/violation/delete", inspectorHandler.DeleteViolation) // Новая (не реализована)
-	mux.HandleFunc("/api/violation/update", inspectorHandler.UpdateViolation) // Новая (не реализована)
-	mux.HandleFunc("/api/violations/get", inspectorHandler.GetViolations)     // Новая (не реализована)
+	mux.HandleFunc("/api/violation/delete", inspectorHandler.DeleteViolation)       // Новая (не реализована)
+	mux.HandleFunc("/api/violation/update", inspectorHandler.UpdateViolation)       // Новая (не реализована)
+	mux.HandleFunc("/api/inspector-violations/get", inspectorHandler.GetViolations) // Новая (не реализована)
 
-	mux.HandleFunc("/accident/add", inspectorHandler.AddAccident)
-	mux.HandleFunc("/accident/delete", inspectorHandler.UpdateAccident)             // Новая (не реализована)
-	mux.HandleFunc("/accident/delete", inspectorHandler.DeleteAccident)             // Новая (не реализована)
-	mux.HandleFunc("/accidents/get", inspectorHandler.GetAccidents)                 // Новая (не реализована)
-	mux.HandleFunc("/accidents/get-participants", inspectorHandler.GetParticipants) // Новая (не реализована)
-	mux.HandleFunc("/accidents/get-diagram", inspectorHandler.GetDiagram)           // Новая (не реализована)
+	mux.HandleFunc("/api/accident/add", inspectorHandler.AddAccident)
+	mux.HandleFunc("/api/accident/update", inspectorHandler.UpdateAccident)             // Новая (не реализована)
+	mux.HandleFunc("/api/accident/delete", inspectorHandler.DeleteAccident)             // Новая (не реализована)
+	mux.HandleFunc("/api/accidents/get", inspectorHandler.GetAccidents)                 // Новая (не реализована)
+	mux.HandleFunc("/api/accidents/get-participants", inspectorHandler.GetParticipants) // Новая (не реализована)
+	mux.HandleFunc("/api/accidents/get-diagram", inspectorHandler.GetDiagram)           // Новая (не реализована)
 
-	mux.HandleFunc("/diagram/add", inspectorHandler.AddDiagram)
-	mux.HandleFunc("/diagram/update", inspectorHandler.UpdateDiagram) // Новая (не реализована)
-	mux.HandleFunc("/diagram/delete", inspectorHandler.DeleteDiagram) // Новая (не реализована)
+	mux.HandleFunc("/api/diagram/add", inspectorHandler.AddDiagram)
+	mux.HandleFunc("/api/diagram/update", inspectorHandler.UpdateDiagram) // Новая (не реализована)
+	mux.HandleFunc("/api/diagram/delete", inspectorHandler.DeleteDiagram) // Новая (не реализована)
+	mux.HandleFunc("/api/diagrams/get", inspectorHandler.GetDiagrams)     // Новая (не реализована)
 
-	mux.HandleFunc("/involvement/add", inspectorHandler.AddInvolvement)
-	mux.HandleFunc("/involvement/update", inspectorHandler.UpdateInvolvement) // Новая (не реализована)
-	mux.HandleFunc("/involvement/delete", inspectorHandler.DeleteInvolvement) // Новая (не реализована)
+	mux.HandleFunc("/api/involvement/add", inspectorHandler.AddInvolvement)
+	mux.HandleFunc("/api/involvement/update", inspectorHandler.UpdateInvolvement) // Новая (не реализована)
+	mux.HandleFunc("/api/involvement/delete", inspectorHandler.DeleteInvolvement) // Новая (не реализована)
+	mux.HandleFunc("/api/involvements/get", inspectorHandler.GetInvolvements)     // Новая (не реализована)
 
 	// ++++++++++++++++++++Для сотрудника регистрационного отдела++++++++++++++++++++
-	mux.HandleFunc("/driver/add", RegistryHandler.AddDriver)
-	mux.HandleFunc("/driver/update", RegistryHandler.UpdateDriver) // Новая (не реализована)
-	mux.HandleFunc("/driver/delete", RegistryHandler.DeleteDriver) // Новая (не реализована)
-	mux.HandleFunc("/drivers/get", RegistryHandler.GetDrivers)     // Новая (не реализована)
+	mux.HandleFunc("/api/driver/add", RegistryHandler.AddDriver)
+	mux.HandleFunc("/api/driver/update", RegistryHandler.UpdateDriver) // Новая (не реализована)
+	mux.HandleFunc("/api/driver/delete", RegistryHandler.DeleteDriver) // Новая (не реализована)
+	mux.HandleFunc("/api/drivers/get", RegistryHandler.GetDrivers)     // Новая (не реализована)
 
-	// ПОПРАВИТЬ
-	mux.HandleFunc("/vehicle/add", RegistryHandler.AddVehicle)
-	mux.HandleFunc("/vehicle/update", RegistryHandler.UpdateVehicle) // Новая (не реализована)
-	mux.HandleFunc("/vehicle/delete", RegistryHandler.DeleteVehicle) // Новая (не реализована)
-	mux.HandleFunc("/vehicles/get", RegistryHandler.GetVehicles)     // Новая (не реализована)
+	mux.HandleFunc("/api/vehicle/add", RegistryHandler.AddVehicle)
+	mux.HandleFunc("/api/vehicle/update", RegistryHandler.UpdateVehicle) // Новая (не реализована)
+	mux.HandleFunc("/api/vehicle/delete", RegistryHandler.DeleteVehicle) // Новая (не реализована)
+	mux.HandleFunc("/api/vehicles/get", RegistryHandler.GetVehicles)     // Новая (не реализована)
 
-	mux.HandleFunc("/license/add", RegistryHandler.AddLicense)
-	mux.HandleFunc("/license/update", RegistryHandler.UpdateLicense) // Новая (не реализована)
-	mux.HandleFunc("/license/delete", RegistryHandler.DeleteLicense) // Новая (не реализована)
-	mux.HandleFunc("/licenses/get", RegistryHandler.GetLicenses)     // Новая (не реализована)
+	mux.HandleFunc("/api/license/add", RegistryHandler.AddLicense)
+	mux.HandleFunc("/api/license/update", RegistryHandler.UpdateLicense) // Новая (не реализована)
+	mux.HandleFunc("/api/license/delete", RegistryHandler.DeleteLicense) // Новая (не реализована)
+	mux.HandleFunc("/api/licenses/get", RegistryHandler.GetLicenses)     // Новая (не реализована)
 
-	mux.HandleFunc("/driving/register-driving", RegistryHandler.AddDriving)
-	mux.HandleFunc("/driving/update-driver", RegistryHandler.UpdateDriving) // Новая (не реализована)
-	mux.HandleFunc("/driving/delete-driver", RegistryHandler.DeleteDriving) // Новая (не реализована)
+	mux.HandleFunc("/api/driving/add", RegistryHandler.AddDriving)
+	mux.HandleFunc("/api/driving/update", RegistryHandler.UpdateDriving) // Новая (не реализована)
+	mux.HandleFunc("/api/driving/delete", RegistryHandler.DeleteDriving) // Новая (не реализована)
 
 	mux.Handle("/health", healthHandler)
 
