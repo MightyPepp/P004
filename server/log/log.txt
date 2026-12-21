@@ -842,3 +842,47 @@ FROM: main
 APP-local:Запрос на: /api/diagrams/get
 APP-local:Запрос на: /api/diagram/delete
 APP-local:Запрос на: /api/diagrams/get
+APP-local:
+FROM: main
+Получен SIGTERM, работа сервера завершается...
+APP-local:
+FROM: main
+Ошибка запуска сервера: http: Server closed
+APP-local:
+FROM: main
+Сервер остановлен!
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:Запрос на: /api/involvements/get
+APP-local:Запрос на: /api/involvement/update
+APP-local:Запрос на: /api/involvements/get
+APP-local:
+FROM: main
+Получен SIGTERM, работа сервера завершается...
+APP-local:
+FROM: main
+Ошибка запуска сервера: http: Server closed
+APP-local:
+FROM: main
+Сервер остановлен!
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:Запрос на: /api/involvement/delete
+APP-local:Запрос на: /api/involvements/get
+APP-local:
+FROM: main
+Получен SIGTERM, работа сервера завершается...
+APP-local:
+FROM: main
+Ошибка запуска сервера: http: Server closed
+APP-local:
+FROM: main
+Сервер остановлен!
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:Запрос на: /api/drivers/get
+APP-local:Запрос на: /api/driver/update
+APP-local:Запрос на: /api/drivers/get
