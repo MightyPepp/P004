@@ -60,7 +60,7 @@
             const id = Number(document.getElementById('driverId').value);
             if (!id) { el.textContent = 'Укажите ID водителя'; return; }
             try {
-                const res = await fetch(API_BASE + '/api/accidents/get', {
+                const res = await fetch(API_BASE + '/api/driver-accidents/get', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ IdDriver: id })
