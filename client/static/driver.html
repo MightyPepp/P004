@@ -8,112 +8,22 @@
         body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 24px; }
         .container { max-width: 720px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
         h1 { color: #1a3c5e; margin-top: 0; }
-        h2 { color: #1a3c5e; font-size: 18px; margin-top: 28px; }
-        label { display: block; margin-top: 10px; font-size: 14px; color: #333; }
-        input { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
-        button { margin-top: 12px; padding: 10px 16px; border: none; border-radius: 6px; background: #1a3c5e; color: #fff; cursor: pointer; }
-        button:hover { background: #2b5a87; }
-        .result { margin-top: 12px; padding: 10px; background: #f0f4f8; border-radius: 6px; font-family: monospace; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
         .back { display: inline-block; margin-bottom: 16px; color: #1a3c5e; text-decoration: none; }
-        .todo { color: #999; font-style: italic; }
+        .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+        .menu a { display: block; padding: 16px; border-radius: 8px; background: #1a3c5e; color: #fff; text-decoration: none; text-align: center; }
+        .menu a:hover { background: #2b5a87; }
     </style>
 </head>
 <body>
     <div class="container">
         <a class="back" href="/gibdd/homepage">← Назад к выбору роли</a>
         <h1>Водитель</h1>
-
-        <h2>Найти нарушение по ID</h2>
-        <label>ID нарушения</label>
-        <input id="violationId" type="number" placeholder="например, 1">
-        <button onclick="getViolation()">Запросить</button>
-        <div class="result" id="violationResult">—</div>
-
-        <h2>Найти ДТП по ID</h2>
-        <label>ID ДТП</label>
-        <input id="accidentId" type="number" placeholder="например, 1">
-        <button onclick="getAccident()">Запросить</button>
-        <div class="result" id="accidentResult">—</div>
-
-        <h2>Получить водительское удостоверение</h2>
-        <label>ID водительского удостоверения</label>
-        <input id="licenseId" type="number" placeholder="например, 1">
-        <button onclick="getDriverLicense()">Запросить</button>
-        <div class="result" id="licenseResult">—</div>
-
-        <h2>Получить транспортное средство</h2>
-        <label>ID транспортного средства</label>
-        <input id="vehicleId" type="number" placeholder="например, 1">
-        <button onclick="getVehicle()">Запросить</button>
-        <div class="result" id="vehicleResult">—</div>
+        <div class="menu">
+            <a href="/gibdd/driver/violations">Мои нарушения</a>
+            <a href="/gibdd/driver/accidents">Мои ДТП</a>
+            <a href="/gibdd/driver/licenses">Мои водительские удостоверения</a>
+            <a href="/gibdd/driver/vehicles">Мой транспорт</a>
+        </div>
     </div>
-
-    <script>
-        const API_BASE = 'https://localhost:8443';
-
-        async function getViolation() {
-            const el = document.getElementById('violationResult');
-            const id = Number(document.getElementById('violationId').value);
-            try {
-                const res = await fetch(API_BASE + '/driver/get-traffic-violation', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ TrafficViolationId: id })
-                });
-                const text = await res.text();
-                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
-            } catch (e) {
-                el.textContent = 'Ошибка сети: ' + e.message;
-            }
-        }
-
-        async function getAccident() {
-            const el = document.getElementById('accidentResult');
-            const id = Number(document.getElementById('accidentId').value);
-            try {
-                const res = await fetch(API_BASE + '/driver/get-traffic-accident', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ IdAccident: id })
-                });
-                const text = await res.text();
-                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
-            } catch (e) {
-                el.textContent = 'Ошибка сети: ' + e.message;
-            }
-        }
-
-        async function getDriverLicense() {
-            const el = document.getElementById('licenseResult');
-            const id = Number(document.getElementById('licenseId').value);
-            try {
-                const res = await fetch(API_BASE + '/driver/get-driver-license', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ IdDriverLicense: id })
-                });
-                const text = await res.text();
-                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
-            } catch (e) {
-                el.textContent = 'Ошибка сети: ' + e.message;
-            }
-        }
-
-        async function getVehicle() {
-            const el = document.getElementById('vehicleResult');
-            const id = Number(document.getElementById('vehicleId').value);
-            try {
-                const res = await fetch(API_BASE + '/driver/get-vehicle', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ VehicleId: id })
-                });
-                const text = await res.text();
-                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
-            } catch (e) {
-                el.textContent = 'Ошибка сети: ' + e.message;
-            }
-        }
-    </script>
 </body>
 </html>

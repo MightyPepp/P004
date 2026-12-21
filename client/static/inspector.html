@@ -8,215 +8,22 @@
         body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 24px; }
         .container { max-width: 720px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
         h1 { color: #1a3c5e; margin-top: 0; }
-        h2 { color: #1a3c5e; font-size: 18px; margin-top: 28px; }
-        label { display: block; margin-top: 10px; font-size: 14px; color: #333; }
-        input { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
-        button { margin-top: 12px; padding: 10px 16px; border: none; border-radius: 6px; background: #1a3c5e; color: #fff; cursor: pointer; }
-        button:hover { background: #2b5a87; }
-        .result { margin-top: 12px; padding: 10px; background: #f0f4f8; border-radius: 6px; font-family: monospace; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
         .back { display: inline-block; margin-bottom: 16px; color: #1a3c5e; text-decoration: none; }
-        .hint { font-size: 12px; color: #777; margin-top: 4px; }
+        .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+        .menu a { display: block; padding: 16px; border-radius: 8px; background: #1a3c5e; color: #fff; text-decoration: none; text-align: center; }
+        .menu a:hover { background: #2b5a87; }
     </style>
 </head>
 <body>
     <div class="container">
         <a class="back" href="/gibdd/homepage">← Назад к выбору роли</a>
         <h1>Инспектор</h1>
-
-        <h2>Зарегистрировать нарушение</h2>
-
-        <label>ID водителя</label>
-        <input id="violDriverId" type="number" placeholder="например, 1">
-        <div class="hint">Должен существовать в БД (триггер проверки)</div>
-
-        <label>ID транспортного средства</label>
-        <input id="violVehicleId" type="number" placeholder="например, 1">
-        <div class="hint">Должен существовать в БД (триггер проверки)</div>
-
-        <label>Дата нарушения</label>
-        <input id="violDate" type="date">
-
-        <label>Время нарушения</label>
-        <input id="violTime" type="time">
-
-        <label>Место нарушения</label>
-        <input id="violLocation" type="text" placeholder="г. Москва, Ленинский пр-т, д. 45">
-
-        <label>Тип нарушения</label>
-        <input id="violType" type="text" placeholder="Превышение скорости на 20-40 км/ч">
-
-        <label>Размер штрафа (руб.)</label>
-        <input id="violFine" type="number" placeholder="5000">
-
-        <button onclick="registerTrafficViolation()">Зарегистрировать</button>
-        <div class="result" id="violResult">—</div>
-
-        <h2>Зарегистрировать ДТП</h2>
-
-        <label>Дата ДТП</label>
-        <input id="accDate" type="date">
-        <div class="hint">Не может быть позже текущей даты (CHECK в БД)</div>
-
-        <label>Время ДТП</label>
-        <input id="accTime" type="time">
-
-        <label>Место ДТП</label>
-        <input id="accLocation" type="text" placeholder="г. Москва, ул. Тверская, д. 7">
-
-        <label>Описание ДТП</label>
-        <input id="accDescription" type="text" placeholder="Столкновение двух автомобилей на перекрёстке">
-
-        <button onclick="registerTrafficAccident()">Зарегистрировать</button>
-        <div class="result" id="accResult">—</div>
-
-        <h2>Добавить схему ДТП</h2>
-
-        <label>ID ДТП</label>
-        <input id="diagAccidentId" type="number" placeholder="например, 1" min="1">
-        <div class="hint">ID уже зарегистрированного ДТП (у каждого ДТП схема одна — UNIQUE в БД)</div>
-
-        <label>Описание схемы ДТП</label>
-        <input id="diagDescription" type="text" placeholder="Схема расположения ТС после столкновения">
-
-        <button onclick="registerAccidentDiagram()">Зарегистрировать</button>
-        <div class="result" id="diagResult">—</div>
-
-        <!-- Остальные ручки инспектора пока не реализованы в API.
-             Как только появятся — раскомментируй и поправь пути/поля.
-
-        <h2>Добавить участие в ДТП</h2>
-        ...
-        -->
+        <div class="menu">
+            <a href="/gibdd/inspector/violations">Нарушения</a>
+            <a href="/gibdd/inspector/accidents">ДТП</a>
+            <a href="/gibdd/inspector/diagrams">Схемы ДТП</a>
+            <a href="/gibdd/inspector/involvements">Участие в ДТП</a>
+        </div>
     </div>
-
-    <script>
-        const API_BASE = 'https://localhost:8443';
-
-        async function registerTrafficViolation() {
-            const el = document.getElementById('violResult');
-
-            const driverIdRaw = document.getElementById('violDriverId').value;
-            const vehicleIdRaw = document.getElementById('violVehicleId').value;
-            const dateRaw = document.getElementById('violDate').value;
-            const timeRaw = document.getElementById('violTime').value;
-            const location = document.getElementById('violLocation').value.trim();
-            const type = document.getElementById('violType').value.trim();
-            const fineRaw = document.getElementById('violFine').value;
-
-            if (!driverIdRaw || !vehicleIdRaw || !dateRaw || !timeRaw || !location || !type || !fineRaw) {
-                el.textContent = 'Заполните все поля';
-                return;
-            }
-
-            // Go time.Time ждёт RFC3339, <input type="date"> даёт YYYY-MM-DD
-            const violationDate = dateRaw + 'T00:00:00Z';
-
-            // Время оставляем строкой "HH:MM" — в БД уйдёт через CAST в TIME
-            const violationTime = timeRaw;
-
-            const payload = {
-                TrafficViolation: {
-                    IdDriver: Number(driverIdRaw),
-                    IdVehicle: Number(vehicleIdRaw),
-                    ViolationDate: violationDate,
-                    ViolationTime: violationTime,
-                    ViolationLocation: location,
-                    ViolationType: type,
-                    FineAmount: Number(fineRaw)
-                }
-            };
-
-            try {
-                const res = await fetch(API_BASE + '/inspector/register-traffic-violation', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const text = await res.text();
-                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
-            } catch (e) {
-                el.textContent = 'Ошибка сети: ' + e.message;
-            }
-        }
-
-        async function registerTrafficAccident() {
-            const el = document.getElementById('accResult');
-
-            const dateRaw = document.getElementById('accDate').value;
-            const timeRaw = document.getElementById('accTime').value;
-            const location = document.getElementById('accLocation').value.trim();
-            const description = document.getElementById('accDescription').value.trim();
-
-            if (!dateRaw || !timeRaw || !location || !description) {
-                el.textContent = 'Заполните все поля';
-                return;
-            }
-
-            // Go time.Time ждёт RFC3339, <input type="date"> даёт YYYY-MM-DD
-            const accidentDate = dateRaw + 'T00:00:00Z';
-
-            // <input type="time"> даёт "HH:MM" — в БД уйдёт через CAST в TIME
-            const accidentTime = timeRaw;
-
-            const payload = {
-                TrafficAccident: {
-                    AccidentDate: accidentDate,
-                    AccidentTime: accidentTime,
-                    AccidentLocation: location,
-                    AccidentDescription: description
-                }
-            };
-
-            try {
-                const res = await fetch(API_BASE + '/inspector/register-traffic-accident', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const text = await res.text();
-                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
-            } catch (e) {
-                el.textContent = 'Ошибка сети: ' + e.message;
-            }
-        }
-
-        async function registerAccidentDiagram() {
-            const el = document.getElementById('diagResult');
-
-            const idAccidentRaw = document.getElementById('diagAccidentId').value.trim();
-            const description = document.getElementById('diagDescription').value.trim();
-
-            if (!idAccidentRaw || !description) {
-                el.textContent = 'Заполните все поля';
-                return;
-            }
-
-            const idAccident = parseInt(idAccidentRaw, 10);
-            if (isNaN(idAccident)) {
-                el.textContent = 'ID ДТП должен быть числом';
-                return;
-            }
-
-            // Точная форма рабочего curl: обёртка AccidentDiagram.
-            const payload = {
-                AccidentDiagram: {
-                    IdAccident: idAccident,
-                    AccidentDescription: description
-                }
-            };
-
-            try {
-                const res = await fetch(API_BASE + '/inspector/register-accident-diagram', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const text = await res.text();
-                el.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
-            } catch (e) {
-                el.textContent = 'Ошибка сети: ' + e.message;
-            }
-        }
-    </script>
 </body>
 </html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГИБДД — Вождение</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 24px; }
+        .container { max-width: 1100px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        h1 { color: #1a3c5e; margin-top: 0; }
+        label { display: block; margin-top: 10px; font-size: 14px; color: #333; }
+        input { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { margin-top: 12px; padding: 10px 16px; border: none; border-radius: 6px; background: #1a3c5e; color: #fff; cursor: pointer; }
+        button:hover { background: #2b5a87; }
+        .result { margin-top: 12px; padding: 10px; background: #f0f4f8; border-radius: 6px; font-family: monospace; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
+        .back { display: inline-block; margin-bottom: 16px; color: #1a3c5e; text-decoration: none; }
+        .toolbar { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+        .toolbar input { width: auto; flex: 1; min-width: 200px; margin-top: 0; }
+        .toolbar button { margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+        th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+        th { background: #eef2f6; cursor: pointer; user-select: none; }
+        th:hover { background: #e0e8f0; }
+        dialog { border: none; border-radius: 12px; padding: 24px; max-width: 480px; width: 90%; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+        dialog::backdrop { background: rgba(0,0,0,0.4); }
+        dialog h2 { color: #1a3c5e; margin-top: 0; }
+        .dialog-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+        .dialog-actions button { margin-top: 0; }
+        .btn-cancel { background: #999; }
+        .btn-cancel:hover { background: #777; }
+        .empty { color: #999; font-style: italic; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a class="back" href="/gibdd/register">← Назад к меню реготдела</a>
+        <h1>Вождение</h1>
+
+        <div class="toolbar">
+            <input id="search" type="text" placeholder="Поиск по таблице...">
+            <button onclick="loadDrivings()">Обновить</button>
+            <button onclick="openAdd()">Добавить</button>
+        </div>
+        <div class="result" id="rawResult">—</div>
+
+        <table id="table">
+            <thead>
+                <tr>
+                    <th data-col="0">ID ТС</th>
+                    <th data-col="1">Госномер</th>
+                    <th data-col="2">ID водителя</th>
+                    <th data-col="3">ФИО</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <div class="empty" id="emptyMsg" style="display:none;">Нет данных</div>
+    </div>
+
+    <dialog id="dlg">
+        <h2>Добавить вождение</h2>
+        <form method="dialog">
+            <label>ID ТС</label>
+            <input id="fIdVehicle" type="number" min="1">
+            <label>ID водителя</label>
+            <input id="fIdDriver" type="number" min="1">
+            <div class="dialog-actions">
+                <button type="button" class="btn-cancel" onclick="document.getElementById('dlg').close()">Отмена</button>
+                <button type="button" onclick="submitForm()">Сохранить</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script>
+        const API_BASE = 'https://localhost:8443';
+        let currentRows = [];
+
+        async function loadDrivings() {
+            const el = document.getElementById('rawResult');
+            try {
+                const res = await fetch(API_BASE + '/api/drivings/get', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                const text = await res.text();
+                if (!res.ok) { el.textContent = 'HTTP ' + res.status + ': ' + text; return; }
+                el.textContent = text;
+                let data; try { data = JSON.parse(text); } catch { data = null; }
+                currentRows = Array.isArray(data) ? data : (data && data.Drivings) || [];
+                renderTable();
+            } catch (e) { el.textContent = 'Ошибка сети: ' + e.message; }
+        }
+
+        function renderTable() {
+            const tbody = document.querySelector('#table tbody');
+            tbody.innerHTML = '';
+            const q = document.getElementById('search').value.trim().toLowerCase();
+            const filtered = currentRows.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+            document.getElementById('emptyMsg').style.display = filtered.length ? 'none' : '';
+            for (const r of filtered) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${r.IdVehicle ?? ''}</td>
+                    <td>${r.VehicleLicensePlate ?? ''}</td>
+                    <td>${r.IdDriver ?? ''}</td>
+                    <td>${r.DriverFIO ?? ''}</td>`;
+                tbody.appendChild(tr);
+            }
+        }
+
+        function openAdd() {
+            document.getElementById('fIdVehicle').value = '';
+            document.getElementById('fIdDriver').value = '';
+            document.getElementById('dlg').showModal();
+        }
+
+        async function submitForm() {
+            const payload = {
+                DrivingToAdd: {
+                    IdVehicle: Number(document.getElementById('fIdVehicle').value),
+                    IdDriver: Number(document.getElementById('fIdDriver').value)
+                }
+            };
+            try {
+                const res = await fetch(API_BASE + '/api/driving/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const text = await res.text();
+                if (!res.ok) { alert('HTTP ' + res.status + ': ' + text); return; }
+                document.getElementById('dlg').close();
+                await loadDrivings();
+            } catch (e) { alert('Ошибка сети: ' + e.message); }
+        }
+
+        document.getElementById('search').addEventListener('input', renderTable);
+
+        document.querySelectorAll('#table th[data-col]').forEach(th => {
+            th.addEventListener('click', () => {
+                const col = Number(th.dataset.col);
+                const key = ['IdVehicle','VehicleLicensePlate','IdDriver','DriverFIO'][col];
+                currentRows.sort((a, b) => {
+                    const va = a[key] ?? '', vb = b[key] ?? '';
+                    return (va > vb) ? 1 : (va < vb) ? -1 : 0;
+                });
+                renderTable();
+            });
+        });
+
+        loadDrivings();
+    </script>
+</body>
+</html>

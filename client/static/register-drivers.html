@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГИБДД — Водители</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 24px; }
+        .container { max-width: 1100px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        h1 { color: #1a3c5e; margin-top: 0; }
+        label { display: block; margin-top: 10px; font-size: 14px; color: #333; }
+        input { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { margin-top: 12px; padding: 10px 16px; border: none; border-radius: 6px; background: #1a3c5e; color: #fff; cursor: pointer; }
+        button:hover { background: #2b5a87; }
+        .result { margin-top: 12px; padding: 10px; background: #f0f4f8; border-radius: 6px; font-family: monospace; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
+        .back { display: inline-block; margin-bottom: 16px; color: #1a3c5e; text-decoration: none; }
+        .toolbar { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+        .toolbar input { width: auto; flex: 1; min-width: 200px; margin-top: 0; }
+        .toolbar button { margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+        th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+        th { background: #eef2f6; cursor: pointer; user-select: none; }
+        th:hover { background: #e0e8f0; }
+        td.actions { white-space: nowrap; }
+        td.actions button { margin-top: 0; padding: 4px 6px; font-size: 13px; background: #eef2f6; color: #1a3c5e; }
+        td.actions button:hover { background: #d8e2ec; }
+        dialog { border: none; border-radius: 12px; padding: 24px; max-width: 480px; width: 90%; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+        dialog.wide { max-width: 800px; }
+        dialog::backdrop { background: rgba(0,0,0,0.4); }
+        dialog h2 { color: #1a3c5e; margin-top: 0; }
+        .dialog-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+        .dialog-actions button { margin-top: 0; }
+        .btn-cancel { background: #999; }
+        .btn-cancel:hover { background: #777; }
+        .empty { color: #999; font-style: italic; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a class="back" href="/gibdd/register">← Назад к меню реготдела</a>
+        <h1>Водители</h1>
+
+        <div class="toolbar">
+            <input id="search" type="text" placeholder="Поиск по таблице...">
+            <button onclick="loadDrivers()">Обновить</button>
+            <button onclick="openAdd()">Добавить</button>
+        </div>
+        <div class="result" id="rawResult">—</div>
+
+        <table id="table">
+            <thead>
+                <tr>
+                    <th data-col="0">ID</th>
+                    <th data-col="1">ФИО</th>
+                    <th data-col="2">Дата рождения</th>
+                    <th data-col="3">Адрес</th>
+                    <th data-col="4">Телефон</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <div class="empty" id="emptyMsg" style="display:none;">Нет данных</div>
+    </div>
+
+    <dialog id="dlg">
+        <h2 id="dlgTitle">Добавить водителя</h2>
+        <form method="dialog">
+            <input type="hidden" id="fIdDriver">
+            <label>ФИО</label>
+            <input id="fFIO" type="text">
+            <label>Дата рождения</label>
+            <input id="fBirthday" type="date">
+            <label>Адрес</label>
+            <input id="fAddress" type="text">
+            <label>Телефон</label>
+            <input id="fPhone" type="text">
+            <div class="dialog-actions">
+                <button type="button" class="btn-cancel" onclick="document.getElementById('dlg').close()">Отмена</button>
+                <button type="button" onclick="submitForm()">Сохранить</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="relDlg" class="wide">
+        <h2 id="relTitle">Связанные сущности</h2>
+        <div class="result" id="relResult">—</div>
+        <div class="dialog-actions">
+            <button type="button" class="btn-cancel" onclick="document.getElementById('relDlg').close()">Закрыть</button>
+        </div>
+    </dialog>
+
+    <script>
+        const API_BASE = 'https://localhost:8443';
+        let currentRows = [];
+        let editMode = false;
+
+        async function loadDrivers() {
+            const el = document.getElementById('rawResult');
+            try {
+                const res = await fetch(API_BASE + '/api/drivers/get', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                const text = await res.text();
+                if (!res.ok) { el.textContent = 'HTTP ' + res.status + ': ' + text; return; }
+                el.textContent = text;
+                let data; try { data = JSON.parse(text); } catch { data = null; }
+                currentRows = Array.isArray(data) ? data : (data && data.Drivers) || [];
+                renderTable();
+            } catch (e) { el.textContent = 'Ошибка сети: ' + e.message; }
+        }
+
+        function renderTable() {
+            const tbody = document.querySelector('#table tbody');
+            tbody.innerHTML = '';
+            const q = document.getElementById('search').value.trim().toLowerCase();
+            const filtered = currentRows.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+            document.getElementById('emptyMsg').style.display = filtered.length ? 'none' : '';
+            for (const r of filtered) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${r.IdDriver ?? ''}</td>
+                    <td>${r.FIO ?? ''}</td>
+                    <td>${(r.Birthday || '').slice(0, 10)}</td>
+                    <td>${r.Address ?? ''}</td>
+                    <td>${r.PhoneNumber ?? ''}</td>
+                    <td class="actions">
+                        <button title="Транспорт" onclick="showRel(${r.IdDriver}, 'vehicles')">🚗</button>
+                        <button title="Нарушения" onclick="showRel(${r.IdDriver}, 'violations')">⚠️</button>
+                        <button title="ВУ" onclick="showRel(${r.IdDriver}, 'licenses')">🪪</button>
+                        <button title="ДТП" onclick="showRel(${r.IdDriver}, 'accidents')">💥</button>
+                        <button title="Изменить" onclick="openEdit(${r.IdDriver})">✏️</button>
+                        <button title="Удалить" onclick="delRow(${r.IdDriver})">🗑️</button>
+                    </td>`;
+                tbody.appendChild(tr);
+            }
+        }
+
+        function openAdd() {
+            editMode = false;
+            document.getElementById('dlgTitle').textContent = 'Добавить водителя';
+            document.getElementById('fIdDriver').value = '';
+            for (const id of ['fFIO','fBirthday','fAddress','fPhone']) document.getElementById(id).value = '';
+            document.getElementById('dlg').showModal();
+        }
+
+        function openEdit(id) {
+            const r = currentRows.find(x => x.IdDriver === id);
+            if (!r) return;
+            editMode = true;
+            document.getElementById('dlgTitle').textContent = 'Изменить водителя #' + id;
+            document.getElementById('fIdDriver').value = id;
+            document.getElementById('fFIO').value = r.FIO ?? '';
+            document.getElementById('fBirthday').value = (r.Birthday || '').slice(0, 10);
+            document.getElementById('fAddress').value = r.Address ?? '';
+            document.getElementById('fPhone').value = r.PhoneNumber ?? '';
+            document.getElementById('dlg').showModal();
+        }
+
+        async function submitForm() {
+            const id = document.getElementById('fIdDriver').value;
+            const body = {
+                FIO: document.getElementById('fFIO').value.trim(),
+                Birthday: document.getElementById('fBirthday').value + 'T00:00:00Z',
+                Address: document.getElementById('fAddress').value.trim(),
+                PhoneNumber: document.getElementById('fPhone').value.trim()
+            };
+            const url = editMode ? API_BASE + '/api/driver/update' : API_BASE + '/api/driver/add';
+            const payload = editMode
+                ? { DriverToUpdate: { IdDriver: Number(id), ...body } }
+                : { DriverToAdd: body };
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const text = await res.text();
+                if (!res.ok) { alert('HTTP ' + res.status + ': ' + text); return; }
+                document.getElementById('dlg').close();
+                await loadDrivers();
+            } catch (e) { alert('Ошибка сети: ' + e.message); }
+        }
+
+        async function delRow(id) {
+            if (!confirm('Удалить водителя #' + id + '?')) return;
+            try {
+                const res = await fetch(API_BASE + '/api/driver/delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ IdDriver: id })
+                });
+                const text = await res.text();
+                if (!res.ok) { alert('HTTP ' + res.status + ': ' + text); return; }
+                await loadDrivers();
+            } catch (e) { alert('Ошибка сети: ' + e.message); }
+        }
+
+        async function showRel(idDriver, kind) {
+            const dlg = document.getElementById('relDlg');
+            const title = document.getElementById('relTitle');
+            const out = document.getElementById('relResult');
+            const titles = { vehicles: 'Транспорт водителя', violations: 'Нарушения водителя', licenses: 'ВУ водителя', accidents: 'ДТП водителя' };
+            const urls = {
+                vehicles: '/api/driver-vehicles/get',
+                violations: '/api/driver-violations/get',
+                licenses: '/api/driver-licenses/get',
+                accidents: '/api/accidents/get'
+            };
+            title.textContent = titles[kind] + ' #' + idDriver;
+            out.textContent = 'Загрузка...';
+            dlg.showModal();
+            try {
+                const res = await fetch(API_BASE + urls[kind], {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ IdDriver: idDriver })
+                });
+                const text = await res.text();
+                out.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
+            } catch (e) { out.textContent = 'Ошибка сети: ' + e.message; }
+        }
+
+        document.getElementById('search').addEventListener('input', renderTable);
+
+        document.querySelectorAll('#table th[data-col]').forEach(th => {
+            th.addEventListener('click', () => {
+                const col = Number(th.dataset.col);
+                const key = ['IdDriver','FIO','Birthday','Address','PhoneNumber'][col];
+                currentRows.sort((a, b) => {
+                    const va = a[key] ?? '', vb = b[key] ?? '';
+                    return (va > vb) ? 1 : (va < vb) ? -1 : 0;
+                });
+                renderTable();
+            });
+        });
+
+        loadDrivers();
+    </script>
+</body>
+</html>
