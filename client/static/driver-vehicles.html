@@ -31,7 +31,7 @@
         <label>ID водителя</label>
         <input id="driverId" type="number" placeholder="например, 1" min="1">
         <button onclick="loadVehicles()">Запросить</button>
-        <div class="result" id="rawResult">—</div>
+        <!-- <div class="result" id="rawResult">—</div> -->
 
         <input class="search" id="search" type="text" placeholder="Поиск по таблице...">
         <table id="table">
@@ -56,9 +56,9 @@
         let currentRows = [];
 
         async function loadVehicles() {
-            const el = document.getElementById('rawResult');
+            // const el = document.getElementById('rawResult');
             const id = Number(document.getElementById('driverId').value);
-            if (!id) { el.textContent = 'Укажите ID водителя'; return; }
+            if (!id) { alert('Укажите ID водителя'); return; }
             try {
                 const res = await fetch(API_BASE + '/api/driver-vehicles/get', {
                     method: 'POST',
@@ -66,12 +66,12 @@
                     body: JSON.stringify({ IdDriver: id })
                 });
                 const text = await res.text();
-                if (!res.ok) { el.textContent = 'HTTP ' + res.status + ': ' + text; return; }
-                el.textContent = text;
+                if (!res.ok) { alert('HTTP ' + res.status + ': ' + text); return; }
+                // el.textContent = text;
                 let data; try { data = JSON.parse(text); } catch { data = null; }
                 currentRows = Array.isArray(data) ? data : (data && data.Vehicles) || [];
                 renderTable();
-            } catch (e) { el.textContent = 'Ошибка сети: ' + e.message; }
+            } catch (e) { alert('Ошибка сети: ' + e.message); }
         }
 
         function renderTable() {

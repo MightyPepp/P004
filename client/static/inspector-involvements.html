@@ -46,7 +46,7 @@
             <button onclick="loadInvolvements()">Обновить</button>
             <button onclick="openAdd()">Добавить</button>
         </div>
-        <div class="result" id="rawResult">—</div>
+        <!-- <div class="result" id="rawResult">—</div> -->
 
         <table id="table">
             <thead>
@@ -96,7 +96,7 @@
         let editMode = false;
 
         async function loadInvolvements() {
-            const el = document.getElementById('rawResult');
+            // const el = document.getElementById('rawResult');
             try {
                 const res = await fetch(API_BASE + '/api/involvements/get', {
                     method: 'POST',
@@ -104,12 +104,12 @@
                     body: JSON.stringify({})
                 });
                 const text = await res.text();
-                if (!res.ok) { el.textContent = 'HTTP ' + res.status + ': ' + text; return; }
-                el.textContent = text;
+                if (!res.ok) { alert('HTTP ' + res.status + ': ' + text); return; }
+                // el.textContent = text;
                 let data; try { data = JSON.parse(text); } catch { data = null; }
                 currentRows = Array.isArray(data) ? data : (data && data.Involvements) || [];
                 renderTable();
-            } catch (e) { el.textContent = 'Ошибка сети: ' + e.message; }
+            } catch (e) { alert('Ошибка сети: ' + e.message); }
         }
 
         function renderTable() {

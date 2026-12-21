@@ -8,14 +8,12 @@
         body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 24px; }
         .container { max-width: 960px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
         h1 { color: #1a3c5e; margin-top: 0; }
-        h2 { color: #1a3c5e; font-size: 18px; margin-top: 28px; }
         label { display: block; margin-top: 10px; font-size: 14px; color: #333; }
         input { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
         button { margin-top: 12px; padding: 10px 16px; border: none; border-radius: 6px; background: #1a3c5e; color: #fff; cursor: pointer; }
         button:hover { background: #2b5a87; }
         .result { margin-top: 12px; padding: 10px; background: #f0f4f8; border-radius: 6px; font-family: monospace; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
         .back { display: inline-block; margin-bottom: 16px; color: #1a3c5e; text-decoration: none; }
-        .hint { font-size: 12px; color: #777; margin-top: 4px; }
         .search { margin-top: 12px; }
         table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
         th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
@@ -33,7 +31,7 @@
         <label>ID водителя</label>
         <input id="driverId" type="number" placeholder="например, 1" min="1">
         <button onclick="loadViolations()">Запросить</button>
-        <div class="result" id="rawResult">—</div>
+        <!-- <div class="result" id="rawResult">—</div> -->
 
         <input class="search" id="search" type="text" placeholder="Поиск по таблице...">
         <table id="table">
@@ -58,9 +56,9 @@
         let currentRows = [];
 
         async function loadViolations() {
-            const el = document.getElementById('rawResult');
+            // const el = document.getElementById('rawResult');
             const id = Number(document.getElementById('driverId').value);
-            if (!id) { el.textContent = 'Укажите ID водителя'; return; }
+            if (!id) { alert('Укажите ID водителя'); return; }
             try {
                 const res = await fetch(API_BASE + '/api/driver-violations/get', {
                     method: 'POST',
@@ -68,15 +66,15 @@
                     body: JSON.stringify({ IdDriver: id })
                 });
                 const text = await res.text();
-                if (!res.ok) { el.textContent = 'HTTP ' + res.status + ': ' + text; return; }
-                el.textContent = text;
+                if (!res.ok) { alert('HTTP ' + res.status + ': ' + text); return; }
+                // el.textContent = text;
                 let data;
                 try { data = JSON.parse(text); } catch { data = null; }
                 const list = Array.isArray(data) ? data : (data && data.Violations) || [];
                 currentRows = list;
                 renderTable();
             } catch (e) {
-                el.textContent = 'Ошибка сети: ' + e.message;
+                alert('Ошибка сети: ' + e.message);
             }
         }
 
@@ -102,7 +100,6 @@
 
         document.getElementById('search').addEventListener('input', renderTable);
 
-        // Сортировка по клику на заголовок
         document.querySelectorAll('#table th').forEach(th => {
             th.addEventListener('click', () => {
                 const col = Number(th.dataset.col);

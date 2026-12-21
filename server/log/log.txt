@@ -612,3 +612,6 @@ APP-local:
 FROM: main
 Запуск сервера на :8443...
 APP-local:Запрос на: /api/accidents/get
+APP-local:Запрос на: /api/inspector-violations/get
+APP-local:Запрос на: /api/inspector-violations/get
+APP-local:Запрос на: /api/inspector-violations/get
