@@ -63,14 +63,10 @@ func main() {
 
 	// Старые ручки оставляем, чтобы рабочий код не трогать на всякий случай
 	// ++++++++++++++++++++Для водителя++++++++++++++++++++
-	mux.HandleFunc("/api/violation/get", driverHandler.GetViolation)
-	mux.HandleFunc("/api/driver-violations/get", driverHandler.GetViolations) // Новая (не реализована)
-	mux.HandleFunc("/api/accident/get", driverHandler.GetAccident)
-	mux.HandleFunc("/api/driver-accidents/get", driverHandler.GetDriverAccidents) // Новая (не реализована)
-	mux.HandleFunc("/api/driver-license/get", driverHandler.GetLicense)
-	mux.HandleFunc("/api/driver-licenses/get", driverHandler.GetDriverLicenses) // Новая (не реализована)
-	mux.HandleFunc("/api/vehicle/get", driverHandler.GetVehicle)
-	mux.HandleFunc("/api/driver-vehicles/get", driverHandler.GetDriverVehicles) // Новая (не реализована)
+	mux.HandleFunc("/api/driver-violations/get", driverHandler.GetViolations)
+	mux.HandleFunc("/api/driver-accidents/get", driverHandler.GetDriverAccidents)
+	mux.HandleFunc("/api/driver-licenses/get", driverHandler.GetDriverLicenses)
+	mux.HandleFunc("/api/driver-vehicles/get", driverHandler.GetDriverVehicles)
 
 	// ++++++++++++++++++++Для инспектора++++++++++++++++++++
 	mux.HandleFunc("/api/violation/add", inspectorHandler.AddViolation)
