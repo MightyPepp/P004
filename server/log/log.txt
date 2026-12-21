@@ -656,3 +656,113 @@ FROM: main
 APP-local:Запрос на: /api/accidents/get
 APP-local:Запрос на: /api/accidents/get-participants
 APP-local:Запрос на: /api/accidents/get-participants
+APP-local:
+FROM: main
+Получен SIGTERM, работа сервера завершается...
+APP-local:
+FROM: main
+Ошибка запуска сервера: http: Server closed
+APP-local:
+FROM: main
+Сервер остановлен!
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:Запрос на: /api/accidents/get
+APP-local:Запрос на: /api/accidents/get-diagram
+APP-local:Запрос на: /api/accidents/get-diagram
+APP-local:Запрос на: /api/accidents/get-diagram
+APP-local:
+FROM: main
+Получен SIGTERM, работа сервера завершается...
+APP-local:
+FROM: main
+Ошибка запуска сервера: http: Server closed
+APP-local:
+FROM: main
+Сервер остановлен!
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:Запрос на: /api/drivers/get
+APP-local:Запрос на: /api/driver-vehicles/get
+APP-local:
+FROM: main
+Получен SIGTERM, работа сервера завершается...
+APP-local:
+FROM: main
+Ошибка запуска сервера: http: Server closed
+APP-local:
+FROM: main
+Сервер остановлен!
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:
+FROM: main
+Получен SIGTERM, работа сервера завершается...
+APP-local:
+FROM: main
+Ошибка запуска сервера: http: Server closed
+APP-local:
+FROM: main
+Сервер остановлен!
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:Запрос на: /api/vehicles/get
+APP-local:
+FROM: main
+Получен SIGTERM, работа сервера завершается...
+APP-local:
+FROM: main
+Ошибка запуска сервера: http: Server closed
+APP-local:
+FROM: main
+Сервер остановлен!
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:Запрос на: /api/licenses/get
+APP-local:
+FROM: main
+Получен SIGTERM, работа сервера завершается...
+APP-local:
+FROM: main
+Ошибка запуска сервера: http: Server closed
+APP-local:
+FROM: main
+Сервер остановлен!
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:Запрос на: /api/vehicles/get
+APP-local:Запрос на: /api/drivers/get
+APP-local:Запрос на: /api/vehicles/get
+APP-local:Запрос на: /api/licenses/get
+APP-local:Запрос на: /api/vehicles/get
+APP-local:
+FROM: main
+Получен SIGTERM, работа сервера завершается...
+APP-local:
+FROM: main
+Ошибка запуска сервера: http: Server closed
+APP-local:
+FROM: main
+Сервер остановлен!
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:
+FROM: main
+Получен SIGTERM, работа сервера завершается...
+APP-local:
+FROM: main
+Ошибка запуска сервера: http: Server closed
+APP-local:
+FROM: main
+Сервер остановлен!
+APP-local:
+FROM: main
+Запуск сервера на :8443...
+APP-local:Запрос на: /api/drivings/get
