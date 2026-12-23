@@ -4,7 +4,7 @@ server:
   path_to_certfile: "/home/mighty-pepp/Projects/P004/server/cmd/api/secret/certs/server.crt"
   path_to_keyfile: "/home/mighty-pepp/Projects/P004/server/cmd/api/secret/private/server.key"
 logger:
-  logger_prefix: "APP-local:"
+  logger_prefix: "APP-SERVER-LOCAL:"
   path_to_logfile: "/home/mighty-pepp/Projects/P004/server/log/log.txt"
 db:
   dburl: "postgresql://mighty-pepp:password@localhost:5433/p004-db?sslmode=disable"

@@ -3,5 +3,5 @@ server:
   path_to_certfile: "/home/mighty-pepp/Projects/P004/client/cmd/api/secret/certs/client.crt"
   path_to_keyfile: "/home/mighty-pepp/Projects/P004/client/cmd/api/secret/private/client.key"
 logger:
-  logger_prefix: "APP-CLIENT-local:"
+  logger_prefix: "APP-CLIENT-LOCAL:"
   path_to_logfile: "/home/mighty-pepp/Projects/P004/client/log/log.txt"
