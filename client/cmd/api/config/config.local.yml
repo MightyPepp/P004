@@ -4,5 +4,5 @@ server:
   path_to_keyfile: "/home/mighty-pepp/Projects/P004/client/cmd/api/secret/private/client.key"
   path_to_statics: "/home/mighty-pepp/Projects/P004/client/static"
 logger:
-  logger_prefix: "APP-CLIENT-LOCAL:"
+  logger_prefix: "APP-CLIENT-LOCAL:\n"
   path_to_logfile: "/home/mighty-pepp/Projects/P004/client/log/log.txt"

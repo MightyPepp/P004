@@ -1,0 +1,8 @@
+APP-SERVER-LOCAL:2026/12/23 18:22:41 Настройка логгера прошла успешно - контрольное сообщение от настроенного логгера
+APP-SERVER-LOCAL:2026/12/23 18:22:41 
+FROM: main
+Ошибка создания подключения: failed to connect to `user=mighty-pepp database=p004-db`: 127.0.0.1:5433 (localhost): dial error: dial tcp 127.0.0.1:5433: connect: connection refused
+APP-SERVER-LOCAL:2026/12/23 18:23:43 Настройка логгера прошла успешно - контрольное сообщение от настроенного логгера
+APP-SERVER-LOCAL:2026/12/23 18:23:43 
+FROM: main
+Ошибка создания подключения: failed to connect to `user=mighty-pepp database=p004-db`: 127.0.0.1:5433 (localhost): dial error: dial tcp 127.0.0.1:5433: connect: connection refused

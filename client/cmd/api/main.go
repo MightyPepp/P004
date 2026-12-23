@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"flag"
+	"log"
 	"net/http"
 	"os"
 	"os/signal"
@@ -15,6 +16,8 @@ import (
 // TODO: golangci настроить
 func main() {
 	const op = "main"
+
+	log.SetPrefix("STD-LOGGER:\n")
 
 	// ++++++++++++++++++++Флаги для запуска с разным окружением++++++++++++++++++++
 	env := flag.String("env", "local", "Окружение для запуска приложения")

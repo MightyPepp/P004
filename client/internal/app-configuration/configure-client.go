@@ -25,5 +25,6 @@ func GetAndConfigClientFunc(cfg *AppConfig) (client *http.Server, mux *http.Serv
 		},
 	}
 
+	log.Println("Настройка клиента прошла успешно")
 	return client, mux, nil
 }
