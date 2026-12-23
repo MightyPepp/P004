@@ -7,4 +7,4 @@ logger:
   logger_prefix: "APP-SERVER-DOCKER-COMPOSE:"
   path_to_logfile: "/application/log/log.txt"
 db:
-  dburl: "postgres://mighty-pepp:password@postgres:5433/p004-db?sslmode=disable"
+  dburl: "postgres://mighty-pepp:password@postgres:5432/p004-db?sslmode=disable"
