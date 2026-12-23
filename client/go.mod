@@ -1,6 +1,6 @@
 module p004
 
-go 1.26.8
+go 1.26.1
 
 require github.com/ilyakaznacheev/cleanenv v1.5.0
 
