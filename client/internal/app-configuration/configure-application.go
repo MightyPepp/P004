@@ -22,6 +22,7 @@ type ServerConfig struct {
 	Port           string `yaml:"port"`
 	PathToCertfile string `yaml:"path_to_certfile"`
 	PathToKeyfile  string `yaml:"path_to_keyfile"`
+	PathToStatics  string `yaml:"path_to_statics"`
 }
 
 type LoggerConfig struct {
@@ -56,31 +57,35 @@ func GetConfig(env string) (*AppConfig, error) {
 	return &cfg, nil
 }
 
-func ConfigureApp(env string) (appLogger *log.Logger, logFile *os.File, appServer *http.Server, mux *http.ServeMux, err error) {
+func ConfigureApp(env string) (pathToStatics string, appLogger *log.Logger, logFile *os.File, appClient *http.Server, mux *http.ServeMux, err error) {
 	const op = "ConfigureApp"
 
 	// Один раз вызвать GetConfig
 	cfg, err := GetConfig(env)
 	if err != nil {
 		log.Printf("\nFROM: %s\nОшибка парсинга файла конфигурации: %s", op, err)
-		return nil, nil, nil, nil, err
+		return "", nil, nil, nil, nil, err
 	}
 
 	// Настроить логгер, передав указатель на структуру конфига
 	appLogger, logFile, err = GetAndConfigLoggerFunc(cfg)
 	if err != nil {
 		log.Printf("\nFROM: %s\nОшибка настройки логгера: %s", op, err)
-		return nil, nil, nil, nil, err
+		return "", nil, nil, nil, nil, err
 	}
 
 	// Настроить сервер, передав указатель на структуру конфига
-	appServer, mux, err = GetAndConfigServerFunc(cfg)
+	appClient, mux, err = GetAndConfigClientFunc(cfg)
 	if err != nil {
-		log.Printf("\nFROM: %s\nОшибка настройки сервера: %s", op, err)
-		return nil, nil, nil, nil, err
+		log.Printf("\nFROM: %s\nОшибка настройки клиента: %s", op, err)
+		return "", nil, nil, nil, nil, err
 	}
 
-	// TODO: настроить подключение к БД, передав указатель на структуру конфига
+	pathToStatics = cfg.ServerConfig.PathToStatics
+	if pathToStatics == "" {
+		log.Printf("\nFROM: %s\nОшибка пути к статическим файлам: %s", op, err)
+		return "", nil, nil, nil, nil, err
+	}
 
-	return appLogger, logFile, appServer, mux, nil
+	return pathToStatics, appLogger, logFile, appClient, mux, nil
 }

@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-func GetAndConfigServerFunc(cfg *AppConfig) (server *http.Server, mux *http.ServeMux, err error) {
+func GetAndConfigClientFunc(cfg *AppConfig) (client *http.Server, mux *http.ServeMux, err error) {
 	const op = "ConfigServerFunc"
 
 	cert, err := tls.LoadX509KeyPair(cfg.ServerConfig.PathToCertfile, cfg.ServerConfig.PathToKeyfile)
@@ -17,7 +17,7 @@ func GetAndConfigServerFunc(cfg *AppConfig) (server *http.Server, mux *http.Serv
 
 	mux = &http.ServeMux{}
 
-	server = &http.Server{
+	client = &http.Server{
 		Addr: cfg.ServerConfig.Port,
 		TLSConfig: &tls.Config{
 			// ClientAuth:   tls.NoClientCert,
@@ -25,5 +25,5 @@ func GetAndConfigServerFunc(cfg *AppConfig) (server *http.Server, mux *http.Serv
 		},
 	}
 
-	return server, mux, nil
+	return client, mux, nil
 }

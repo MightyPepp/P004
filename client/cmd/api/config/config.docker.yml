@@ -2,6 +2,7 @@ server:
   port: ":8444"
   path_to_certfile: "/application/cmd/api/secret/certs/client.crt"
   path_to_keyfile: "/application/cmd/api/secret/private/client.key"
+  path_to_statics: "/application/static"
 logger:
   logger_prefix: "APP-CLIENT-DOCKER-CONTAINER:"
   path_to_logfile: "/application/log/log.txt"
