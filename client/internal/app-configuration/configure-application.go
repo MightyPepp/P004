@@ -15,7 +15,6 @@ const dockerComposeConfigPath = "/application/cmd/api/config/config.compose.yml"
 type AppConfig struct {
 	ServerConfig `yaml:"server"`
 	LoggerConfig `yaml:"logger"`
-	DBConfig     `yaml:"db"`
 }
 
 type ServerConfig struct {
@@ -28,11 +27,6 @@ type ServerConfig struct {
 type LoggerConfig struct {
 	LoggerPrefix  string `yaml:"logger_prefix"`
 	PathToLogfile string `yaml:"path_to_logfile"`
-}
-
-// TODO: Сделат подлючение к БД и саму БД
-type DBConfig struct {
-	DBURL string `yaml:"dburl"`
 }
 
 func GetConfig(env string) (*AppConfig, error) {

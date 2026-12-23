@@ -6,5 +6,3 @@ server:
 logger:
   logger_prefix: "APP-CLIENT-DOCKER-CONTAINER:"
   path_to_logfile: "/application/log/log.txt"
-db:
-  dburl:
