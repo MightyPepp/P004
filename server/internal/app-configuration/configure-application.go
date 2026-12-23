@@ -82,5 +82,6 @@ func ConfigureApp(env string) (appLogger *log.Logger, logFile *os.File, appServe
 
 	// TODO: настроить подключение к БД, передав указатель на структуру конфига
 
+	appLogger.Println("Настройка приложения прошла успешно")
 	return appLogger, logFile, appServer, mux, cfg.DBConfig.DBURL, nil
 }

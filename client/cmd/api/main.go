@@ -17,7 +17,8 @@ import (
 func main() {
 	const op = "main"
 
-	log.SetPrefix("STD-LOGGER:\n")
+	log.SetPrefix("CLIENT-STD-LOGGER:\n")
+	log.Println("++++++++++++++++++++Начат запуск приложения++++++++++++++++++++")
 
 	// ++++++++++++++++++++Флаги для запуска с разным окружением++++++++++++++++++++
 	env := flag.String("env", "local", "Окружение для запуска приложения")

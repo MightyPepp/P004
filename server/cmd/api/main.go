@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"flag"
+	"log"
 	"os"
 	"os/signal"
 	"syscall"
@@ -27,6 +28,9 @@ import (
 // TODO: golangci настроить
 func main() {
 	const op = "main"
+
+	log.SetPrefix("SERVER-STD-LOGGER:\n")
+	log.Println("++++++++++++++++++++Начат запуск приложения++++++++++++++++++++")
 
 	// ++++++++++++++++++++Костыль чтоб бд запустилась раньше++++++++++++++++++++
 	time.Sleep(5 * time.Second)

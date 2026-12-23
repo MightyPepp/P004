@@ -81,6 +81,6 @@ func ConfigureApp(env string) (pathToStatics string, appLogger *log.Logger, logF
 		return "", nil, nil, nil, nil, err
 	}
 
-	log.Println("Настройка приложения прошла успешно")
+	appLogger.Println("Настройка приложения прошла успешно")
 	return pathToStatics, appLogger, logFile, appClient, mux, nil
 }

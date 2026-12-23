@@ -21,6 +21,7 @@ func GetAndConfigLoggerFunc(cfg *AppConfig) (appLogger *log.Logger, file *os.Fil
 	appLogger.SetFlags(appLogger.Flags() | log.Ldate | log.Ltime)
 
 	log.Println("Настройка логгера прошла успешно")
-	appLogger.Println("Настройка логгера прошла успешно - контрольное сообщение от настроенного логгера")
+	appLogger.Println("Настройка логгера прошла успешно")
+	appLogger.Println("++++++++++++++++++++Начат запуск приложения++++++++++++++++++++")
 	return appLogger, logFile, nil
 }
