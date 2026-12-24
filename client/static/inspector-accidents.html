@@ -8,6 +8,8 @@
         body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 24px; }
         .container { max-width: 1100px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
         h1 { color: #1a3c5e; margin-top: 0; }
+        h2 { color: #1a3c5e; font-size: 18px; margin-top: 28px; }
+        h3 { color: #1a3c5e; font-size: 16px; margin-top: 16px; }
         label { display: block; margin-top: 10px; font-size: 14px; color: #333; }
         input { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
         button { margin-top: 12px; padding: 10px 16px; border: none; border-radius: 6px; background: #1a3c5e; color: #fff; cursor: pointer; }
@@ -33,6 +35,8 @@
         .btn-cancel { background: #999; }
         .btn-cancel:hover { background: #777; }
         .empty { color: #999; font-style: italic; margin-top: 12px; }
+        .details-block { margin-top: 12px; }
+        .details-block table { margin-top: 8px; }
     </style>
 </head>
 <body>
@@ -82,11 +86,20 @@
         </form>
     </dialog>
 
-    <dialog id="infoDlg" class="wide">
-        <h2 id="infoTitle">Информация</h2>
-        <div class="result" id="infoResult">—</div>
+    <dialog id="detailsDlg" class="wide">
+        <h2 id="detailsTitle">Подробности ДТП</h2>
+        <div id="detailsBody">
+            <div class="details-block">
+                <h3>Участники</h3>
+                <div id="participantsBlock">Загрузка...</div>
+            </div>
+            <div class="details-block">
+                <h3>Схема ДТП</h3>
+                <div id="diagramBlock">Загрузка...</div>
+            </div>
+        </div>
         <div class="dialog-actions">
-            <button type="button" class="btn-cancel" onclick="document.getElementById('infoDlg').close()">Закрыть</button>
+            <button type="button" class="btn-cancel" onclick="document.getElementById('detailsDlg').close()">Закрыть</button>
         </div>
     </dialog>
 
@@ -127,8 +140,7 @@
                     <td>${r.AccidentLocation ?? ''}</td>
                     <td>${r.AccidentDescription ?? ''}</td>
                     <td class="actions">
-                        <button title="Участники" onclick="showParticipants(${r.IdAccident})">👥</button>
-                        <button title="Схема ДТП" onclick="showDiagram(${r.IdAccident})">📐</button>
+                        <button title="Подробности" onclick="showDetails(${r.IdAccident})">Подробности</button>
                         <button title="Изменить" onclick="openEdit(${r.IdAccident})">✏️</button>
                         <button title="Удалить" onclick="delRow(${r.IdAccident})">🗑️</button>
                     </td>`;
@@ -196,11 +208,16 @@
             } catch (e) { alert('Ошибка сети: ' + e.message); }
         }
 
-        async function showParticipants(idAccident) {
-            const dlg = document.getElementById('infoDlg');
-            document.getElementById('infoTitle').textContent = 'Участники ДТП #' + idAccident;
-            document.getElementById('infoResult').textContent = 'Загрузка...';
+        async function showDetails(idAccident) {
+            const dlg = document.getElementById('detailsDlg');
+            document.getElementById('detailsTitle').textContent = 'Подробности ДТП #' + idAccident;
+            const participantsBlock = document.getElementById('participantsBlock');
+            const diagramBlock = document.getElementById('diagramBlock');
+            participantsBlock.textContent = 'Загрузка...';
+            diagramBlock.textContent = 'Загрузка...';
             dlg.showModal();
+
+            // Участники
             try {
                 const res = await fetch(API_BASE + '/api/accidents/get-participants', {
                     method: 'POST',
@@ -208,15 +225,48 @@
                     body: JSON.stringify({ IdAccident: idAccident })
                 });
                 const text = await res.text();
-                document.getElementById('infoResult').textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
-            } catch (e) { document.getElementById('infoResult').textContent = 'Ошибка сети: ' + e.message; }
-        }
+                if (!res.ok) {
+                    participantsBlock.textContent = 'HTTP ' + res.status + ': ' + text;
+                } else {
+                    let data; try { data = JSON.parse(text); } catch { data = null; }
+                    const list = Array.isArray(data) ? data : (data && data.Participants) || [];
+                    if (!list.length) {
+                        participantsBlock.textContent = 'Участники не найдены';
+                    } else {
+                        participantsBlock.innerHTML = '';
+                        const table = document.createElement('table');
+                        table.innerHTML = `
+                            <thead>
+                                <tr>
+                                    <th>ID водителя</th>
+                                    <th>ФИО</th>
+                                    <th>ID ТС</th>
+                                    <th>Госномер</th>
+                                    <th>Степень повреждений</th>
+                                    <th>Виновен</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>`;
+                        const tbody = table.querySelector('tbody');
+                        for (const p of list) {
+                            const tr = document.createElement('tr');
+                            tr.innerHTML = `
+                                <td>${p.IdDriver ?? ''}</td>
+                                <td>${p.DriverFIO ?? ''}</td>
+                                <td>${p.IdVehicle ?? ''}</td>
+                                <td>${p.VehicleLicensePlate ?? ''}</td>
+                                <td>${p.DamageDegree ?? ''}</td>
+                                <td>${p.Culpability ? 'да' : 'нет'}</td>`;
+                            tbody.appendChild(tr);
+                        }
+                        participantsBlock.appendChild(table);
+                    }
+                }
+            } catch (e) {
+                participantsBlock.textContent = 'Ошибка сети: ' + e.message;
+            }
 
-        async function showDiagram(idAccident) {
-            const dlg = document.getElementById('infoDlg');
-            document.getElementById('infoTitle').textContent = 'Схема ДТП #' + idAccident;
-            document.getElementById('infoResult').textContent = 'Загрузка...';
-            dlg.showModal();
+            // Схема ДТП
             try {
                 const res = await fetch(API_BASE + '/api/accidents/get-diagram', {
                     method: 'POST',
@@ -224,8 +274,20 @@
                     body: JSON.stringify({ IdAccident: idAccident })
                 });
                 const text = await res.text();
-                document.getElementById('infoResult').textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
-            } catch (e) { document.getElementById('infoResult').textContent = 'Ошибка сети: ' + e.message; }
+                if (!res.ok) {
+                    diagramBlock.textContent = 'Схема ДТП не найдена (HTTP ' + res.status + ')';
+                } else {
+                    let data; try { data = JSON.parse(text); } catch { data = null; }
+                    const d = data && data.Diagram;
+                    if (d && d.AccidentDescription) {
+                        diagramBlock.textContent = d.AccidentDescription;
+                    } else {
+                        diagramBlock.textContent = 'Схема ДТП не найдена';
+                    }
+                }
+            } catch (e) {
+                diagramBlock.textContent = 'Ошибка сети: ' + e.message;
+            }
         }
 
         document.getElementById('search').addEventListener('input', renderTable);

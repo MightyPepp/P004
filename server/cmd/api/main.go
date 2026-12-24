@@ -84,7 +84,7 @@ func main() {
 	mux.HandleFunc("/api/accident/delete", inspectorHandler.DeleteAccident)             // Новая (не реализована)
 	mux.HandleFunc("/api/accidents/get", inspectorHandler.GetAccidents)                 // Новая (не реализована)
 	mux.HandleFunc("/api/accidents/get-participants", inspectorHandler.GetParticipants) // Новая (не реализована)
-	mux.HandleFunc("/api/accidents/get-diagram", inspectorHandler.GetDiagrams)          // Новая (не реализована)
+	mux.HandleFunc("/api/accidents/get-diagram", inspectorHandler.GetDiagram)           // Новая (не реализована)
 
 	mux.HandleFunc("/api/diagram/add", inspectorHandler.AddDiagram)
 	mux.HandleFunc("/api/diagram/update", inspectorHandler.UpdateDiagram) // Новая (не реализована)
