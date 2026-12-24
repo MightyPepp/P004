@@ -49,20 +49,8 @@ func main() {
 	mux.HandleFunc("/gibdd/driver", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, pathToStatics+"/driver.html")
 	})
-	mux.HandleFunc("/gibdd/driver/violations", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, pathToStatics+"/driver-violations.html")
-	})
-	mux.HandleFunc("/gibdd/driver/accidents", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, pathToStatics+"/driver-accidents.html")
-	})
-	mux.HandleFunc("/gibdd/driver/licenses", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, pathToStatics+"/driver-licenses.html")
-	})
-	mux.HandleFunc("/gibdd/driver/vehicles", func(w http.ResponseWriter, r *http.Request) {
-		http.ServeFile(w, r, pathToStatics+"/driver-vehicles.html")
-	})
 
-	// ++++++++++++++++++++Для водителя++++++++++++++++++++
+	// ++++++++++++++++++++Для инспектора++++++++++++++++++++
 	mux.HandleFunc("/gibdd/inspector", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, pathToStatics+"/inspector.html")
 	})
@@ -79,7 +67,7 @@ func main() {
 		http.ServeFile(w, r, pathToStatics+"/inspector-involvements.html")
 	})
 
-	// ++++++++++++++++++++Для водителя++++++++++++++++++++
+	// ++++++++++++++++++++Для админа++++++++++++++++++++
 	mux.HandleFunc("/gibdd/register", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, pathToStatics+"/register.html")
 	})

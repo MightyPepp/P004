@@ -6,24 +6,250 @@
     <title>ГИБДД — Водитель</title>
     <style>
         body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 24px; }
-        .container { max-width: 720px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .container { max-width: 1100px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
         h1 { color: #1a3c5e; margin-top: 0; }
+        h2 { color: #1a3c5e; font-size: 18px; margin-top: 28px; }
+        label { display: block; margin-top: 10px; font-size: 14px; color: #333; }
+        input { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { margin-top: 12px; padding: 10px 16px; border: none; border-radius: 6px; background: #1a3c5e; color: #fff; cursor: pointer; }
+        button:hover { background: #2b5a87; }
         .back { display: inline-block; margin-bottom: 16px; color: #1a3c5e; text-decoration: none; }
-        .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
-        .menu a { display: block; padding: 16px; border-radius: 8px; background: #1a3c5e; color: #fff; text-decoration: none; text-align: center; }
-        .menu a:hover { background: #2b5a87; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+        th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+        th { background: #eef2f6; cursor: pointer; user-select: none; }
+        th:hover { background: #e0e8f0; }
+        tr:nth-child(even) td { background: #fafbfc; }
+        .empty { color: #999; font-style: italic; margin-top: 12px; }
+        .section { margin-top: 28px; }
     </style>
 </head>
 <body>
     <div class="container">
         <a class="back" href="/gibdd/homepage">← Назад к выбору роли</a>
         <h1>Водитель</h1>
-        <div class="menu">
-            <a href="/gibdd/driver/violations">Мои нарушения</a>
-            <a href="/gibdd/driver/accidents">Мои ДТП</a>
-            <a href="/gibdd/driver/licenses">Мои водительские удостоверения</a>
-            <a href="/gibdd/driver/vehicles">Мой транспорт</a>
+
+        <label>ID водителя</label>
+        <input id="driverId" type="number" placeholder="например, 1" min="1">
+        <button onclick="loadAll()">Запросить</button>
+
+        <div class="section">
+            <h2>Мои нарушения</h2>
+            <table id="tableViolations">
+                <thead>
+                    <tr>
+                        <th data-table="violations" data-col="0">ID</th>
+                        <th data-table="violations" data-col="1">Дата</th>
+                        <th data-table="violations" data-col="2">Время</th>
+                        <th data-table="violations" data-col="3">Место</th>
+                        <th data-table="violations" data-col="4">Тип</th>
+                        <th data-table="violations" data-col="5">Штраф</th>
+                        <th data-table="violations" data-col="6">Госномер ТС</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="empty" id="emptyViolations" style="display:none;">Нет данных</div>
+        </div>
+
+        <div class="section">
+            <h2>Мои ДТП</h2>
+            <table id="tableAccidents">
+                <thead>
+                    <tr>
+                        <th data-table="accidents" data-col="0">ID ДТП</th>
+                        <th data-table="accidents" data-col="1">Дата</th>
+                        <th data-table="accidents" data-col="2">Время</th>
+                        <th data-table="accidents" data-col="3">Место</th>
+                        <th data-table="accidents" data-col="4">Описание</th>
+                        <th data-table="accidents" data-col="5">Степень повреждений</th>
+                        <th data-table="accidents" data-col="6">Виновен</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="empty" id="emptyAccidents" style="display:none;">Нет данных</div>
+        </div>
+
+        <div class="section">
+            <h2>Мои водительские удостоверения</h2>
+            <table id="tableLicenses">
+                <thead>
+                    <tr>
+                        <th data-table="licenses" data-col="0">ID ВУ</th>
+                        <th data-table="licenses" data-col="1">ID водителя</th>
+                        <th data-table="licenses" data-col="2">Дата выдачи</th>
+                        <th data-table="licenses" data-col="3">Дата окончания</th>
+                        <th data-table="licenses" data-col="4">Категория</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="empty" id="emptyLicenses" style="display:none;">Нет данных</div>
+        </div>
+
+        <div class="section">
+            <h2>Мой транспорт</h2>
+            <table id="tableVehicles">
+                <thead>
+                    <tr>
+                        <th data-table="vehicles" data-col="0">ID ТС</th>
+                        <th data-table="vehicles" data-col="1">Госномер</th>
+                        <th data-table="vehicles" data-col="2">VIN</th>
+                        <th data-table="vehicles" data-col="3">Марка</th>
+                        <th data-table="vehicles" data-col="4">Модель</th>
+                        <th data-table="vehicles" data-col="5">Год выпуска</th>
+                        <th data-table="vehicles" data-col="6">Цвет</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="empty" id="emptyVehicles" style="display:none;">Нет данных</div>
         </div>
     </div>
+
+    <script>
+        const API_BASE = 'https://localhost:8443';
+
+        const state = {
+            violations: [],
+            accidents: [],
+            licenses: [],
+            vehicles: []
+        };
+
+        const sortKeys = {
+            violations: ['IdViolation','ViolationDate','ViolationTime','ViolationLocation','ViolationType','FineAmount','VehicleLicensePlate'],
+            accidents:  ['IdAccident','AccidentDate','AccidentTime','AccidentLocation','AccidentDescription','DamageDegree','Culpability'],
+            licenses:   ['IdDriverLicense','IdDriver','IssueDate','ExpirationDate','Category'],
+            vehicles:   ['IdVehicle','LicensePlate','VIN','Mark','Model','YearOfManufacture','Color']
+        };
+
+        async function postJson(path, body) {
+            const res = await fetch(API_BASE + path, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const text = await res.text();
+            if (!res.ok) throw new Error('HTTP ' + res.status + ': ' + text);
+            try { return JSON.parse(text); } catch { return null; }
+        }
+
+        function extractList(data, key) {
+            if (Array.isArray(data)) return data;
+            if (data && Array.isArray(data[key])) return data[key];
+            return [];
+        }
+
+        async function loadAll() {
+            const id = Number(document.getElementById('driverId').value);
+            if (!id) { alert('Укажите ID водителя'); return; }
+            try {
+                const [vData, aData, lData, vehData] = await Promise.all([
+                    postJson('/api/driver-violations/get', { IdDriver: id }),
+                    postJson('/api/accidents/get',        { IdDriver: id }),
+                    postJson('/api/driver-licenses/get',  { IdDriver: id }),
+                    postJson('/api/driver-vehicles/get',  { IdDriver: id })
+                ]);
+                state.violations = extractList(vData, 'Violations');
+                state.accidents  = extractList(aData, 'Accidents');
+                state.licenses   = extractList(lData, 'Licenses');
+                state.vehicles   = extractList(vehData, 'Vehicles');
+                renderAll();
+            } catch (e) {
+                alert('Ошибка сети: ' + e.message);
+            }
+        }
+
+        function renderAll() {
+            // Нарушения
+            {
+                const tbody = document.querySelector('#tableViolations tbody');
+                tbody.innerHTML = '';
+                document.getElementById('emptyViolations').style.display = state.violations.length ? 'none' : '';
+                for (const r of state.violations) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${r.IdViolation ?? ''}</td>
+                        <td>${(r.ViolationDate || '').slice(0, 10)}</td>
+                        <td>${r.ViolationTime ?? ''}</td>
+                        <td>${r.ViolationLocation ?? ''}</td>
+                        <td>${r.ViolationType ?? ''}</td>
+                        <td>${r.FineAmount ?? ''}</td>
+                        <td>${r.VehicleLicensePlate ?? ''}</td>`;
+                    tbody.appendChild(tr);
+                }
+            }
+
+            // ДТП
+            {
+                const tbody = document.querySelector('#tableAccidents tbody');
+                tbody.innerHTML = '';
+                document.getElementById('emptyAccidents').style.display = state.accidents.length ? 'none' : '';
+                for (const r of state.accidents) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${r.IdAccident ?? ''}</td>
+                        <td>${(r.AccidentDate || '').slice(0, 10)}</td>
+                        <td>${r.AccidentTime ?? ''}</td>
+                        <td>${r.AccidentLocation ?? ''}</td>
+                        <td>${r.AccidentDescription ?? ''}</td>
+                        <td>${r.DamageDegree ?? ''}</td>
+                        <td>${r.Culpability ? 'да' : 'нет'}</td>`;
+                    tbody.appendChild(tr);
+                }
+            }
+
+            // ВУ
+            {
+                const tbody = document.querySelector('#tableLicenses tbody');
+                tbody.innerHTML = '';
+                document.getElementById('emptyLicenses').style.display = state.licenses.length ? 'none' : '';
+                for (const r of state.licenses) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${r.IdDriverLicense ?? ''}</td>
+                        <td>${r.IdDriver ?? ''}</td>
+                        <td>${(r.IssueDate || '').slice(0, 10)}</td>
+                        <td>${(r.ExpirationDate || '').slice(0, 10)}</td>
+                        <td>${r.Category ?? ''}</td>`;
+                    tbody.appendChild(tr);
+                }
+            }
+
+            // ТС
+            {
+                const tbody = document.querySelector('#tableVehicles tbody');
+                tbody.innerHTML = '';
+                document.getElementById('emptyVehicles').style.display = state.vehicles.length ? 'none' : '';
+                for (const r of state.vehicles) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${r.IdVehicle ?? ''}</td>
+                        <td>${r.LicensePlate ?? ''}</td>
+                        <td>${r.VIN ?? ''}</td>
+                        <td>${r.Mark ?? ''}</td>
+                        <td>${r.Model ?? ''}</td>
+                        <td>${r.YearOfManufacture ?? ''}</td>
+                        <td>${r.Color ?? ''}</td>`;
+                    tbody.appendChild(tr);
+                }
+            }
+        }
+
+        // Сортировка по клику на заголовок — в каждой таблице своя
+        document.querySelectorAll('#tableViolations th[data-col], #tableAccidents th[data-col], #tableLicenses th[data-col], #tableVehicles th[data-col]').forEach(th => {
+            th.addEventListener('click', () => {
+                const table = th.dataset.table;
+                const col = Number(th.dataset.col);
+                const key = sortKeys[table][col];
+                state[table].sort((a, b) => {
+                    const va = a[key] ?? '', vb = b[key] ?? '';
+                    return (va > vb) ? 1 : (va < vb) ? -1 : 0;
+                });
+                renderAll();
+            });
+        });
+    </script>
 </body>
 </html>
