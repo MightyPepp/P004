@@ -147,7 +147,7 @@
             try {
                 const [vData, aData, lData, vehData] = await Promise.all([
                     postJson('/api/driver-violations/get', { IdDriver: id }),
-                    postJson('/api/accidents/get',        { IdDriver: id }),
+                    postJson('/api/driver-accidents/get',        { IdDriver: id }),
                     postJson('/api/driver-licenses/get',  { IdDriver: id }),
                     postJson('/api/driver-vehicles/get',  { IdDriver: id })
                 ]);
