@@ -17,7 +17,7 @@ func (r *InspectorRepository) GetDiagram(id int) (diagram models.GetDiagram, err
 		WHERE accident_diagram.id_accident = $1
 	`
 
-	rows, err := r.DBConn.Query(context.Background(), query, id)
+	rows, err := r.DBPool.Query(context.Background(), query, id)
 	if err != nil {
 		return diagram, err
 	}

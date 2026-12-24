@@ -16,7 +16,7 @@ func (r *RegistryRepository) UpdateDriver(drv models.DriverToUpdate) (err error)
 		WHERE id_driver = $5;
 	`
 
-	_, err = r.DBConn.Exec(context.Background(), query,
+	_, err = r.DBPool.Exec(context.Background(), query,
 		drv.FIO,
 		drv.Birthday,
 		drv.Address,

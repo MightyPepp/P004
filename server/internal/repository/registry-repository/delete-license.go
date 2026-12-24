@@ -9,7 +9,7 @@ func (r *RegistryRepository) DeleteLicense(id int) (err error) {
 		DELETE FROM driver_license WHERE id_driver_license = $1;
 	`
 
-	_, err = r.DBConn.Exec(context.Background(), query, id)
+	_, err = r.DBPool.Exec(context.Background(), query, id)
 	if err != nil {
 		return err
 	}

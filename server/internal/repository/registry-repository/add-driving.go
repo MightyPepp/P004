@@ -12,7 +12,7 @@ func (r *RegistryRepository) AddDriving(drvngToAdd models.DrivingToAdd) (err err
 		($1, $2);
 	`
 
-	_, err = r.DBConn.Exec(
+	_, err = r.DBPool.Exec(
 		context.Background(),
 		query,
 		drvngToAdd.IdVehicle,

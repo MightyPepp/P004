@@ -11,7 +11,7 @@ func (r *InspectorRepository) AddAccident(trffcAccdnt models.AccidentToAdd) (err
 		($1, CAST($2 AS TIME), $3, $4);
 	`
 
-	_, err = r.DBConn.Exec(
+	_, err = r.DBPool.Exec(
 		context.Background(),
 		query,
 		trffcAccdnt.AccidentDate,

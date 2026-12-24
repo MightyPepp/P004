@@ -12,7 +12,7 @@ func (r *RegistryRepository) AddVehicle(vhclToAdd models.VehicleToAdd) (err erro
 		($1, $2, $3, $4, $5, $6);
 	`
 
-	_, err = r.DBConn.Exec(
+	_, err = r.DBPool.Exec(
 		context.Background(),
 		query,
 		vhclToAdd.LicensePlate,

@@ -23,7 +23,7 @@ func (r *DriverRepository) GetViolations(id int) (violations []models.GetDriverV
 		ORDER BY traffic_violation.violation_date DESC, traffic_violation.violation_time DESC
 	`
 
-	rows, err := r.DBConn.Query(context.Background(), query, id)
+	rows, err := r.DBPool.Query(context.Background(), query, id)
 	if err != nil {
 		return nil, err
 	}

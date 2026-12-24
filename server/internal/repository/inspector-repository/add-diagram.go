@@ -11,7 +11,7 @@ func (r *InspectorRepository) AddDiagram(accdntDgrm models.DiagramToAdd) (err er
 		($1, $2);
 	`
 
-	_, err = r.DBConn.Exec(
+	_, err = r.DBPool.Exec(
 		context.Background(),
 		query,
 		accdntDgrm.IdAccident,

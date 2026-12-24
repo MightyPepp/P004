@@ -23,7 +23,7 @@ func (r *DriverRepository) GetDriverVehicles(id int) (vehicles []models.GetDrive
 		ORDER BY vehicle.id_vehicle
 	`
 
-	rows, err := r.DBConn.Query(context.Background(), query, id)
+	rows, err := r.DBPool.Query(context.Background(), query, id)
 	if err != nil {
 		return nil, err
 	}

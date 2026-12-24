@@ -22,7 +22,7 @@ import (
 	inspector_handlers "p004/internal/transport/http/handlers/inspector-handlers"
 	registry_handlers "p004/internal/transport/http/handlers/registry-handlers"
 
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 // TODO: golangci настроить
@@ -54,15 +54,16 @@ func main() {
 	appServer.Handler = CORSMux
 
 	// ++++++++++++++++++++Создаём и регистрируем обработчики++++++++++++++++++++
-	conn, err := pgx.Connect(context.Background(), dburl)
+	// conn, err := pgx.Connect(context.Background(), dburl)
+	pool, err := pgxpool.New(context.Background(), dburl)
 	if err != nil {
 		appLogger.Printf("\nFROM: %s\nОшибка создания подключения: %s", op, err)
 		return
 	}
 
-	driverHandler := getDriverHandler(conn)
-	inspectorHandler := getInspectorHandler(conn)
-	RegistryHandler := getRegistryHandler(conn)
+	driverHandler := getDriverHandler(pool)
+	inspectorHandler := getInspectorHandler(pool)
+	RegistryHandler := getRegistryHandler(pool)
 	healthHandler := handlers.NewHealthHandler()
 
 	// Старые ручки оставляем, чтобы рабочий код не трогать на всякий случай
@@ -135,20 +136,20 @@ func main() {
 	appLogger.Printf("\nFROM: %s\nСервер остановлен!", op)
 }
 
-func getDriverHandler(conn *pgx.Conn) *driver_handlers.DriverHandler {
-	driverRepo := driver_repository.NewDriverRepository(conn)
+func getDriverHandler(pool *pgxpool.Pool) *driver_handlers.DriverHandler {
+	driverRepo := driver_repository.NewDriverRepository(pool)
 	driverService := driver_service.NewDriverService(driverRepo)
 	return driver_handlers.NewDriverHandler(driverService)
 }
 
-func getInspectorHandler(conn *pgx.Conn) *inspector_handlers.InspectorHandler {
-	inspectorRepo := inspector_repository.NewInspectorRepository(conn)
+func getInspectorHandler(pool *pgxpool.Pool) *inspector_handlers.InspectorHandler {
+	inspectorRepo := inspector_repository.NewInspectorRepository(pool)
 	inspectorService := inspector_service.NewInspectorService(inspectorRepo)
 	return inspector_handlers.NewInspectorHandler(inspectorService)
 }
 
-func getRegistryHandler(conn *pgx.Conn) *registry_handlers.RegistryHandler {
-	registryRepo := registry_repository.NewRegisterRepository(conn)
+func getRegistryHandler(pool *pgxpool.Pool) *registry_handlers.RegistryHandler {
+	registryRepo := registry_repository.NewRegisterRepository(pool)
 	registryService := registry_service.NewRegistryService(registryRepo)
 	return registry_handlers.NewRegisterHandler(registryService)
 }

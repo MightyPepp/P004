@@ -20,7 +20,7 @@ func (r *DriverRepository) GetDriverLicenses(id int) (licenses []models.GetDrive
 		ORDER BY driver_license.issue_date DESC
 	`
 
-	rows, err := r.DBConn.Query(context.Background(), query, id)
+	rows, err := r.DBPool.Query(context.Background(), query, id)
 	if err != nil {
 		return nil, err
 	}

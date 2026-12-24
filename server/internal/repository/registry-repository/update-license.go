@@ -16,7 +16,7 @@ func (r *RegistryRepository) UpdateLicense(l models.LicenseToUpdate) (err error)
 		WHERE id_driver_license = $5;
 	`
 
-	_, err = r.DBConn.Exec(context.Background(), query,
+	_, err = r.DBPool.Exec(context.Background(), query,
 		l.IdDriver,
 		l.IssueDate,
 		l.ExpirationDate,

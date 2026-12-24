@@ -18,7 +18,7 @@ func (r *RegistryRepository) UpdateVehicle(v models.VehicleToUpdate) (err error)
 		WHERE id_vehicle = $7;
 	`
 
-	_, err = r.DBConn.Exec(context.Background(), query,
+	_, err = r.DBPool.Exec(context.Background(), query,
 		v.LicensePlate,
 		v.VIN,
 		v.Mark,

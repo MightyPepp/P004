@@ -12,7 +12,7 @@ func (r *RegistryRepository) AddLicense(drvrLcnsToAdd models.LicenseToAdd) (err 
 		($1, $2, $3, $4);
 	`
 
-	_, err = r.DBConn.Exec(
+	_, err = r.DBPool.Exec(
 		context.Background(),
 		query,
 		drvrLcnsToAdd.IdDriver,

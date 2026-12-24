@@ -25,7 +25,7 @@ func (r *InspectorRepository) GetParticipants(id int) (participants []models.Get
 		ORDER BY accident_involvement.id_involvement
 	`
 
-	rows, err := r.DBConn.Query(context.Background(), query, id)
+	rows, err := r.DBPool.Query(context.Background(), query, id)
 	if err != nil {
 		return nil, err
 	}

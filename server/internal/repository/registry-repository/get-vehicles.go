@@ -21,7 +21,7 @@ func (r *RegistryRepository) GetVehicles() (vehicles []models.GetVehicleListItem
 		ORDER BY vehicle.id_vehicle
 	`
 
-	rows, err := r.DBConn.Query(context.Background(), query)
+	rows, err := r.DBPool.Query(context.Background(), query)
 	if err != nil {
 		return nil, err
 	}

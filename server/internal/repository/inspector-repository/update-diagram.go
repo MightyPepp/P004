@@ -14,7 +14,7 @@ func (r *InspectorRepository) UpdateDiagram(d models.DiagramToUpdate) (err error
 		WHERE id_diagram = $3;
 	`
 
-	_, err = r.DBConn.Exec(context.Background(), query,
+	_, err = r.DBPool.Exec(context.Background(), query,
 		d.IdAccident,
 		d.AccidentDescription,
 		d.IdDiagram,

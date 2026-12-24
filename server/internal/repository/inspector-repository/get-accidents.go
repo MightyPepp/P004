@@ -19,7 +19,7 @@ func (r *InspectorRepository) GetAccidents() (accidents []models.GetAccidentList
 		ORDER BY traffic_accident.accident_date DESC, traffic_accident.accident_time DESC
 	`
 
-	rows, err := r.DBConn.Query(context.Background(), query)
+	rows, err := r.DBPool.Query(context.Background(), query)
 	if err != nil {
 		return nil, err
 	}

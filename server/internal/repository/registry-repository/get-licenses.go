@@ -19,7 +19,7 @@ func (r *RegistryRepository) GetLicenses() (licenses []models.GetLicenseListItem
 		ORDER BY driver_license.id_driver_license
 	`
 
-	rows, err := r.DBConn.Query(context.Background(), query)
+	rows, err := r.DBPool.Query(context.Background(), query)
 	if err != nil {
 		return nil, err
 	}

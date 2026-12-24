@@ -20,7 +20,7 @@ func (r *RegistryRepository) GetDrivings() (drivings []models.GetDrivingListItem
 		ORDER BY driving.id_driver, driving.id_vehicle
 	`
 
-	rows, err := r.DBConn.Query(context.Background(), query)
+	rows, err := r.DBPool.Query(context.Background(), query)
 	if err != nil {
 		return nil, err
 	}

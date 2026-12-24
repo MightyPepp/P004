@@ -19,7 +19,7 @@ func (r *RegistryRepository) GetDrivers() (drivers []models.GetDriverListItem, e
 		ORDER BY driver.id_driver
 	`
 
-	rows, err := r.DBConn.Query(context.Background(), query)
+	rows, err := r.DBPool.Query(context.Background(), query)
 	if err != nil {
 		return nil, err
 	}

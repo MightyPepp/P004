@@ -16,7 +16,7 @@ func (r *InspectorRepository) UpdateAccident(a models.AccidentToUpdate) (err err
 		WHERE id_accident = $5;
 	`
 
-	_, err = r.DBConn.Exec(context.Background(), query,
+	_, err = r.DBPool.Exec(context.Background(), query,
 		a.AccidentDate,
 		a.AccidentTime,
 		a.AccidentLocation,

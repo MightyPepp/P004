@@ -1,15 +1,15 @@
 package inspector_repository
 
 import (
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type InspectorRepository struct {
-	DBConn *pgx.Conn
+	DBPool *pgxpool.Pool
 }
 
-func NewInspectorRepository(_DBConn *pgx.Conn) *InspectorRepository {
+func NewInspectorRepository(_DBPool *pgxpool.Pool) *InspectorRepository {
 	return &InspectorRepository{
-		DBConn: _DBConn,
+		DBPool: _DBPool,
 	}
 }

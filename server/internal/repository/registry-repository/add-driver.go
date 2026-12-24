@@ -12,7 +12,7 @@ func (r *RegistryRepository) AddDriver(drvToAdd models.DriverToAdd) (err error) 
 		($1, $2, $3, $4);
 	`
 
-	_, err = r.DBConn.Exec(context.Background(), query, drvToAdd.FIO, drvToAdd.Birthday, drvToAdd.Address, drvToAdd.PhoneNumber)
+	_, err = r.DBPool.Exec(context.Background(), query, drvToAdd.FIO, drvToAdd.Birthday, drvToAdd.Address, drvToAdd.PhoneNumber)
 	if err != nil {
 		return err
 	}

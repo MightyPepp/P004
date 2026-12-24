@@ -11,7 +11,7 @@ func (r *InspectorRepository) AddViolation(trffcVltn models.ViolationToAdd) (err
 		($1, $2, $3, CAST($4 AS TIME), $5, $6, $7);
 	`
 
-	_, err = r.DBConn.Exec(
+	_, err = r.DBPool.Exec(
 		context.Background(),
 		query,
 		trffcVltn.IdDriver,

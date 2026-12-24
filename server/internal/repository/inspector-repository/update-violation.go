@@ -19,7 +19,7 @@ func (r *InspectorRepository) UpdateViolation(v models.ViolationToUpdate) (err e
 		WHERE id_violation = $8;
 	`
 
-	_, err = r.DBConn.Exec(context.Background(), query,
+	_, err = r.DBPool.Exec(context.Background(), query,
 		v.IdDriver,
 		v.IdVehicle,
 		v.ViolationDate,

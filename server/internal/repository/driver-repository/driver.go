@@ -1,15 +1,15 @@
 package driver_repository
 
 import (
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type DriverRepository struct {
-	DBConn *pgx.Conn
+	DBPool *pgxpool.Pool
 }
 
-func NewDriverRepository(_DBConn *pgx.Conn) *DriverRepository {
+func NewDriverRepository(_DBPool *pgxpool.Pool) *DriverRepository {
 	return &DriverRepository{
-		DBConn: _DBConn,
+		DBPool: _DBPool,
 	}
 }

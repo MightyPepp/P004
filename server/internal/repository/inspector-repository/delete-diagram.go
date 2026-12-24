@@ -9,7 +9,7 @@ func (r *InspectorRepository) DeleteDiagram(id int) (err error) {
 		DELETE FROM accident_diagram WHERE id_diagram = $1;
 	`
 
-	_, err = r.DBConn.Exec(context.Background(), query, id)
+	_, err = r.DBPool.Exec(context.Background(), query, id)
 	if err != nil {
 		return err
 	}

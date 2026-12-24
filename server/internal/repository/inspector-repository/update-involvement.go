@@ -17,7 +17,7 @@ func (r *InspectorRepository) UpdateInvolvement(i models.InvolvementToUpdate) (e
 		WHERE id_involvement = $6;
 	`
 
-	_, err = r.DBConn.Exec(context.Background(), query,
+	_, err = r.DBPool.Exec(context.Background(), query,
 		i.IdAccident,
 		i.IdDriver,
 		i.IdVehicle,

@@ -17,7 +17,7 @@ func (r *InspectorRepository) GetDiagrams() (diagrams []models.GetDiagramListIte
 		ORDER BY accident_diagram.id_diagram
 	`
 
-	rows, err := r.DBConn.Query(context.Background(), query)
+	rows, err := r.DBPool.Query(context.Background(), query)
 	if err != nil {
 		return nil, err
 	}

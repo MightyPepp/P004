@@ -1,15 +1,15 @@
 package registry_repository
 
 import (
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type RegistryRepository struct {
-	DBConn *pgx.Conn
+	DBPool *pgxpool.Pool
 }
 
-func NewRegisterRepository(_DBConn *pgx.Conn) *RegistryRepository {
+func NewRegisterRepository(_DBPool *pgxpool.Pool) *RegistryRepository {
 	return &RegistryRepository{
-		DBConn: _DBConn,
+		DBPool: _DBPool,
 	}
 }

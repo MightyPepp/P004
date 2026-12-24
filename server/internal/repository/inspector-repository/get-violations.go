@@ -26,7 +26,7 @@ func (r *InspectorRepository) GetViolations() (violations []models.GetViolationL
 		ORDER BY traffic_violation.violation_date DESC, traffic_violation.violation_time DESC
 	`
 
-	rows, err := r.DBConn.Query(context.Background(), query)
+	rows, err := r.DBPool.Query(context.Background(), query)
 	if err != nil {
 		return nil, err
 	}
