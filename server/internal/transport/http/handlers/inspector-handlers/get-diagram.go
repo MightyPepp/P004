@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 
+	"p004/internal/middleware"
 	dto "p004/internal/transport/http/dto"
 )
 
@@ -27,8 +28,7 @@ func (h *InspectorHandler) GetDiagram(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)
-		w.Write([]byte("Ошибка запроса к базе по get-diagram:\n"))
-		w.Write([]byte(err.Error()))
+		w.Write([]byte(middleware.HumanizeDBError(err)))
 		return
 	}
 

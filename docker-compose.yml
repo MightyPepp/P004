@@ -14,7 +14,7 @@ services:
     restart: unless-stopped
 
   server:
-    image: p004-server-app:${APP_VERSION:-latest}
+    image: p004-server-app:${SERVER_APP_VERSION:-latest}
     container_name: p004-server-app
     ports:
       - "8443:8443"
@@ -22,7 +22,7 @@ services:
       - p004-server-logs:/application/log
 
   client:
-    image: p004-client-app:${APP_VERSION:-latest}
+    image: p004-client-app:${CLIENT_APP_VERSION:-latest}
     container_name: p004-client-app
     ports:
       - "8444:8444"
