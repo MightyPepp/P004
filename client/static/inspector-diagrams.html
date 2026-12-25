@@ -24,6 +24,7 @@
         td.actions { white-space: nowrap; }
         td.actions button { margin-top: 0; padding: 4px 6px; font-size: 13px; background: #eef2f6; color: #1a3c5e; }
         td.actions button:hover { background: #d8e2ec; }
+        td a { color: #1a3c5e; word-break: break-all; }
         dialog { border: none; border-radius: 12px; padding: 24px; max-width: 480px; width: 90%; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
         dialog::backdrop { background: rgba(0,0,0,0.4); }
         dialog h2 { color: #1a3c5e; margin-top: 0; }
@@ -66,8 +67,8 @@
             <input type="hidden" id="fIdDiagram">
             <label>ID ДТП</label>
             <input id="fIdAccident" type="number" min="1">
-            <label>Описание</label>
-            <input id="fDescription" type="text">
+            <label>Описание (ссылка на рисунок)</label>
+            <input id="fDescription" type="text" placeholder="https://...">
             <div class="dialog-actions">
                 <button type="button" class="btn-cancel" onclick="document.getElementById('dlg').close()">Отмена</button>
                 <button type="button" onclick="submitForm()">Сохранить</button>
@@ -80,8 +81,17 @@
         let currentRows = [];
         let editMode = false;
 
+        function renderDiagramLink(val) {
+            if (!val) return '';
+            const s = String(val).trim();
+            if (/^https?:\/\//i.test(s) || s.startsWith('/')) {
+                const safe = s.replace(/"/g, '&quot;');
+                return `<a href="${safe}" target="_blank" rel="noopener noreferrer">${safe}</a>`;
+            }
+            return s.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
         async function loadDiagrams() {
-            // const el = document.getElementById('rawResult');
             try {
                 const res = await fetch(API_BASE + '/api/diagrams/get', {
                     method: 'POST',
@@ -90,7 +100,6 @@
                 });
                 const text = await res.text();
                 if (!res.ok) { alert('HTTP ' + res.status + ': ' + text); return; }
-                // el.textContent = text;
                 let data; try { data = JSON.parse(text); } catch { data = null; }
                 currentRows = Array.isArray(data) ? data : (data && data.Diagrams) || [];
                 renderTable();
@@ -108,7 +117,7 @@
                 tr.innerHTML = `
                     <td>${r.IdDiagram ?? ''}</td>
                     <td>${r.IdAccident ?? ''}</td>
-                    <td>${r.AccidentDescription ?? ''}</td>
+                    <td>${renderDiagramLink(r.AccidentDescription)}</td>
                     <td class="actions">
                         <button title="Изменить" onclick="openEdit(${r.IdDiagram})">✏️</button>
                         <button title="Удалить" onclick="delRow(${r.IdDiagram})">🗑️</button>

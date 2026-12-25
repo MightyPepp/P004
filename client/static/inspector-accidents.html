@@ -40,6 +40,7 @@
         .participant-row { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-top: 12px; background: #fafbfc; }
         .checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
         .checkbox-row input { width: auto; margin-top: 0; }
+        .details-block a { color: #1a3c5e; word-break: break-all; }
     </style>
 </head>
 <body>
@@ -111,8 +112,8 @@
                 </div>
 
                 <h3>Схема ДТП</h3>
-                <label>Описание схемы (необязательно)</label>
-                <input id="fDiagram" type="text">
+                <label>Ссылка на рисунок (необязательно)</label>
+                <input id="fDiagram" type="text" placeholder="https://...">
             </div>
 
             <div class="dialog-actions">
@@ -143,6 +144,16 @@
         const API_BASE = 'https://localhost:8443';
         let currentRows = [];
         let editMode = false;
+
+        function renderDiagramLink(val) {
+            if (!val) return '';
+            const s = String(val).trim();
+            if (/^https?:\/\//i.test(s) || s.startsWith('/')) {
+                const safe = s.replace(/"/g, '&quot;');
+                return `<a href="${safe}" target="_blank" rel="noopener noreferrer">${safe}</a>`;
+            }
+            return s.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
 
         async function loadAccidents() {
             try {
@@ -244,7 +255,6 @@
                 return;
             }
 
-            // Режим добавления: сначала ДТП, потом участники и схема
             try {
                 const created = await postJson('/api/accident/add', { TrafficAccident: body });
                 const newId = created && created.IdAccident;
@@ -253,7 +263,6 @@
                     return;
                 }
 
-                // Участник 1
                 const p1Driver = document.getElementById('p1Driver').value.trim();
                 const p1Vehicle = document.getElementById('p1Vehicle').value.trim();
                 if (p1Driver && p1Vehicle) {
@@ -268,7 +277,6 @@
                     });
                 }
 
-                // Участник 2
                 const p2Driver = document.getElementById('p2Driver').value.trim();
                 const p2Vehicle = document.getElementById('p2Vehicle').value.trim();
                 if (p2Driver && p2Vehicle) {
@@ -283,7 +291,6 @@
                     });
                 }
 
-                // Схема (если заполнено)
                 const diagramText = document.getElementById('fDiagram').value.trim();
                 if (diagramText) {
                     await postJson('/api/diagram/add', {
@@ -298,7 +305,6 @@
                 await loadAccidents();
             } catch (e) {
                 alert('Ошибка: ' + e.message);
-                // ДТП могло уже создаться — перезапросим список, чтобы оно появилось
                 await loadAccidents();
             }
         }
@@ -320,7 +326,6 @@
             diagramBlock.textContent = 'Загрузка...';
             dlg.showModal();
 
-            // Участники
             try {
                 const res = await fetch(API_BASE + '/api/accidents/get-participants', {
                     method: 'POST',
@@ -369,7 +374,6 @@
                 participantsBlock.textContent = 'Ошибка сети: ' + e.message;
             }
 
-            // Схема ДТП
             try {
                 const res = await fetch(API_BASE + '/api/accidents/get-diagram', {
                     method: 'POST',
@@ -383,7 +387,7 @@
                     let data; try { data = JSON.parse(text); } catch { data = null; }
                     const d = data && data.Diagram;
                     if (d && d.AccidentDescription) {
-                        diagramBlock.textContent = d.AccidentDescription;
+                        diagramBlock.innerHTML = renderDiagramLink(d.AccidentDescription);
                     } else {
                         diagramBlock.textContent = 'Схема ДТП не найдена';
                     }
