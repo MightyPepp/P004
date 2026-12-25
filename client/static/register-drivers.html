@@ -8,6 +8,7 @@
         body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 24px; }
         .container { max-width: 1100px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
         h1 { color: #1a3c5e; margin-top: 0; }
+        h2 { color: #1a3c5e; font-size: 18px; margin-top: 28px; }
         label { display: block; margin-top: 10px; font-size: 14px; color: #333; }
         input { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
         button { margin-top: 12px; padding: 10px 16px; border: none; border-radius: 6px; background: #1a3c5e; color: #fff; cursor: pointer; }
@@ -25,7 +26,7 @@
         td.actions button { margin-top: 0; padding: 4px 6px; font-size: 13px; background: #eef2f6; color: #1a3c5e; }
         td.actions button:hover { background: #d8e2ec; }
         dialog { border: none; border-radius: 12px; padding: 24px; max-width: 480px; width: 90%; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
-        dialog.wide { max-width: 800px; }
+        dialog.wide { max-width: 900px; }
         dialog::backdrop { background: rgba(0,0,0,0.4); }
         dialog h2 { color: #1a3c5e; margin-top: 0; }
         .dialog-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
@@ -33,6 +34,9 @@
         .btn-cancel { background: #999; }
         .btn-cancel:hover { background: #777; }
         .empty { color: #999; font-style: italic; margin-top: 12px; }
+        #relResult table { margin-top: 8px; }
+        #relResult th { cursor: default; }
+        #relResult th:hover { background: #eef2f6; }
     </style>
 </head>
 <body>
@@ -84,7 +88,7 @@
 
     <dialog id="relDlg" class="wide">
         <h2 id="relTitle">Связанные сущности</h2>
-        <div class="result" id="relResult">—</div>
+        <div id="relResult">—</div>
         <div class="dialog-actions">
             <button type="button" class="btn-cancel" onclick="document.getElementById('relDlg').close()">Закрыть</button>
         </div>
@@ -96,7 +100,6 @@
         let editMode = false;
 
         async function loadDrivers() {
-            // const el = document.getElementById('rawResult');
             try {
                 const res = await fetch(API_BASE + '/api/drivers/get', {
                     method: 'POST',
@@ -105,7 +108,6 @@
                 });
                 const text = await res.text();
                 if (!res.ok) { alert('HTTP ' + res.status + ': ' + text); return; }
-                // el.textContent = text;
                 let data; try { data = JSON.parse(text); } catch { data = null; }
                 currentRows = Array.isArray(data) ? data : (data && data.Drivers) || [];
                 renderTable();
@@ -198,20 +200,52 @@
             } catch (e) { alert('Ошибка сети: ' + e.message); }
         }
 
+        function buildTable(headers, rows) {
+            const table = document.createElement('table');
+            const thead = document.createElement('thead');
+            const trHead = document.createElement('tr');
+            for (const h of headers) {
+                const th = document.createElement('th');
+                th.textContent = h;
+                trHead.appendChild(th);
+            }
+            thead.appendChild(trHead);
+            table.appendChild(thead);
+
+            const tbody = document.createElement('tbody');
+            for (const row of rows) {
+                const tr = document.createElement('tr');
+                for (const cell of row) {
+                    const td = document.createElement('td');
+                    td.textContent = cell ?? '';
+                    tr.appendChild(td);
+                }
+                tbody.appendChild(tr);
+            }
+            table.appendChild(tbody);
+            return table;
+        }
+
         async function showRel(idDriver, kind) {
             const dlg = document.getElementById('relDlg');
             const title = document.getElementById('relTitle');
             const out = document.getElementById('relResult');
-            const titles = { vehicles: 'Транспорт водителя', violations: 'Нарушения водителя', licenses: 'ВУ водителя', accidents: 'ДТП водителя' };
+            const titles = {
+                vehicles: 'Транспорт водителя',
+                violations: 'Нарушения водителя',
+                licenses: 'ВУ водителя',
+                accidents: 'ДТП водителя'
+            };
             const urls = {
                 vehicles: '/api/driver-vehicles/get',
                 violations: '/api/driver-violations/get',
                 licenses: '/api/driver-licenses/get',
-                accidents: '/api/accidents/get'
+                accidents: '/api/driver-accidents/get'
             };
             title.textContent = titles[kind] + ' #' + idDriver;
             out.textContent = 'Загрузка...';
             dlg.showModal();
+
             try {
                 const res = await fetch(API_BASE + urls[kind], {
                     method: 'POST',
@@ -219,8 +253,75 @@
                     body: JSON.stringify({ IdDriver: idDriver })
                 });
                 const text = await res.text();
-                out.textContent = res.ok ? text : ('HTTP ' + res.status + ': ' + text);
-            } catch (e) { out.textContent = 'Ошибка сети: ' + e.message; }
+                if (!res.ok) {
+                    out.textContent = 'HTTP ' + res.status + ': ' + text;
+                    return;
+                }
+                let data; try { data = JSON.parse(text); } catch { data = null; }
+
+                let list = [];
+                if (Array.isArray(data)) list = data;
+                else if (data) {
+                    const keys = ['Vehicles', 'Violations', 'Licenses', 'Accidents'];
+                    for (const k of keys) {
+                        if (Array.isArray(data[k])) { list = data[k]; break; }
+                    }
+                }
+
+                out.innerHTML = '';
+                if (!list.length) {
+                    const empty = document.createElement('div');
+                    empty.className = 'empty';
+                    empty.textContent = 'Нет данных';
+                    out.appendChild(empty);
+                    return;
+                }
+
+                let headers = [];
+                let rows = [];
+
+                if (kind === 'vehicles') {
+                    headers = ['ID ТС', 'Госномер', 'VIN', 'Марка', 'Модель', 'Год', 'Цвет'];
+                    rows = list.map(r => [
+                        r.IdVehicle, r.LicensePlate, r.VIN, r.Mark, r.Model, r.YearOfManufacture, r.Color
+                    ]);
+                } else if (kind === 'violations') {
+                    headers = ['ID', 'Дата', 'Время', 'Место', 'Тип', 'Штраф', 'Госномер ТС'];
+                    rows = list.map(r => [
+                        r.IdViolation,
+                        (r.ViolationDate || '').slice(0, 10),
+                        r.ViolationTime,
+                        r.ViolationLocation,
+                        r.ViolationType,
+                        r.FineAmount,
+                        r.VehicleLicensePlate
+                    ]);
+                } else if (kind === 'licenses') {
+                    headers = ['ID ВУ', 'ID водителя', 'Дата выдачи', 'Дата окончания', 'Категория'];
+                    rows = list.map(r => [
+                        r.IdDriverLicense,
+                        r.IdDriver,
+                        (r.IssueDate || '').slice(0, 10),
+                        (r.ExpirationDate || '').slice(0, 10),
+                        r.Category
+                    ]);
+                } else if (kind === 'accidents') {
+                    headers = ['ID ДТП', 'Дата', 'Время', 'Место', 'Описание', 'Степень повреждений', 'Виновен'];
+                    rows = list.map(r => [
+                        r.IdAccident,
+                        (r.AccidentDate || '').slice(0, 10),
+                        r.AccidentTime,
+                        r.AccidentLocation,
+                        r.AccidentDescription,
+                        r.DamageDegree,
+                        r.Culpability ? 'да' : 'нет'
+                    ]);
+                }
+
+                out.appendChild(buildTable(headers, rows));
+            } catch (e) {
+                out.textContent = 'Ошибка сети: ' + e.message;
+            }
         }
 
         document.getElementById('search').addEventListener('input', renderTable);
