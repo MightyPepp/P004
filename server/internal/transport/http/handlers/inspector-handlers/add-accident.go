@@ -22,7 +22,7 @@ func (h *InspectorHandler) AddAccident(w http.ResponseWriter, r *http.Request) {
 
 	log.Printf("Распарсили %+v", req.Accident)
 
-	err = h.insServ.AddAccident(req.Accident)
+	id, err := h.insServ.AddAccident(req.Accident)
 	if err != nil {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusInternalServerError)
@@ -32,5 +32,5 @@ func (h *InspectorHandler) AddAccident(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
-	w.Write([]byte("Ответ\n"))
+	_ = json.NewEncoder(w).Encode(map[string]int{"IdAccident": id})
 }

@@ -37,6 +37,9 @@
         .empty { color: #999; font-style: italic; margin-top: 12px; }
         .details-block { margin-top: 12px; }
         .details-block table { margin-top: 8px; }
+        .participant-row { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-top: 12px; background: #fafbfc; }
+        .checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+        .checkbox-row input { width: auto; margin-top: 0; }
     </style>
 </head>
 <body>
@@ -79,6 +82,39 @@
             <input id="fLocation" type="text">
             <label>Описание</label>
             <input id="fDescription" type="text">
+
+            <div id="addExtraFields">
+                <h3>Участники</h3>
+                <div class="participant-row">
+                    <label>ID водителя (участник 1)</label>
+                    <input id="p1Driver" type="number" min="1">
+                    <label>ID ТС (участник 1)</label>
+                    <input id="p1Vehicle" type="number" min="1">
+                    <label>Степень повреждений (участник 1)</label>
+                    <input id="p1Damage" type="text">
+                    <div class="checkbox-row">
+                        <input id="p1Culp" type="checkbox">
+                        <label for="p1Culp" style="margin-top:0;">Виновен</label>
+                    </div>
+                </div>
+                <div class="participant-row">
+                    <label>ID водителя (участник 2)</label>
+                    <input id="p2Driver" type="number" min="1">
+                    <label>ID ТС (участник 2)</label>
+                    <input id="p2Vehicle" type="number" min="1">
+                    <label>Степень повреждений (участник 2)</label>
+                    <input id="p2Damage" type="text">
+                    <div class="checkbox-row">
+                        <input id="p2Culp" type="checkbox">
+                        <label for="p2Culp" style="margin-top:0;">Виновен</label>
+                    </div>
+                </div>
+
+                <h3>Схема ДТП</h3>
+                <label>Описание схемы (необязательно)</label>
+                <input id="fDiagram" type="text">
+            </div>
+
             <div class="dialog-actions">
                 <button type="button" class="btn-cancel" onclick="document.getElementById('dlg').close()">Отмена</button>
                 <button type="button" onclick="submitForm()">Сохранить</button>
@@ -109,7 +145,6 @@
         let editMode = false;
 
         async function loadAccidents() {
-            // const el = document.getElementById('rawResult');
             try {
                 const res = await fetch(API_BASE + '/api/accidents/get', {
                     method: 'POST',
@@ -118,7 +153,6 @@
                 });
                 const text = await res.text();
                 if (!res.ok) { alert('HTTP ' + res.status + ': ' + text); return; }
-                // el.textContent = text;
                 let data; try { data = JSON.parse(text); } catch { data = null; }
                 currentRows = Array.isArray(data) ? data : (data && data.Accidents) || [];
                 renderTable();
@@ -148,11 +182,21 @@
             }
         }
 
+        function clearAddExtra() {
+            for (const id of ['p1Driver','p1Vehicle','p1Damage','p2Driver','p2Vehicle','p2Damage','fDiagram']) {
+                document.getElementById(id).value = '';
+            }
+            document.getElementById('p1Culp').checked = false;
+            document.getElementById('p2Culp').checked = false;
+        }
+
         function openAdd() {
             editMode = false;
             document.getElementById('dlgTitle').textContent = 'Добавить ДТП';
             document.getElementById('fIdAccident').value = '';
             for (const id of ['fDate','fTime','fLocation','fDescription']) document.getElementById(id).value = '';
+            clearAddExtra();
+            document.getElementById('addExtraFields').style.display = 'block';
             document.getElementById('dlg').showModal();
         }
 
@@ -166,7 +210,19 @@
             document.getElementById('fTime').value = r.AccidentTime ?? '';
             document.getElementById('fLocation').value = r.AccidentLocation ?? '';
             document.getElementById('fDescription').value = r.AccidentDescription ?? '';
+            document.getElementById('addExtraFields').style.display = 'none';
             document.getElementById('dlg').showModal();
+        }
+
+        async function postJson(path, body) {
+            const res = await fetch(API_BASE + path, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const text = await res.text();
+            if (!res.ok) throw new Error(text || ('HTTP ' + res.status));
+            try { return JSON.parse(text); } catch { return null; }
         }
 
         async function submitForm() {
@@ -177,35 +233,82 @@
                 AccidentLocation: document.getElementById('fLocation').value.trim(),
                 AccidentDescription: document.getElementById('fDescription').value.trim()
             };
-            const url = editMode ? API_BASE + '/api/accident/update' : API_BASE + '/api/accident/add';
-            const payload = editMode
-                ? { TrafficAccident: { IdAccident: Number(id), ...body } }
-                : { TrafficAccident: body };
+
+            if (editMode) {
+                const payload = { TrafficAccident: { IdAccident: Number(id), ...body } };
+                try {
+                    await postJson('/api/accident/update', payload);
+                    document.getElementById('dlg').close();
+                    await loadAccidents();
+                } catch (e) { alert(e.message); }
+                return;
+            }
+
+            // Режим добавления: сначала ДТП, потом участники и схема
             try {
-                const res = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                const text = await res.text();
-                if (!res.ok) { alert('HTTP ' + res.status + ': ' + text); return; }
+                const created = await postJson('/api/accident/add', { TrafficAccident: body });
+                const newId = created && created.IdAccident;
+                if (!newId) {
+                    alert('Не удалось получить ID созданного ДТП');
+                    return;
+                }
+
+                // Участник 1
+                const p1Driver = document.getElementById('p1Driver').value.trim();
+                const p1Vehicle = document.getElementById('p1Vehicle').value.trim();
+                if (p1Driver && p1Vehicle) {
+                    await postJson('/api/involvement/add', {
+                        AccidentInvolvement: {
+                            IdAccident: newId,
+                            IdDriver: Number(p1Driver),
+                            IdVehicle: Number(p1Vehicle),
+                            DamageDegree: document.getElementById('p1Damage').value.trim(),
+                            Culpability: document.getElementById('p1Culp').checked
+                        }
+                    });
+                }
+
+                // Участник 2
+                const p2Driver = document.getElementById('p2Driver').value.trim();
+                const p2Vehicle = document.getElementById('p2Vehicle').value.trim();
+                if (p2Driver && p2Vehicle) {
+                    await postJson('/api/involvement/add', {
+                        AccidentInvolvement: {
+                            IdAccident: newId,
+                            IdDriver: Number(p2Driver),
+                            IdVehicle: Number(p2Vehicle),
+                            DamageDegree: document.getElementById('p2Damage').value.trim(),
+                            Culpability: document.getElementById('p2Culp').checked
+                        }
+                    });
+                }
+
+                // Схема (если заполнено)
+                const diagramText = document.getElementById('fDiagram').value.trim();
+                if (diagramText) {
+                    await postJson('/api/diagram/add', {
+                        AccidentDiagram: {
+                            IdAccident: newId,
+                            AccidentDescription: diagramText
+                        }
+                    });
+                }
+
                 document.getElementById('dlg').close();
                 await loadAccidents();
-            } catch (e) { alert('Ошибка сети: ' + e.message); }
+            } catch (e) {
+                alert('Ошибка: ' + e.message);
+                // ДТП могло уже создаться — перезапросим список, чтобы оно появилось
+                await loadAccidents();
+            }
         }
 
         async function delRow(id) {
             if (!confirm('Удалить ДТП #' + id + '?')) return;
             try {
-                const res = await fetch(API_BASE + '/api/accident/delete', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ IdAccident: id })
-                });
-                const text = await res.text();
-                if (!res.ok) { alert('HTTP ' + res.status + ': ' + text); return; }
+                await postJson('/api/accident/delete', { IdAccident: id });
                 await loadAccidents();
-            } catch (e) { alert('Ошибка сети: ' + e.message); }
+            } catch (e) { alert(e.message); }
         }
 
         async function showDetails(idAccident) {
