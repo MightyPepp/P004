@@ -9,115 +9,38 @@ import (
 	"syscall"
 	"time"
 
-	cfg "p004/internal/app-configuration"
-	"p004/internal/middleware"
-	driver_repository "p004/internal/repository/driver-repository"
-	inspector_repository "p004/internal/repository/inspector-repository"
-	registry_repository "p004/internal/repository/registry-repository"
-	driver_service "p004/internal/service/driver-service"
-	inspector_service "p004/internal/service/inspector-service"
-	registry_service "p004/internal/service/registry-service"
-	handlers "p004/internal/transport/http/handlers"
-	driver_handlers "p004/internal/transport/http/handlers/driver-handlers"
-	inspector_handlers "p004/internal/transport/http/handlers/inspector-handlers"
-	registry_handlers "p004/internal/transport/http/handlers/registry-handlers"
+	config "p004/internal/app-configuration"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-// TODO: golangci настроить
 func main() {
 	const op = "main"
-
 	log.SetPrefix("SERVER-STD-LOGGER:\n")
-	log.Println("++++++++++++++++++++Начат запуск приложения++++++++++++++++++++")
 
-	// ++++++++++++++++++++Костыль чтоб бд запустилась раньше++++++++++++++++++++
+	log.Println("++++++++++++++++++++Начат запуск приложения++++++++++++++++++++")
 	time.Sleep(5 * time.Second)
 
-	// ++++++++++++++++++++Флаги для запуска с разным окружением++++++++++++++++++++
 	env := flag.String("env", "local", "Окружение для запуска приложения")
-
 	flag.Parse()
 
-	// ++++++++++++++++++++Получаем сконфигурированные компоненты приложения++++++++++++++++++++
-	appLogger, logFile, appServer, mux, dburl, err := cfg.ConfigureApp(*env)
+	appLogger, logFile, appServer, mux, dburl, err := config.ConfigureApp(*env)
 	defer logFile.Close()
 	if err != nil {
 		appLogger.Printf("\nFROM: %s\nОшибка получения сконфигурированного приложения: %s", op, err)
 		return
 	}
 
-	// ++++++++++++++++++++I guess здесь оборачиваем mux в logging middleware++++++++++++++++++++
-	loggingMux := middleware.LoggingMiddleware(mux, appLogger)
-	CORSMux := middleware.CORSMiddleware(loggingMux)
-	appServer.Handler = CORSMux
+	config.GetWrappedMux(mux, appLogger, appServer)
 
-	// ++++++++++++++++++++Создаём и регистрируем обработчики++++++++++++++++++++
-	// conn, err := pgx.Connect(context.Background(), dburl)
 	pool, err := pgxpool.New(context.Background(), dburl)
 	if err != nil {
 		appLogger.Printf("\nFROM: %s\nОшибка создания подключения: %s", op, err)
 		return
 	}
 
-	driverHandler := getDriverHandler(pool)
-	inspectorHandler := getInspectorHandler(pool)
-	RegistryHandler := getRegistryHandler(pool)
-	healthHandler := handlers.NewHealthHandler()
+	config.RegisterRoutes(mux, pool)
 
-	// Старые ручки оставляем, чтобы рабочий код не трогать на всякий случай
-	// ++++++++++++++++++++Для водителя++++++++++++++++++++
-	mux.HandleFunc("/api/driver-violations/get", driverHandler.GetViolations)
-	mux.HandleFunc("/api/driver-accidents/get", driverHandler.GetDriverAccidents)
-	mux.HandleFunc("/api/driver-licenses/get", driverHandler.GetDriverLicenses)
-	mux.HandleFunc("/api/driver-vehicles/get", driverHandler.GetDriverVehicles)
-
-	// ++++++++++++++++++++Для инспектора++++++++++++++++++++
-	mux.HandleFunc("/api/violation/add", inspectorHandler.AddViolation)
-	mux.HandleFunc("/api/violation/delete", inspectorHandler.DeleteViolation)       // Новая (не реализована)
-	mux.HandleFunc("/api/violation/update", inspectorHandler.UpdateViolation)       // Новая (не реализована)
-	mux.HandleFunc("/api/inspector-violations/get", inspectorHandler.GetViolations) // Новая (не реализована)
-
-	mux.HandleFunc("/api/accident/add", inspectorHandler.AddAccident)
-	mux.HandleFunc("/api/accident/update", inspectorHandler.UpdateAccident)             // Новая (не реализована)
-	mux.HandleFunc("/api/accident/delete", inspectorHandler.DeleteAccident)             // Новая (не реализована)
-	mux.HandleFunc("/api/accidents/get", inspectorHandler.GetAccidents)                 // Новая (не реализована)
-	mux.HandleFunc("/api/accidents/get-participants", inspectorHandler.GetParticipants) // Новая (не реализована)
-	mux.HandleFunc("/api/accidents/get-diagram", inspectorHandler.GetDiagram)           // Новая (не реализована)
-
-	mux.HandleFunc("/api/diagram/add", inspectorHandler.AddDiagram)
-	mux.HandleFunc("/api/diagram/update", inspectorHandler.UpdateDiagram) // Новая (не реализована)
-	mux.HandleFunc("/api/diagram/delete", inspectorHandler.DeleteDiagram) // Новая (не реализована)
-	mux.HandleFunc("/api/diagrams/get", inspectorHandler.GetDiagrams)     // Новая (не реализована)
-
-	mux.HandleFunc("/api/involvement/add", inspectorHandler.AddInvolvement)
-	mux.HandleFunc("/api/involvement/update", inspectorHandler.UpdateInvolvement) // Новая (не реализована)
-	mux.HandleFunc("/api/involvement/delete", inspectorHandler.DeleteInvolvement) // Новая (не реализована)
-	mux.HandleFunc("/api/involvements/get", inspectorHandler.GetInvolvements)     // Новая (не реализована)
-
-	// ++++++++++++++++++++Для сотрудника регистрационного отдела++++++++++++++++++++
-	mux.HandleFunc("/api/driver/add", RegistryHandler.AddDriver)
-	mux.HandleFunc("/api/driver/update", RegistryHandler.UpdateDriver) // Новая (не реализована)
-	mux.HandleFunc("/api/driver/delete", RegistryHandler.DeleteDriver) // Новая (не реализована)
-	mux.HandleFunc("/api/drivers/get", RegistryHandler.GetDrivers)     // Новая (не реализована)
-
-	mux.HandleFunc("/api/vehicle/add", RegistryHandler.AddVehicle)
-	mux.HandleFunc("/api/vehicle/update", RegistryHandler.UpdateVehicle) // Новая (не реализована)
-	mux.HandleFunc("/api/vehicle/delete", RegistryHandler.DeleteVehicle) // Новая (не реализована)
-	mux.HandleFunc("/api/vehicles/get", RegistryHandler.GetVehicles)     // Новая (не реализована)
-
-	mux.HandleFunc("/api/license/add", RegistryHandler.AddLicense)
-	mux.HandleFunc("/api/license/update", RegistryHandler.UpdateLicense) // Новая (не реализована)
-	mux.HandleFunc("/api/license/delete", RegistryHandler.DeleteLicense) // Новая (не реализована)
-	mux.HandleFunc("/api/licenses/get", RegistryHandler.GetLicenses)     // Новая (не реализована)
-
-	mux.HandleFunc("/api/driving/add", RegistryHandler.AddDriving)
-	mux.HandleFunc("/api/drivings/get", RegistryHandler.GetDrivings) // Новая (не реализована и не утверждена для GUI)
-
-	mux.Handle("/health", healthHandler)
-
-	// ++++++++++++++++++++В отдельной горутине запускаем сервер++++++++++++++++++++
 	go func() {
 		appLogger.Printf("\nFROM: %s\nЗапуск сервера на %s...", op, appServer.Addr)
 		if err := appServer.ListenAndServeTLS("", ""); err != nil {
@@ -125,7 +48,6 @@ func main() {
 		}
 	}()
 
-	// ++++++++++++++++++++Слушаем сигналы Ctrl + C и kill по PID для graceful shutdown++++++++++++++++++++
 	sigChan := make(chan os.Signal, 1)
 	signal.Notify(sigChan, syscall.SIGTERM, syscall.SIGINT)
 	<-sigChan
@@ -134,22 +56,4 @@ func main() {
 		appLogger.Printf("\nFROM: %s\nОшибка остановки работы сервера: %s", op, err)
 	}
 	appLogger.Printf("\nFROM: %s\nСервер остановлен!", op)
-}
-
-func getDriverHandler(pool *pgxpool.Pool) *driver_handlers.DriverHandler {
-	driverRepo := driver_repository.NewDriverRepository(pool)
-	driverService := driver_service.NewDriverService(driverRepo)
-	return driver_handlers.NewDriverHandler(driverService)
-}
-
-func getInspectorHandler(pool *pgxpool.Pool) *inspector_handlers.InspectorHandler {
-	inspectorRepo := inspector_repository.NewInspectorRepository(pool)
-	inspectorService := inspector_service.NewInspectorService(inspectorRepo)
-	return inspector_handlers.NewInspectorHandler(inspectorService)
-}
-
-func getRegistryHandler(pool *pgxpool.Pool) *registry_handlers.RegistryHandler {
-	registryRepo := registry_repository.NewRegisterRepository(pool)
-	registryService := registry_service.NewRegistryService(registryRepo)
-	return registry_handlers.NewRegisterHandler(registryService)
 }
